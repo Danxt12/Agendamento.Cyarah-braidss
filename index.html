@@ -1,0 +1,1667 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cyarah Cabelos Naturais | Tranças &amp; Estilo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Outfit:wght@300;400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+
+  <style>
+    :root {
+      --purple-dark: #2c003e;
+      --purple-main: #530075;
+      --purple-mid: #7300a3;
+      --pink-neon: #f794ff;
+      --pink-soft: #fbd2ff;
+      --white: #ffffff;
+      --text-dark: #240830;
+      --whatsapp: #25d366;
+      --whatsapp-dark: #1ebe5d;
+      --radius-lg: 24px;
+      --radius-md: 16px;
+      --shadow-glow: 0 15px 40px rgba(247, 148, 255, 0.25);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Outfit', sans-serif;
+      background: radial-gradient(circle at top right, #6b0096 0%, var(--purple-main) 45%, var(--purple-dark) 100%);
+      color: var(--white);
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    .container {
+      width: min(1160px, 92%);
+      margin: 0 auto;
+    }
+
+    /* Borboletas flutuantes no fundo */
+    .butterflies-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .butterfly {
+      position: absolute;
+      color: rgba(247, 148, 255, 0.14);
+      font-size: 2rem;
+      animation: floatButterfly linear infinite;
+    }
+
+    @keyframes floatButterfly {
+      0% {
+        transform: translateY(105vh) rotate(0deg) scale(0.8);
+        opacity: 0;
+      }
+      15% {
+        opacity: 1;
+      }
+      85% {
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-15vh) rotate(25deg) scale(1.15);
+        opacity: 0;
+      }
+    }
+
+    /* Navbar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(44, 0, 62, 0.82);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(247, 148, 255, 0.2);
+      transition: 0.3s ease;
+    }
+
+    .nav-content {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.9rem 0;
+    }
+
+    .brand {
+      text-decoration: none;
+      display: flex;
+      flex-direction: column;
+      line-height: 1;
+    }
+
+    .brand-script {
+      font-family: 'Great Vibes', cursive;
+      font-size: 2.3rem;
+      color: var(--white);
+      text-shadow: 0 2px 12px rgba(247, 148, 255, 0.6);
+    }
+
+    .brand-sub {
+      font-size: 0.62rem;
+      letter-spacing: 2.5px;
+      color: var(--pink-neon);
+      font-weight: 700;
+      margin-top: -4px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.8rem;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--white);
+      font-weight: 500;
+      transition: 0.25s;
+    }
+
+    .nav-links a:hover {
+      color: var(--pink-neon);
+    }
+
+    .btn-nav {
+      background: var(--pink-neon);
+      color: var(--purple-dark) !important;
+      padding: 0.55rem 1.25rem;
+      border-radius: 50px;
+      font-weight: 700 !important;
+      box-shadow: 0 4px 15px rgba(247, 148, 255, 0.4);
+    }
+
+    .btn-nav:hover {
+      transform: translateY(-2px);
+      background: var(--white);
+    }
+
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: none;
+      color: var(--white);
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      z-index: 1;
+      padding: 4.5rem 0 5rem;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      align-items: center;
+      gap: 3rem;
+    }
+
+    .badge-pill {
+      display: inline-block;
+      background: rgba(247, 148, 255, 0.18);
+      border: 1px solid rgba(247, 148, 255, 0.45);
+      color: var(--pink-soft);
+      padding: 0.4rem 1rem;
+      border-radius: 50px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 1.2rem;
+    }
+
+    .hero-text h1 {
+      font-size: clamp(2.2rem, 4.5vw, 3.6rem);
+      line-height: 1.12;
+      font-weight: 800;
+      margin-bottom: 1.2rem;
+    }
+
+    .hero-text .highlight {
+      color: var(--pink-neon);
+      text-shadow: 0 4px 20px rgba(247, 148, 255, 0.45);
+    }
+
+    .hero-text p {
+      font-size: 1.08rem;
+      color: #f3dcff;
+      max-width: 540px;
+      margin-bottom: 2rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      padding: 0.9rem 1.8rem;
+      border-radius: 50px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      font-size: 1rem;
+      transition: all 0.3s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--pink-neon), #ff6be4);
+      color: var(--purple-dark);
+      box-shadow: 0 8px 25px rgba(247, 148, 255, 0.45);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 12px 30px rgba(247, 148, 255, 0.65);
+    }
+
+    .btn-outline {
+      border: 2px solid var(--pink-neon);
+      color: var(--white);
+      background: transparent;
+    }
+
+    .btn-outline:hover {
+      background: rgba(247, 148, 255, 0.15);
+      transform: translateY(-3px);
+    }
+
+    .hero-stats {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    .hero-stats strong {
+      display: block;
+      font-size: 1.5rem;
+      color: var(--pink-neon);
+    }
+
+    .hero-stats span {
+      font-size: 0.85rem;
+      color: #e6c6f7;
+    }
+
+    .insta-link {
+      color: var(--white);
+      text-decoration: none;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: rgba(255, 255, 255, 0.1);
+      padding: 0.5rem 1rem;
+      border-radius: 50px;
+      transition: 0.25s;
+    }
+
+    .insta-link:hover {
+      background: var(--pink-neon);
+      color: var(--purple-dark);
+    }
+
+    .hero-visual {
+      display: flex;
+      justify-content: center;
+    }
+
+    .hero-card-stack {
+      position: relative;
+      width: 100%;
+      max-width: 390px;
+    }
+
+    .main-hero-img {
+      width: 100%;
+      aspect-ratio: 4/5;
+      object-fit: cover;
+      border-radius: 32px;
+      border: 4px solid var(--pink-neon);
+      box-shadow: var(--shadow-glow);
+      animation: gentleFloat 5s ease-in-out infinite;
+    }
+
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+
+    .floating-tag {
+      position: absolute;
+      background: rgba(44, 0, 62, 0.92);
+      border: 1px solid var(--pink-neon);
+      color: var(--white);
+      padding: 0.6rem 1.1rem;
+      border-radius: 50px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .floating-tag i {
+      color: var(--pink-neon);
+    }
+
+    .tag-top {
+      top: 20px;
+      left: -20px;
+    }
+
+    .tag-bottom {
+      bottom: 24px;
+      right: -15px;
+    }
+
+    /* Seções Gerais */
+    .section {
+      position: relative;
+      z-index: 1;
+      padding: 5rem 0;
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 640px;
+      margin: 0 auto 3rem;
+    }
+
+    .section-tag {
+      display: inline-block;
+      color: var(--pink-neon);
+      font-weight: 800;
+      letter-spacing: 2px;
+      font-size: 0.8rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .section-header h2 {
+      font-size: clamp(2rem, 3.5vw, 2.8rem);
+      font-weight: 800;
+      margin-bottom: 0.6rem;
+    }
+
+    .section-header p {
+      color: #edd0fc;
+    }
+
+    /* Filtros e Galeria */
+    .filter-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.7rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .filter-btn {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(247, 148, 255, 0.35);
+      color: var(--white);
+      padding: 0.6rem 1.3rem;
+      border-radius: 50px;
+      font-family: inherit;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .filter-btn:hover,
+    .filter-btn.active {
+      background: var(--pink-neon);
+      color: var(--purple-dark);
+      border-color: var(--pink-neon);
+      transform: translateY(-2px);
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .gallery-item {
+      position: relative;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      aspect-ratio: 4/5;
+      background: var(--purple-dark);
+      border: 2px solid rgba(247, 148, 255, 0.25);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .gallery-item.hide {
+      display: none;
+    }
+
+    .gallery-item:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-glow);
+      border-color: var(--pink-neon);
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.07);
+    }
+
+    .gallery-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(36, 0, 52, 0.95) 12%, rgba(36, 0, 52, 0.2) 60%, transparent 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 1.4rem;
+      transition: 0.3s ease;
+    }
+
+    .cat-badge {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      background: var(--pink-neon);
+      color: var(--purple-dark);
+      font-weight: 800;
+      padding: 0.3rem 0.85rem;
+      border-radius: 50px;
+      font-size: 0.85rem;
+    }
+
+    .gallery-overlay h3 {
+      font-size: 1.25rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .gallery-overlay p {
+      font-size: 0.88rem;
+      color: #edd0fc;
+      margin-bottom: 1rem;
+    }
+
+    .gallery-btns {
+      display: flex;
+      gap: 0.6rem;
+    }
+
+    .btn-zoom {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid var(--pink-neon);
+      background: rgba(44, 0, 62, 0.8);
+      color: var(--white);
+      cursor: pointer;
+      transition: 0.25s;
+    }
+
+    .btn-zoom:hover {
+      background: var(--pink-neon);
+      color: var(--purple-dark);
+    }
+
+    .btn-select-service {
+      flex: 1;
+      border: none;
+      border-radius: 50px;
+      background: var(--white);
+      color: var(--purple-dark);
+      font-family: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.25s;
+    }
+
+    .btn-select-service:hover {
+      background: var(--pink-neon);
+    }
+
+    /* Tabela de Preços inspirada no Flyer */
+    .pricing-wrapper {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    .price-card-board {
+      position: relative;
+      background: var(--white);
+      color: var(--text-dark);
+      border-radius: 28px;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+      margin-top: 1rem;
+    }
+
+    .pin-icon {
+      position: absolute;
+      top: -8px;
+      left: 50%;
+      transform: translateX(-50%) rotate(20deg);
+      font-size: 2rem;
+      color: #ff7ae9;
+      z-index: 2;
+      filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.3));
+    }
+
+    .price-board-header {
+      background: var(--pink-neon);
+      padding: 2rem 1.5rem 1.4rem;
+      text-align: center;
+      border-bottom: 4px dashed var(--white);
+    }
+
+    .price-board-header h3 {
+      font-size: 1.7rem;
+      font-weight: 800;
+      color: var(--white);
+      text-shadow: 0 2px 0 var(--purple-main), -1px -1px 0 var(--purple-main), 1px -1px 0 var(--purple-main), -1px 1px 0 var(--purple-main), 1px 1px 0 var(--purple-main);
+      letter-spacing: 1px;
+    }
+
+    .price-board-header span {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--purple-dark);
+    }
+
+    .price-list {
+      list-style: none;
+      padding: 1.4rem 1.8rem;
+    }
+
+    .price-list li {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.85rem 1rem;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: 0.2s ease;
+      border-bottom: 1px solid #f2e1f7;
+    }
+
+    .price-list li:last-child {
+      border-bottom: none;
+    }
+
+    .price-list li:hover {
+      background: #fbe8ff;
+      transform: translateX(5px);
+    }
+
+    .service-info {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 1.1rem;
+    }
+
+    .service-info .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--purple-main);
+    }
+
+    .price-tag {
+      font-weight: 800;
+      font-size: 1.15rem;
+      color: var(--purple-main);
+    }
+
+    .price-board-footer {
+      background: var(--pink-neon);
+      color: var(--purple-dark);
+      text-align: center;
+      font-weight: 800;
+      padding: 1rem;
+      font-size: 1.05rem;
+    }
+
+    .flyer-preview {
+      display: flex;
+      justify-content: center;
+    }
+
+    .flyer-preview img {
+      width: 100%;
+      max-width: 340px;
+      border-radius: 26px;
+      border: 4px solid var(--pink-neon);
+      box-shadow: var(--shadow-glow);
+    }
+
+    /* Formulário de Agendamento */
+    .booking-box {
+      background: rgba(34, 0, 48, 0.85);
+      border: 2px solid rgba(247, 148, 255, 0.35);
+      border-radius: 32px;
+      padding: 3rem;
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 3rem;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.45);
+    }
+
+    .booking-info h2 {
+      font-size: 2.3rem;
+      margin-bottom: 0.8rem;
+    }
+
+    .booking-info p {
+      color: #edd0fc;
+      margin-bottom: 1.8rem;
+    }
+
+    .thanks-banner img {
+      width: 100%;
+      max-width: 280px;
+      border-radius: 22px;
+      border: 3px solid var(--pink-neon);
+      box-shadow: var(--shadow-glow);
+    }
+
+    .booking-form {
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .form-group label {
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--pink-soft);
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1.5px solid rgba(247, 148, 255, 0.35);
+      border-radius: 14px;
+      padding: 0.85rem 1rem;
+      color: var(--white);
+      font-family: inherit;
+      font-size: 1rem;
+      outline: none;
+      transition: 0.25s;
+    }
+
+    .form-group select option {
+      background: var(--purple-dark);
+      color: var(--white);
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--pink-neon);
+      background: rgba(255, 255, 255, 0.13);
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .checkbox-card {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+      background: rgba(247, 148, 255, 0.12);
+      border: 1.5px solid rgba(247, 148, 255, 0.4);
+      padding: 0.9rem 1.1rem;
+      border-radius: 16px;
+      cursor: pointer;
+    }
+
+    .checkbox-card input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--pink-neon);
+      cursor: pointer;
+    }
+
+    .checkbox-text {
+      flex: 1;
+    }
+
+    .checkbox-text strong {
+      display: block;
+      color: var(--white);
+    }
+
+    .checkbox-text span {
+      font-size: 0.82rem;
+      color: #e6c6f7;
+    }
+
+    .qty-control {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      background: var(--purple-dark);
+      padding: 0.3rem 0.6rem;
+      border-radius: 50px;
+      border: 1px solid var(--pink-neon);
+    }
+
+    .qty-control button {
+      background: var(--pink-neon);
+      color: var(--purple-dark);
+      border: none;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .total-summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(255, 255, 255, 0.08);
+      padding: 1rem 1.3rem;
+      border-radius: 16px;
+      border: 1px dashed var(--pink-neon);
+    }
+
+    .total-summary strong {
+      font-size: 1.6rem;
+      color: var(--pink-neon);
+    }
+
+    .btn-whatsapp-submit {
+      background: var(--whatsapp);
+      color: var(--white);
+      font-size: 1.08rem;
+      padding: 1.05rem;
+      box-shadow: 0 10px 25px rgba(37, 211, 102, 0.35);
+    }
+
+    .btn-whatsapp-submit:hover {
+      background: var(--whatsapp-dark);
+      transform: translateY(-3px);
+    }
+
+    /* Footer */
+    .footer {
+      position: relative;
+      z-index: 1;
+      background: #1c0029;
+      border-top: 1px solid rgba(247, 148, 255, 0.2);
+      padding-top: 3rem;
+    }
+
+    .footer-content {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1.5rem;
+      padding-bottom: 2rem;
+    }
+
+    .footer-socials {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .footer-socials a {
+      color: var(--white);
+      text-decoration: none;
+      background: rgba(255, 255, 255, 0.08);
+      padding: 0.6rem 1.2rem;
+      border-radius: 50px;
+      transition: 0.25s;
+    }
+
+    .footer-socials a:hover {
+      background: var(--pink-neon);
+      color: var(--purple-dark);
+    }
+
+    .footer-bottom {
+      text-align: center;
+      padding: 1.2rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 0.85rem;
+      color: #cfa9e3;
+    }
+
+    /* Botão Flutuante */
+    .whatsapp-float {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      z-index: 99;
+      background: var(--whatsapp);
+      color: var(--white);
+      text-decoration: none;
+      padding: 0.85rem 1.35rem;
+      border-radius: 50px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      box-shadow: 0 10px 25px rgba(37, 211, 102, 0.45);
+      animation: pulseBtn 2.5s infinite;
+    }
+
+    @keyframes pulseBtn {
+      0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.6); }
+      70% { box-shadow: 0 0 0 14px rgba(37, 211, 102, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(18, 0, 26, 0.92);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: 20px;
+      right: 28px;
+      background: none;
+      border: none;
+      color: var(--white);
+      font-size: 2.6rem;
+      cursor: pointer;
+    }
+
+    .lightbox-content {
+      max-width: 460px;
+      width: 100%;
+      background: var(--purple-dark);
+      border: 2px solid var(--pink-neon);
+      border-radius: 24px;
+      overflow: hidden;
+      text-align: center;
+    }
+
+    .lightbox-content img {
+      width: 100%;
+      max-height: 60vh;
+      object-fit: cover;
+    }
+
+    .lightbox-caption {
+      padding: 1.4rem;
+    }
+
+    .lightbox-caption h3 {
+      margin-bottom: 0.3rem;
+    }
+
+    .lightbox-caption p {
+      color: #edd0fc;
+      font-size: 0.92rem;
+      margin-bottom: 1rem;
+    }
+
+    /* Animação Reveal ao Rolar */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: all 0.7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsividade */
+    @media (max-width: 920px) {
+      .hero-grid,
+      .pricing-wrapper,
+      .booking-box {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-visual {
+        order: -1;
+      }
+
+      .booking-box {
+        padding: 2rem 1.4rem;
+      }
+
+      .thanks-banner {
+        display: none;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .menu-toggle {
+        display: block;
+      }
+
+      .nav-links {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: var(--purple-dark);
+        flex-direction: column;
+        padding: 1.5rem;
+        gap: 1.2rem;
+        border-bottom: 1px solid rgba(247, 148, 255, 0.25);
+        display: none;
+      }
+
+      .nav-links.active {
+        display: flex;
+      }
+
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+
+      .tag-top {
+        left: 10px;
+      }
+
+      .tag-bottom {
+        right: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Partículas/Borboletas animadas no fundo -->
+  <div class="butterflies-bg" aria-hidden="true" id="butterfliesBg"></div>
+
+  <!-- Navbar -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-content">
+      <a href="#inicio" class="brand">
+        <span class="brand-script">Cyarah</span>
+        <span class="brand-sub">CABELOS NATURAIS</span>
+      </a>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#inicio">Início</a>
+        <a href="#portfolio">Trabalhos</a>
+        <a href="#precos">Tabela de Preços</a>
+        <a href="#agendar" class="btn-nav">Agendar Horário</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero" id="inicio">
+    <div class="container hero-grid">
+      <div class="hero-text reveal">
+        <span class="badge-pill">✨ Cabelos Lindos • @cyarah_braidsss</span>
+        <h1>
+          Realce sua beleza com
+          <span class="highlight">tranças perfeitas</span> e cheias de atitude.
+        </h1>
+        <p>
+          Acabamento impecável, divisões limpas e personalização com pingentes exclusivos.
+          Escolha seu modelo favorito e agende seu horário direto pelo WhatsApp.
+        </p>
+        <div class="hero-actions">
+          <a href="#agendar" class="btn btn-primary">
+            <i class="fa-brands fa-whatsapp"></i> Agendar Agora
+          </a>
+          <a href="#portfolio" class="btn btn-outline">
+            Ver Modelos
+          </a>
+        </div>
+        <div class="hero-stats">
+          <div>
+            <strong>7+</strong>
+            <span>Estilos de Tranças</span>
+          </div>
+          <div>
+            <strong>100%</strong>
+            <span>Divisão Limpa</span>
+          </div>
+          <div>
+            <a href="https://instagram.com/cyarah_braidsss" target="_blank" rel="noopener noreferrer" class="insta-link">
+              <i class="fa-brands fa-instagram"></i> @cyarah_braidsss
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-visual reveal">
+        <div class="hero-card-stack">
+          <img src="img/tiara.desenhada.jpg" alt="Tiara Desenhada Cyarah Cabelos Naturais" class="main-hero-img" />
+          <div class="floating-tag tag-top">
+            <i class="fa-solid fa-sparkles"></i> Tiara Desenhada • R$ 35
+          </div>
+          <div class="floating-tag tag-bottom">
+            <i class="fa-solid fa-gem"></i> Pingentes • +R$ 5
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Galeria / Portfólio com Filtro -->
+  <section class="section portfolio" id="portfolio">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">PORTFÓLIO</span>
+        <h2>Nossos Trabalhos</h2>
+        <p>Filtre por estilo ou clique na foto para ampliar e já selecionar para o seu agendamento.</p>
+      </div>
+
+      <div class="filter-buttons reveal" id="filterButtons">
+        <button class="filter-btn active" data-filter="todos">Todos</button>
+        <button class="filter-btn" data-filter="tiara">Tiara Desenhada</button>
+        <button class="filter-btn" data-filter="nago">Nagô Topo</button>
+        <button class="filter-btn" data-filter="boxeadora">Boxeadora</button>
+        <button class="filter-btn" data-filter="lateral">Lateral</button>
+        <button class="filter-btn" data-filter="cabeca">Cabeça Toda</button>
+      </div>
+
+      <div class="gallery-grid" id="galleryGrid">
+        <!-- Tiara Desenhada -->
+        <article class="gallery-item reveal" data-category="tiara" data-service="Tiara desenhada" data-price="35">
+          <img src="img/tiara.desenhada.jpg" alt="Tiara desenhada com pingente" loading="lazy" />
+          <div class="gallery-overlay">
+            <span class="cat-badge">R$ 35</span>
+            <h3>Tiara Desenhada</h3>
+            <p>Desenho frontal com argolas e pingente dourado</p>
+            <div class="gallery-btns">
+              <button class="btn-zoom" title="Ampliar foto"><i class="fa-solid fa-magnifying-glass-plus"></i></button>
+              <button class="btn-select-service">Escolher este</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="gallery-item reveal" data-category="tiara" data-service="Tiara desenhada" data-price="35">
+          <img src="img/tiara.desenha1.jpg" alt="Detalhe tiara desenhada" loading="lazy" />
+          <div class="gallery-overlay">
+            <span class="cat-badge">R$ 35</span>
+            <h3>Tiara Desenhada</h3>
+            <p>Divisões geométricas e acabamento com anéis</p>
+            <div class="gallery-btns">
+              <button class="btn-zoom" title="Ampliar foto"><i class="fa-solid fa-magnifying-glass-plus"></i></button>
+              <button class="btn-select-service">Escolher este</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="gallery-item reveal" data-category="tiara" data-service="Tiara desenhada" data-price="35">
+          <img src="img/tiara.desenhada3.jpg" alt="Tiara desenhada lateral" loading="lazy" />
+          <div class="gallery-overlay">
+            <span class="cat-badge">R$ 35</span>
+            <h3>Tiara Desenhada</h3>
+            <p>Curvas suaves com anéis dourados</p>
+            <div class="gallery-btns">
+              <button class="btn-zoom" title="Ampliar foto"><i class="fa-solid fa-magnifying-glass-plus"></i></button>
+              <button class="btn-select-service">Escolher este</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="gallery-item reveal" data-category="tiara" data-service="Tiara desenhada" data-price="35">
+          <img src="img/tiara.deesenhada3.jpg" alt="Tiara desenhada baby hair" loading="lazy" />
+          <div class="gallery-overlay">
+            <span class="cat-badge">R$ 35</span>
+            <h3>Tiara Desenhada</h3>
+            <p>Acabamento com baby hair e pingente de fada</p>
+            <div class="gallery-btns">
+              <button class="btn-zoom" title="Ampliar foto"><i class="fa-solid fa-magnifying-glass-plus"></i></button>
+              <button class="btn-select-service">Escolher este</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="gallery-item reveal" data-category="tiara" data-service="Tiara desenhada" data-price="35">
+          <img src="img/tiara.desenhada2.jpg" alt="Zoom nas divisões da tiara" loading="lazy" />
+          <div class="gallery-overlay">
+            <span class="cat-badge">R$ 35</span>
+            <h3>Tiara Desenhada</h3>
+            <p>Precisão nos gomos e brilho natural</p>
+            <div class="gallery-btns">
+              <button class="btn-zoom" title="Ampliar foto"><i class="fa-solid fa-magnifying-glass-plus"></i></button>
+              <button class="btn-select-service">Escolher este</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Nagô Topo -->
+        <article class="gallery-item reveal" data-category="nago" data-service="Nagô topo" data-price="30">
+          <img src="img/nago.topo1.jpg" alt="Nagô topo com trevo" loading="lazy" />
+          <div class="gallery-overlay">
+            <span class="cat-badge">R$ 30</span>
+            <h3>Nagô Topo</h3>
+            <p>Tranças no topo com cachos soltos e pingente trevo</p>
+            <div class="gallery-btns">
+              <button class="btn-zoom" title="Ampliar foto"><i class="fa-solid fa-magnifying-glass-plus"></i></button>
+              <button class="btn-select-service">Escolher este</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="gallery-item reveal" data-category="nago" data-service="Nagô topo" data-price="30">
+          <img src="img/nago.topo.jpg" alt="Nagô topo com fitilho rosa" loading="lazy" />
+          <div class="gallery-overlay">
+            <span class="cat-badge">R$ 30</span>
+            <h3>Nagô Topo</h3>
+            <p>Estilizada com fitilho neon e anéis prateados</p>
+            <div class="gallery-btns">
+              <button class="btn-zoom" title="Ampliar foto"><i class="fa-solid fa-magnifying-glass-plus"></i></button>
+              <button class="btn-select-service">Escolher este</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Boxeadora -->
+        <article class="gallery-item reveal" data-category="boxeadora" data-service="Boxeadora" data-price="40">
+          <img src="img/boxeeadora1.jpeg" alt="Trança Boxeadora" loading="lazy" />
+          <div class="gallery-overlay">
+            <span class="cat-badge">R$ 40</span>
+            <h3>Boxeadora</h3>
+            <p>Duas tranças longas volumosas com mechas frontais</p>
+            <div class="gallery-btns">
+              <button class="btn-zoom" title="Ampliar foto"><i class="fa-solid fa-magnifying-glass-plus"></i></button>
+              <button class="btn-select-service">Escolher este</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="gallery-item reveal" data-category="boxeadora" data-service="Boxeadora" data-price="40">
+          <img src="img/boxeadora.jpeg" alt="Tranças alimentadas estilo boxeadora" loading="lazy" />
+          <div class="gallery-overlay">
+            <span class="cat-badge">R$ 40</span>
+            <h3>Boxeadora Estilizada</h3>
+            <p>Tranças laterais alimentadas com caimento longo</p>
+            <div class="gallery-btns">
+              <button class="btn-zoom" title="Ampliar foto"><i class="fa-solid fa-magnifying-glass-plus"></i></button>
+              <button class="btn-select-service">Escolher este</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Lateral -->
+        <article class="gallery-item reveal" data-category="lateral" data-service="Lateral" data-price="20">
+          <img src="img/lateral1.jpg" alt="Trança Lateral com pingente" loading="lazy" />
+          <div class="gallery-overlay">
+            <span class="cat-badge">R$ 20</span>
+            <h3>Trança Lateral</h3>
+            <p>Duas tranças laterais delicadas com anéis dourados</p>
+            <div class="gallery-btns">
+              <button class="btn-zoom" title="Ampliar foto"><i class="fa-solid fa-magnifying-glass-plus"></i></button>
+              <button class="btn-select-service">Escolher este</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="gallery-item reveal" data-category="lateral" data-service="Lateral" data-price="20">
+          <img src="img/lateral.jpg" alt="Detalhe trança lateral" loading="lazy" />
+          <div class="gallery-overlay">
+            <span class="cat-badge">R$ 20</span>
+            <h3>Trança Lateral</h3>
+            <p>Alinhamento perfeito com pingente de concha</p>
+            <div class="gallery-btns">
+              <button class="btn-zoom" title="Ampliar foto"><i class="fa-solid fa-magnifying-glass-plus"></i></button>
+              <button class="btn-select-service">Escolher este</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Cabeça Toda -->
+        <article class="gallery-item reveal" data-category="cabeca" data-service="Cabeça toda" data-price="60">
+          <img src="img/cabecatoda.jpg" alt="Trança cabeça toda desenhada" loading="lazy" />
+          <div class="gallery-overlay">
+            <span class="cat-badge">R$ 60</span>
+            <h3>Cabeça Toda</h3>
+            <p>Desenho completo cruzado no topo com pingentes</p>
+            <div class="gallery-btns">
+              <button class="btn-zoom" title="Ampliar foto"><i class="fa-solid fa-magnifying-glass-plus"></i></button>
+              <button class="btn-select-service">Escolher este</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tabela de Preços + Flyer Oficial -->
+  <section class="section pricing" id="precos">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">VALORES</span>
+        <h2>Tabela de Preços</h2>
+        <p>Clique em qualquer opção abaixo para adicionar direto ao seu agendamento.</p>
+      </div>
+
+      <div class="pricing-wrapper">
+        <div class="price-card-board reveal">
+          <div class="pin-icon" aria-hidden="true"><i class="fa-solid fa-thumbtack"></i></div>
+          <div class="price-board-header">
+            <h3>TABELA DE PREÇOS</h3>
+            <span>Cyarah Cabelos Naturais</span>
+          </div>
+
+          <ul class="price-list">
+            <li data-service="Trança normal" data-price="10">
+              <div class="service-info">
+                <span class="dot"></span>
+                <strong>Trança normal</strong>
+              </div>
+              <span class="price-tag">R$ 10</span>
+            </li>
+            <li data-service="Lateral" data-price="20">
+              <div class="service-info">
+                <span class="dot"></span>
+                <strong>Lateral</strong>
+              </div>
+              <span class="price-tag">R$ 20</span>
+            </li>
+            <li data-service="Nagô topo" data-price="30">
+              <div class="service-info">
+                <span class="dot"></span>
+                <strong>Nagô topo</strong>
+              </div>
+              <span class="price-tag">R$ 30</span>
+            </li>
+            <li data-service="Tiara desenhada" data-price="35">
+              <div class="service-info">
+                <span class="dot"></span>
+                <strong>Tiara desenhada</strong>
+              </div>
+              <span class="price-tag">R$ 35</span>
+            </li>
+            <li data-service="Boxeadora" data-price="40">
+              <div class="service-info">
+                <span class="dot"></span>
+                <strong>Boxeadora</strong>
+              </div>
+              <span class="price-tag">R$ 40</span>
+            </li>
+            <li data-service="Cabeça toda" data-price="60">
+              <div class="service-info">
+                <span class="dot"></span>
+                <strong>Cabeça toda</strong>
+              </div>
+              <span class="price-tag">R$ 60</span>
+            </li>
+            <li class="addon-item" id="togglePingentePrice">
+              <div class="service-info">
+                <span class="dot"></span>
+                <strong>Pingente (Adicional)</strong>
+              </div>
+              <span class="price-tag">+ R$ 5</span>
+            </li>
+          </ul>
+
+          <div class="price-board-footer">
+            AGENDE SEU HORÁRIO AMIGAS 🥰
+          </div>
+        </div>
+
+        <div class="flyer-preview reveal">
+          <img src="img/1.jpg" alt="Tabela Oficial Cyarah Cabelos Naturais" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Seção de Agendamento Interativo -->
+  <section class="section booking" id="agendar">
+    <div class="container">
+      <div class="booking-box reveal">
+        <div class="booking-info">
+          <span class="section-tag">AGENDAMENTO RÁPIDO</span>
+          <h2>Monte seu atendimento</h2>
+          <p>
+            Escolha o modelo de trança, informe se deseja adicionar pingentes e envie seu pedido pronto direto para o WhatsApp da <strong>Cyarah</strong>.
+          </p>
+
+          <div class="thanks-banner">
+            <img src="img/2.jpg" alt="Obrigada pela visita - Cyarah Cabelos Naturais" />
+          </div>
+        </div>
+
+        <form class="booking-form" id="bookingForm">
+          <div class="form-group">
+            <label for="clientName">Seu Nome *</label>
+            <input type="text" id="clientName" placeholder="Ex: Maria Clara" required />
+          </div>
+
+          <div class="form-group">
+            <label for="braidStyle">Escolha o Modelo de Trança *</label>
+            <select id="braidStyle" required>
+              <option value="Trança normal" data-price="10">Trança normal — R$ 10,00</option>
+              <option value="Lateral" data-price="20">Lateral — R$ 20,00</option>
+              <option value="Nagô topo" data-price="30">Nagô topo — R$ 30,00</option>
+              <option value="Tiara desenhada" data-price="35" selected>Tiara desenhada — R$ 35,00</option>
+              <option value="Boxeadora" data-price="40">Boxeadora — R$ 40,00</option>
+              <option value="Cabeça toda" data-price="60">Cabeça toda — R$ 60,00</option>
+            </select>
+          </div>
+
+          <div class="form-group checkbox-group">
+            <label class="checkbox-card" for="addPingente">
+              <input type="checkbox" id="addPingente" />
+              <div class="checkbox-text">
+                <strong>Adicionar Pingentes</strong>
+                <span>Anéis ou pingentes decorativos (+ R$ 5,00 cada)</span>
+              </div>
+              <div class="qty-control" id="pingenteQtyWrapper" style="display: none;">
+                <button type="button" id="decQty">-</button>
+                <span id="pingenteQty">1</span>
+                <button type="button" id="incQty">+</button>
+              </div>
+            </label>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="preferredDate">Data Desejada *</label>
+              <input type="date" id="preferredDate" required />
+            </div>
+            <div class="form-group">
+              <label for="preferredPeriod">Turno / Horário *</label>
+              <select id="preferredPeriod" required>
+                <option value="Manhã">Manhã</option>
+                <option value="Tarde">Tarde</option>
+                <option value="Noite">Noite</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="notes">Observações (opcional)</label>
+            <textarea id="notes" rows="2" placeholder="Ex: Gostaria de pingente dourado, igual à foto da tiara..."></textarea>
+          </div>
+
+          <div class="total-summary">
+            <span>Valor Estimado:</span>
+            <strong id="totalPriceDisplay">R$ 35,00</strong>
+          </div>
+
+          <button type="submit" class="btn btn-whatsapp-submit">
+            <i class="fa-brands fa-whatsapp"></i> Confirmar e Enviar no WhatsApp
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-content">
+      <div>
+        <span class="brand-script">Cyarah</span>
+        <p>Cabelos Naturais • Beleza, autoestima e cuidado em cada trança.</p>
+      </div>
+      <div class="footer-socials">
+        <a href="https://instagram.com/cyarah_braidsss" target="_blank" rel="noopener noreferrer">
+          <i class="fa-brands fa-instagram"></i> @cyarah_braidsss
+        </a>
+        <a href="https://wa.me/559998522708" target="_blank" rel="noopener noreferrer">
+          <i class="fa-brands fa-whatsapp"></i> (99) 98522-708
+        </a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; <span id="currentYear"></span> Cyarah Cabelos Naturais. Todos os direitos reservados.</p>
+    </div>
+  </footer>
+
+  <!-- Botão Flutuante WhatsApp -->
+  <a href="#agendar" class="whatsapp-float" title="Agendar pelo WhatsApp">
+    <i class="fa-brands fa-whatsapp"></i>
+    <span>Agendar</span>
+  </a>
+
+  <!-- Lightbox Modal para Ampliar Fotos -->
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <button class="lightbox-close" id="lightboxClose" aria-label="Fechar">&times;</button>
+    <div class="lightbox-content">
+      <img src="" alt="Visualização da trança" id="lightboxImg" />
+      <div class="lightbox-caption">
+        <h3 id="lightboxTitle"></h3>
+        <p id="lightboxDesc"></p>
+        <button class="btn btn-primary" id="lightboxBookBtn">Agendar este modelo</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Número do WhatsApp com DDI 55 + DDD 99
+      const WHATSAPP_NUMBER = '559998522708';
+
+      // Ano atual no rodapé
+      document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+      // 1. Criar borboletas animadas no fundo
+      const butterfliesBg = document.getElementById('butterfliesBg');
+      const butterflyCount = 12;
+      for (let i = 0; i < butterflyCount; i++) {
+        const b = document.createElement('div');
+        b.className = 'butterfly';
+        b.innerHTML = '🦋';
+        b.style.left = `${Math.random() * 100}%`;
+        b.style.animationDuration = `${14 + Math.random() * 14}s`;
+        b.style.animationDelay = `${Math.random() * 10}s`;
+        b.style.fontSize = `${1.2 + Math.random() * 1.4}rem`;
+        butterfliesBg.appendChild(b);
+      }
+
+      // 2. Menu Mobile
+      const menuToggle = document.getElementById('menuToggle');
+      const navLinks = document.getElementById('navLinks');
+      menuToggle.addEventListener('click', () => {
+        navLinks.classList.toggle('active');
+      });
+
+      navLinks.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => navLinks.classList.remove('active'));
+      });
+
+      // 3. Animação de entrada ao rolar a página (Scroll Reveal)
+      const revealElements = document.querySelectorAll('.reveal');
+      const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+
+      revealElements.forEach(el => revealObserver.observe(el));
+
+      // 4. Filtro da Galeria
+      const filterButtons = document.querySelectorAll('.filter-btn');
+      const galleryItems = document.querySelectorAll('.gallery-item');
+
+      filterButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+          filterButtons.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+
+          const filter = btn.dataset.filter;
+          galleryItems.forEach(item => {
+            if (filter === 'todos' || item.dataset.category === filter) {
+              item.classList.remove('hide');
+            } else {
+              item.classList.add('hide');
+            }
+          });
+        });
+      });
+
+      // 5. Lógica do Formulário de Agendamento & Cálculo Automático
+      const braidStyleSelect = document.getElementById('braidStyle');
+      const addPingenteCheckbox = document.getElementById('addPingente');
+      const pingenteQtyWrapper = document.getElementById('pingenteQtyWrapper');
+      const pingenteQtySpan = document.getElementById('pingenteQty');
+      const decQtyBtn = document.getElementById('decQty');
+      const incQtyBtn = document.getElementById('incQty');
+      const totalPriceDisplay = document.getElementById('totalPriceDisplay');
+      const preferredDateInput = document.getElementById('preferredDate');
+
+      // Definir data mínima como hoje
+      const today = new Date().toISOString().split('T')[0];
+      preferredDateInput.min = today;
+
+      let pingenteQty = 1;
+
+      function updateTotal() {
+        const selectedOption = braidStyleSelect.options[braidStyleSelect.selectedIndex];
+        const basePrice = Number(selectedOption.dataset.price || 0);
+        const addonPrice = addPingenteCheckbox.checked ? pingenteQty * 5 : 0;
+        const total = basePrice + addonPrice;
+        totalPriceDisplay.textContent = `R$ ${total.toFixed(2).replace('.', ',')}`;
+      }
+
+      braidStyleSelect.addEventListener('change', updateTotal);
+
+      addPingenteCheckbox.addEventListener('change', () => {
+        pingenteQtyWrapper.style.display = addPingenteCheckbox.checked ? 'flex' : 'none';
+        updateTotal();
+      });
+
+      decQtyBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        if (pingenteQty > 1) {
+          pingenteQty--;
+          pingenteQtySpan.textContent = pingenteQty;
+          updateTotal();
+        }
+      });
+
+      incQtyBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        pingenteQty++;
+        pingenteQtySpan.textContent = pingenteQty;
+        updateTotal();
+      });
+
+      // Função para selecionar serviço vindo da Galeria ou Tabela de Preços
+      function selectServiceAndScroll(serviceName) {
+        for (let i = 0; i < braidStyleSelect.options.length; i++) {
+          if (braidStyleSelect.options[i].value.toLowerCase() === serviceName.toLowerCase()) {
+            braidStyleSelect.selectedIndex = i;
+            break;
+          }
+        }
+        updateTotal();
+        document.getElementById('agendar').scrollIntoView({ behavior: 'smooth' });
+      }
+
+      // Botões "Escolher este" na galeria
+      document.querySelectorAll('.btn-select-service').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          const card = e.target.closest('.gallery-item');
+          selectServiceAndScroll(card.dataset.service);
+        });
+      });
+
+      // Cliques na Tabela de Preços
+      document.querySelectorAll('.price-list li[data-service]').forEach(li => {
+        li.addEventListener('click', () => {
+          selectServiceAndScroll(li.dataset.service);
+        });
+      });
+
+      document.getElementById('togglePingentePrice').addEventListener('click', () => {
+        addPingenteCheckbox.checked = true;
+        pingenteQtyWrapper.style.display = 'flex';
+        updateTotal();
+        document.getElementById('agendar').scrollIntoView({ behavior: 'smooth' });
+      });
+
+      // 6. Lightbox (Ampliar fotos)
+      const lightbox = document.getElementById('lightbox');
+      const lightboxImg = document.getElementById('lightboxImg');
+      const lightboxTitle = document.getElementById('lightboxTitle');
+      const lightboxDesc = document.getElementById('lightboxDesc');
+      const lightboxBookBtn = document.getElementById('lightboxBookBtn');
+      let currentLightboxService = '';
+
+      document.querySelectorAll('.btn-zoom').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          const card = e.target.closest('.gallery-item');
+          const img = card.querySelector('img');
+          lightboxImg.src = img.src;
+          lightboxTitle.textContent = card.querySelector('h3').textContent;
+          lightboxDesc.textContent = card.querySelector('p').textContent;
+          currentLightboxService = card.dataset.service;
+          lightbox.classList.add('open');
+        });
+      });
+
+      document.getElementById('lightboxClose').addEventListener('click', () => {
+        lightbox.classList.remove('open');
+      });
+
+      lightbox.addEventListener('click', (e) => {
+        if (e.target === lightbox) lightbox.classList.remove('open');
+      });
+
+      lightboxBookBtn.addEventListener('click', () => {
+        lightbox.classList.remove('open');
+        selectServiceAndScroll(currentLightboxService);
+      });
+
+      // 7. Envio para o WhatsApp
+      document.getElementById('bookingForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+
+        const name = document.getElementById('clientName').value.trim();
+        const service = braidStyleSelect.value;
+        const rawDate = preferredDateInput.value;
+        const formattedDate = rawDate ? rawDate.split('-').reverse().join('/') : 'A combinar';
+        const period = document.getElementById('preferredPeriod').value;
+        const notes = document.getElementById('notes').value.trim();
+        const total = totalPriceDisplay.textContent;
+
+        const pingenteText = addPingenteCheckbox.checked
+          ? `Sim (${pingenteQty}x - +R$ ${(pingenteQty * 5).toFixed(2).replace('.', ',')})`
+          : 'Não';
+
+        let message = `Olá, Cyarah! 🥰 Gostaria de agendar um horário:\n\n`;
+        message += `👤 *Nome:* ${name}\n`;
+        message += `💇🏾‍♀️ *Modelo:* ${service}\n`;
+        message += `✨ *Pingente:* ${pingenteText}\n`;
+        message += `📅 *Data:* ${formattedDate} (${period})\n`;
+        message += `💰 *Valor estimado:* ${total}\n`;
+
+        if (notes) {
+          message += `📝 *Obs:* ${notes}\n`;
+        }
+
+        const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+        window.open(whatsappUrl, '_blank');
+      });
+    });
+  </script>
+</body>
+</html>
