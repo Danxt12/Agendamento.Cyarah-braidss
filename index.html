@@ -440,11 +440,11 @@
       color: #edd0fc;
     }
 
-    /* Galeria Principais Modelos (1 de cada) */
+    /* Galeria Principais Modelos (1 de cada estilo) */
     .gallery-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 1.4rem;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
     }
 
     .gallery-item {
@@ -546,12 +546,10 @@
       background: var(--pink-neon);
     }
 
-    /* Tabela de Preços inspirada no Flyer */
+    /* Tabela de Preços Centralizada */
     .pricing-wrapper {
-      display: grid;
-      grid-template-columns: 1.1fr 0.9fr;
-      gap: 2.5rem;
-      align-items: center;
+      max-width: 620px;
+      margin: 0 auto;
     }
 
     .price-card-board {
@@ -650,19 +648,6 @@
       font-size: 1.05rem;
     }
 
-    .flyer-preview {
-      display: flex;
-      justify-content: center;
-    }
-
-    .flyer-preview img {
-      width: 100%;
-      max-width: 340px;
-      border-radius: 26px;
-      border: 4px solid var(--pink-neon);
-      box-shadow: var(--shadow-glow);
-    }
-
     /* Formulário de Agendamento */
     .booking-box {
       background: rgba(34, 0, 48, 0.85);
@@ -670,8 +655,9 @@
       border-radius: 32px;
       padding: 3rem;
       display: grid;
-      grid-template-columns: 0.9fr 1.1fr;
+      grid-template-columns: 0.85fr 1.15fr;
       gap: 3rem;
+      align-items: center;
       box-shadow: 0 25px 60px rgba(0, 0, 0, 0.45);
     }
 
@@ -682,15 +668,27 @@
 
     .booking-info p {
       color: #edd0fc;
-      margin-bottom: 1.8rem;
+      margin-bottom: 1.5rem;
     }
 
-    .thanks-banner img {
-      width: 100%;
-      max-width: 280px;
-      border-radius: 22px;
-      border: 3px solid var(--pink-neon);
-      box-shadow: var(--shadow-glow);
+    .booking-highlights {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .booking-highlights li {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      color: var(--pink-soft);
+      font-size: 0.96rem;
+    }
+
+    .booking-highlights i {
+      color: var(--pink-neon);
+      font-size: 1.1rem;
     }
 
     .booking-form {
@@ -968,7 +966,6 @@
     /* Responsividade */
     @media (max-width: 920px) {
       .hero-grid,
-      .pricing-wrapper,
       .booking-box {
         grid-template-columns: 1fr;
       }
@@ -979,10 +976,6 @@
 
       .booking-box {
         padding: 2rem 1.4rem;
-      }
-
-      .thanks-banner {
-        display: none;
       }
     }
 
@@ -1142,11 +1135,11 @@
 
         <!-- 2. Boxeadora -->
         <article class="gallery-item reveal" data-service="Boxeadora" data-price="40">
-          <img src="boxeadora.jpeg" alt="Trança Boxeadora" loading="lazy" />
+          <img src="boxeadora.jpg" alt="Trança Boxeadora" loading="lazy" />
           <div class="gallery-overlay">
             <span class="cat-badge">R$ 40</span>
             <h3>Boxeadora</h3>
-            <p>Tranças laterais alimentadas com caimento longo</p>
+            <p>Duas tranças alimentadas com divisão central perfeita</p>
             <div class="gallery-btns">
               <button class="btn-zoom" title="Ampliar foto"><i class="fa-solid fa-magnifying-glass-plus"></i></button>
               <button class="btn-select-service">Escolher este</button>
@@ -1154,13 +1147,13 @@
           </div>
         </article>
 
-        <!-- 3. Lateral -->
-        <article class="gallery-item reveal" data-service="Lateral" data-price="20">
-          <img src="lateral1.jpg" alt="Trança Lateral" loading="lazy" />
+        <!-- 3. Tiara Desenhada -->
+        <article class="gallery-item reveal" data-service="Tiara desenhada" data-price="35">
+          <img src="tiara.desenhada.jpg" alt="Tiara Desenhada" loading="lazy" />
           <div class="gallery-overlay">
-            <span class="cat-badge">R$ 20</span>
-            <h3>Lateral</h3>
-            <p>Duas tranças laterais delicadas com anéis dourados</p>
+            <span class="cat-badge">R$ 35</span>
+            <h3>Tiara Desenhada</h3>
+            <p>Desenho frontal com argolas e pingente dourado</p>
             <div class="gallery-btns">
               <button class="btn-zoom" title="Ampliar foto"><i class="fa-solid fa-magnifying-glass-plus"></i></button>
               <button class="btn-select-service">Escolher este</button>
@@ -1182,13 +1175,27 @@
           </div>
         </article>
 
-        <!-- 5. Tiara Desenhada -->
-        <article class="gallery-item reveal" data-service="Tiara desenhada" data-price="35">
-          <img src="tiara.desenhada.jpg" alt="Tiara Desenhada" loading="lazy" />
+        <!-- 5. Lateral -->
+        <article class="gallery-item reveal" data-service="Lateral" data-price="20">
+          <img src="lateral1.jpg" alt="Trança Lateral" loading="lazy" />
           <div class="gallery-overlay">
-            <span class="cat-badge">R$ 35</span>
-            <h3>Tiara Desenhada</h3>
-            <p>Desenho frontal com argolas e pingente dourado</p>
+            <span class="cat-badge">R$ 20</span>
+            <h3>Lateral</h3>
+            <p>Duas tranças laterais delicadas com anéis dourados</p>
+            <div class="gallery-btns">
+              <button class="btn-zoom" title="Ampliar foto"><i class="fa-solid fa-magnifying-glass-plus"></i></button>
+              <button class="btn-select-service">Escolher este</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- 6. Trança Normal -->
+        <article class="gallery-item reveal" data-service="Trança normal" data-price="10">
+          <img src="trancanormal.jpg" alt="Trança Normal" loading="lazy" />
+          <div class="gallery-overlay">
+            <span class="cat-badge">R$ 10</span>
+            <h3>Trança Normal</h3>
+            <p>Tranças frontais delicadas com acabamento e anéis</p>
             <div class="gallery-btns">
               <button class="btn-zoom" title="Ampliar foto"><i class="fa-solid fa-magnifying-glass-plus"></i></button>
               <button class="btn-select-service">Escolher este</button>
@@ -1199,7 +1206,7 @@
     </div>
   </section>
 
-  <!-- Tabela de Preços + Flyer Oficial -->
+  <!-- Tabela de Preços -->
   <section class="section pricing" id="precos">
     <div class="container">
       <div class="section-header reveal">
@@ -1272,10 +1279,6 @@
             AGENDE SEU HORÁRIO AMIGAS 🥰
           </div>
         </div>
-
-        <div class="flyer-preview reveal">
-          <img src="1.jpg" alt="Tabela Oficial Cyarah Cabelos Naturais" />
-        </div>
       </div>
     </div>
   </section>
@@ -1291,9 +1294,11 @@
             Escolha o modelo de trança, informe se deseja adicionar pingentes e envie seu pedido pronto direto para o WhatsApp da <strong>Cyarah</strong>.
           </p>
 
-          <div class="thanks-banner">
-            <img src="2.jpg" alt="Obrigada pela visita - Cyarah Cabelos Naturais" />
-          </div>
+          <ul class="booking-highlights">
+            <li><i class="fa-solid fa-check-circle"></i> Cálculo automático do valor total</li>
+            <li><i class="fa-solid fa-check-circle"></i> Opção de personalizar com pingentes</li>
+            <li><i class="fa-solid fa-check-circle"></i> Mensagem enviada pronta no WhatsApp</li>
+          </ul>
         </div>
 
         <form class="booking-form" id="bookingForm">
@@ -1426,10 +1431,11 @@
       // 2. Carrossel automático no Topo (Hero) com todas as fotos, nomes e preços
       const heroSlides = [
         { src: 'tiara.desenhada.jpg', label: 'Tiara Desenhada • R$ 35' },
+        { src: 'boxeadora.jpg', label: 'Boxeadora • R$ 40' },
         { src: 'cabecatoda1.jpeg', label: 'Cabeça Toda • R$ 60' },
-        { src: 'boxeadora.jpeg', label: 'Boxeadora • R$ 40' },
         { src: 'nago.topo1.jpg', label: 'Nagô Topo • R$ 30' },
         { src: 'lateral1.jpg', label: 'Lateral • R$ 20' },
+        { src: 'trancanormal.jpg', label: 'Trança Normal • R$ 10' },
         { src: 'tiara.desenha1.jpg', label: 'Tiara Desenhada • R$ 35' },
         { src: 'boxeeadora1.jpeg', label: 'Boxeadora • R$ 40' },
         { src: 'nago.topo.jpg', label: 'Nagô Topo • R$ 30' },
@@ -1446,7 +1452,6 @@
       let currentSlide = 0;
       let slideInterval;
 
-      // Criar os pontos indicadores
       heroSlides.forEach((_, idx) => {
         const dot = document.createElement('button');
         dot.type = 'button';
