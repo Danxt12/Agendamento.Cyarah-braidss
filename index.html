@@ -29,6 +29,27 @@
       margin: 0;
       padding: 0;
       box-sizing: border-box;
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      -ms-user-select: none;
+      user-select: none;
+      -webkit-touch-callout: none;
+    }
+
+    input,
+    textarea,
+    select {
+      -webkit-user-select: text;
+      -moz-user-select: text;
+      -ms-user-select: text;
+      user-select: text;
+    }
+
+    img {
+      -webkit-user-drag: none;
+      user-drag: none;
+      -webkit-touch-callout: none;
+      pointer-events: none;
     }
 
     html {
@@ -37,7 +58,7 @@
 
     body {
       font-family: 'Outfit', sans-serif;
-      background: radial-gradient(circle at top right, #6b0096 0%, var(--purple-main) 45%, var(--purple-dark) 100%);
+      background: var(--purple-dark);
       color: var(--white);
       overflow-x: hidden;
       line-height: 1.6;
@@ -86,7 +107,7 @@
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(44, 0, 62, 0.82);
+      background: rgba(44, 0, 62, 0.92);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid rgba(247, 148, 255, 0.2);
       transition: 0.3s ease;
@@ -671,7 +692,7 @@
       font-size: 1.05rem;
     }
 
-    /* Formulário de Agendamento com Logo e Agradecimento */
+    /* Formulário de Agendamento com Apenas a Logo PNG Transparente */
     .booking-box {
       background: rgba(34, 0, 48, 0.85);
       border: 2px solid rgba(247, 148, 255, 0.35);
@@ -691,42 +712,26 @@
 
     .booking-info p {
       color: #edd0fc;
-      margin-bottom: 1.6rem;
+      margin-bottom: 1.5rem;
     }
 
-    .brand-thanks-card {
-      background: #0a0a0a;
-      border: 2px solid var(--pink-neon);
-      border-radius: 24px;
-      padding: 1.4rem;
-      text-align: center;
-      box-shadow: var(--shadow-glow);
-      max-width: 310px;
+    .booking-logo-only {
+      background: transparent;
+      border: none;
+      padding: 0.5rem 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      max-width: 280px;
     }
 
-    .brand-thanks-card img {
+    .booking-logo-only img {
       width: 100%;
-      max-width: 210px;
+      max-width: 240px;
       height: auto;
       display: block;
-      margin: 0 auto 0.8rem;
-      border-radius: 14px;
-    }
-
-    .brand-thanks-card p {
-      margin-bottom: 0;
-      color: var(--pink-soft);
-      font-weight: 600;
-      font-size: 0.96rem;
-      line-height: 1.4;
-    }
-
-    .brand-thanks-card span {
-      display: block;
-      font-size: 0.82rem;
-      color: #d6a4eb;
-      font-weight: 400;
-      margin-top: 0.25rem;
+      background: transparent;
+      filter: drop-shadow(0 8px 20px rgba(247, 148, 255, 0.35));
     }
 
     .booking-form {
@@ -865,13 +870,33 @@
       transform: translateY(-3px);
     }
 
-    /* Footer */
+    /* Footer com Muito Obrigada pela Visita */
     .footer {
       position: relative;
       z-index: 1;
       background: #1c0029;
       border-top: 1px solid rgba(247, 148, 255, 0.2);
       padding-top: 3rem;
+    }
+
+    .footer-thanks-banner {
+      text-align: center;
+      margin-bottom: 2.2rem;
+      padding: 1.4rem 1rem;
+      background: rgba(247, 148, 255, 0.08);
+      border: 1px solid rgba(247, 148, 255, 0.3);
+      border-radius: 20px;
+    }
+
+    .footer-thanks-banner h3 {
+      font-size: 1.45rem;
+      color: var(--pink-neon);
+      margin-bottom: 0.25rem;
+    }
+
+    .footer-thanks-banner p {
+      color: var(--pink-soft);
+      font-size: 0.98rem;
     }
 
     .footer-content {
@@ -1021,7 +1046,7 @@
         padding: 2rem 1.4rem;
       }
 
-      .brand-thanks-card {
+      .booking-logo-only {
         margin: 0 auto;
       }
     }
@@ -1062,7 +1087,7 @@
     }
   </style>
 </head>
-<body>
+<body oncontextmenu="return false;" ondragstart="return false;" onselectstart="return false;">
   <!-- Partículas/Borboletas animadas no fundo -->
   <div class="butterflies-bg" aria-hidden="true" id="butterfliesBg"></div>
 
@@ -1338,7 +1363,7 @@
     </div>
   </section>
 
-  <!-- Seção de Agendamento Interativo com Logo PNG + Muito Obrigada pela Visita -->
+  <!-- Seção de Agendamento Interativo com Apenas a Logo Transparente -->
   <section class="section booking" id="agendar">
     <div class="container">
       <div class="booking-box reveal">
@@ -1349,16 +1374,12 @@
             Escolha o modelo de trança, informe se deseja adicionar pingentes e envie seu pedido pronto direto para o WhatsApp da <strong>Cyarah</strong>.
           </p>
 
-          <div class="brand-thanks-card">
+          <div class="booking-logo-only">
             <img
               src="logocyarah.png"
               onerror="if(!this.dataset.tried){this.dataset.tried=1;this.src='logocyarah.PNG';}"
               alt="Logo Cyarah Cabelos Naturais - Cabelos Lindos"
             />
-            <p>
-              Muito obrigada pela visita! 🥰
-              <span>Será um prazer realçar a sua beleza.</span>
-            </p>
           </div>
         </div>
 
@@ -1429,20 +1450,27 @@
     </div>
   </section>
 
-  <!-- Footer -->
+  <!-- Footer com Muito Obrigada pela Visita -->
   <footer class="footer">
-    <div class="container footer-content">
-      <div>
-        <span class="brand-script">Cyarah</span>
-        <p>Cabelos Naturais • Beleza, autoestima e cuidado em cada trança.</p>
+    <div class="container">
+      <div class="footer-thanks-banner reveal">
+        <h3>Muito obrigada pela visita! 🥰</h3>
+        <p>Será um prazer cuidar do seu cabelo e realçar ainda mais a sua beleza.</p>
       </div>
-      <div class="footer-socials">
-        <a href="https://instagram.com/cyarah_braidsss" target="_blank" rel="noopener noreferrer">
-          <i class="fa-brands fa-instagram"></i> @cyarah_braidsss
-        </a>
-        <a href="https://wa.me/5599985422708" target="_blank" rel="noopener noreferrer">
-          <i class="fa-brands fa-whatsapp"></i> (99) 98542-2708
-        </a>
+
+      <div class="footer-content">
+        <div>
+          <span class="brand-script">Cyarah</span>
+          <p>Cabelos Naturais • Beleza, autoestima e cuidado em cada trança.</p>
+        </div>
+        <div class="footer-socials">
+          <a href="https://instagram.com/cyarah_braidsss" target="_blank" rel="noopener noreferrer">
+            <i class="fa-brands fa-instagram"></i> @cyarah_braidsss
+          </a>
+          <a href="https://wa.me/5599985422708" target="_blank" rel="noopener noreferrer">
+            <i class="fa-brands fa-whatsapp"></i> (99) 98542-2708
+          </a>
+        </div>
       </div>
     </div>
     <div class="footer-bottom">
@@ -1471,6 +1499,28 @@
 
   <script>
     document.addEventListener('DOMContentLoaded', () => {
+      // Bloqueio de botão direito, arrastar imagens, cópia e atalhos de salvamento/inspeção
+      document.addEventListener('contextmenu', (e) => e.preventDefault());
+      document.addEventListener('dragstart', (e) => e.preventDefault());
+      document.addEventListener('copy', (e) => {
+        if (!['INPUT', 'TEXTAREA'].includes(e.target.tagName)) {
+          e.preventDefault();
+        }
+      });
+      document.addEventListener('keydown', (e) => {
+        const key = e.key.toLowerCase();
+        if (
+          e.key === 'F12' ||
+          (e.ctrlKey && ['s', 'u', 'p', 'c'].includes(key)) ||
+          (e.ctrlKey && e.shiftKey && ['i', 'j', 'c'].includes(key)) ||
+          (e.metaKey && ['s', 'u', 'p', 'c'].includes(key))
+        ) {
+          if (!['INPUT', 'TEXTAREA'].includes(e.target.tagName)) {
+            e.preventDefault();
+          }
+        }
+      });
+
       // Número do WhatsApp com DDI 55 + DDD 99 + 98542-2708
       const WHATSAPP_NUMBER = '5599985422708';
 
