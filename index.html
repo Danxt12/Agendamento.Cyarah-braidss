@@ -296,6 +296,7 @@
       position: relative;
       width: 100%;
       max-width: 390px;
+      animation: gentleFloat 5s ease-in-out infinite;
     }
 
     .main-hero-img {
@@ -305,7 +306,12 @@
       border-radius: 32px;
       border: 4px solid var(--pink-neon);
       box-shadow: var(--shadow-glow);
-      animation: gentleFloat 5s ease-in-out infinite;
+      transition: opacity 0.4s ease, transform 0.4s ease;
+    }
+
+    .main-hero-img.fading {
+      opacity: 0.25;
+      transform: scale(0.98);
     }
 
     @keyframes gentleFloat {
@@ -320,12 +326,14 @@
       color: var(--white);
       padding: 0.6rem 1.1rem;
       border-radius: 50px;
-      font-size: 0.85rem;
+      font-size: 0.88rem;
       font-weight: 700;
       box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
       display: flex;
       align-items: center;
       gap: 0.45rem;
+      z-index: 2;
+      transition: transform 0.3s ease;
     }
 
     .floating-tag i {
@@ -340,6 +348,64 @@
     .tag-bottom {
       bottom: 24px;
       right: -15px;
+    }
+
+    /* Controles do Carrossel no Hero */
+    .carousel-controls {
+      position: absolute;
+      top: 50%;
+      left: 12px;
+      right: 12px;
+      transform: translateY(-50%);
+      display: flex;
+      justify-content: space-between;
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    .carousel-btn {
+      pointer-events: auto;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--pink-neon);
+      background: rgba(44, 0, 62, 0.85);
+      color: var(--white);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: 0.25s;
+    }
+
+    .carousel-btn:hover {
+      background: var(--pink-neon);
+      color: var(--purple-dark);
+    }
+
+    .carousel-dots {
+      position: absolute;
+      bottom: 14px;
+      left: 20px;
+      display: flex;
+      gap: 5px;
+      z-index: 3;
+    }
+
+    .carousel-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.4);
+      border: none;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .carousel-dot.active {
+      width: 18px;
+      border-radius: 10px;
+      background: var(--pink-neon);
     }
 
     /* Seções Gerais */
@@ -374,39 +440,11 @@
       color: #edd0fc;
     }
 
-    /* Filtros e Galeria */
-    .filter-buttons {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 0.7rem;
-      margin-bottom: 2.5rem;
-    }
-
-    .filter-btn {
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(247, 148, 255, 0.35);
-      color: var(--white);
-      padding: 0.6rem 1.3rem;
-      border-radius: 50px;
-      font-family: inherit;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.25s ease;
-    }
-
-    .filter-btn:hover,
-    .filter-btn.active {
-      background: var(--pink-neon);
-      color: var(--purple-dark);
-      border-color: var(--pink-neon);
-      transform: translateY(-2px);
-    }
-
+    /* Galeria Principais Modelos (1 de cada) */
     .gallery-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
-      gap: 1.5rem;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.4rem;
     }
 
     .gallery-item {
@@ -418,10 +456,6 @@
       border: 2px solid rgba(247, 148, 255, 0.25);
       box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
       transition: transform 0.35s ease, box-shadow 0.35s ease;
-    }
-
-    .gallery-item.hide {
-      display: none;
     }
 
     .gallery-item:hover {
@@ -448,7 +482,7 @@
       display: flex;
       flex-direction: column;
       justify-content: flex-end;
-      padding: 1.4rem;
+      padding: 1.3rem;
       transition: 0.3s ease;
     }
 
@@ -465,12 +499,12 @@
     }
 
     .gallery-overlay h3 {
-      font-size: 1.25rem;
+      font-size: 1.2rem;
       margin-bottom: 0.25rem;
     }
 
     .gallery-overlay p {
-      font-size: 0.88rem;
+      font-size: 0.85rem;
       color: #edd0fc;
       margin-bottom: 1rem;
     }
@@ -1013,7 +1047,7 @@
     </div>
   </header>
 
-  <!-- Hero Section -->
+  <!-- Hero Section com Carrossel de Todas as Fotos, Nomes e Preços -->
   <section class="hero" id="inicio">
     <div class="container hero-grid">
       <div class="hero-text reveal">
@@ -1053,44 +1087,52 @@
 
       <div class="hero-visual reveal">
         <div class="hero-card-stack">
-          <img src="tiara.desenhada.jpg" alt="Tiara Desenhada Cyarah Cabelos Naturais" class="main-hero-img" />
+          <img src="tiara.desenhada.jpg" alt="Modelo de Trança Cyarah Cabelos Naturais" class="main-hero-img" id="heroCarouselImg" />
+
+          <!-- Etiqueta Dinâmica com Nome e Preço -->
           <div class="floating-tag tag-top">
-            <i class="fa-solid fa-sparkles"></i> Tiara Desenhada • R$ 35
+            <i class="fa-solid fa-sparkles"></i>
+            <span id="heroCarouselLabel">Tiara Desenhada • R$ 35</span>
           </div>
+
           <div class="floating-tag tag-bottom">
             <i class="fa-solid fa-gem"></i> Pingentes • +R$ 5
           </div>
+
+          <!-- Botões Anterior/Próximo -->
+          <div class="carousel-controls">
+            <button type="button" class="carousel-btn" id="heroPrevBtn" aria-label="Foto anterior">
+              <i class="fa-solid fa-chevron-left"></i>
+            </button>
+            <button type="button" class="carousel-btn" id="heroNextBtn" aria-label="Próxima foto">
+              <i class="fa-solid fa-chevron-right"></i>
+            </button>
+          </div>
+
+          <!-- Indicadores (bolinhas) -->
+          <div class="carousel-dots" id="heroCarouselDots"></div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Galeria / Portfólio com Filtro -->
+  <!-- Galeria / Portfólio: Apenas 1 Foto Principal de Cada Modelo -->
   <section class="section portfolio" id="portfolio">
     <div class="container">
       <div class="section-header reveal">
-        <span class="section-tag">PORTFÓLIO</span>
-        <h2>Nossos Trabalhos</h2>
-        <p>Filtre por estilo ou clique na foto para ampliar e já selecionar para o seu agendamento.</p>
-      </div>
-
-      <div class="filter-buttons reveal" id="filterButtons">
-        <button class="filter-btn active" data-filter="todos">Todos</button>
-        <button class="filter-btn" data-filter="tiara">Tiara Desenhada</button>
-        <button class="filter-btn" data-filter="nago">Nagô Topo</button>
-        <button class="filter-btn" data-filter="boxeadora">Boxeadora</button>
-        <button class="filter-btn" data-filter="lateral">Lateral</button>
-        <button class="filter-btn" data-filter="cabeca">Cabeça Toda</button>
+        <span class="section-tag">MODELOS PRINCIPAIS</span>
+        <h2>Escolha sua Trança</h2>
+        <p>Clique na foto para ampliar ou em <strong>"Escolher este"</strong> para ir direto ao agendamento.</p>
       </div>
 
       <div class="gallery-grid" id="galleryGrid">
-        <!-- Tiara Desenhada -->
-        <article class="gallery-item reveal" data-category="tiara" data-service="Tiara desenhada" data-price="35">
-          <img src="tiara.desenhada.jpg" alt="Tiara desenhada com pingente" loading="lazy" />
+        <!-- 1. Cabeça Toda -->
+        <article class="gallery-item reveal" data-service="Cabeça toda" data-price="60">
+          <img src="cabecatoda1.jpeg" alt="Cabeça Toda" loading="lazy" />
           <div class="gallery-overlay">
-            <span class="cat-badge">R$ 35</span>
-            <h3>Tiara Desenhada</h3>
-            <p>Desenho frontal com argolas e pingente dourado</p>
+            <span class="cat-badge">R$ 60</span>
+            <h3>Cabeça Toda</h3>
+            <p>Tranças alimentadas completas com acabamento limpo</p>
             <div class="gallery-btns">
               <button class="btn-zoom" title="Ampliar foto"><i class="fa-solid fa-magnifying-glass-plus"></i></button>
               <button class="btn-select-service">Escolher este</button>
@@ -1098,12 +1140,13 @@
           </div>
         </article>
 
-        <article class="gallery-item reveal" data-category="tiara" data-service="Tiara desenhada" data-price="35">
-          <img src="tiara.desenha1.jpg" alt="Detalhe tiara desenhada" loading="lazy" />
+        <!-- 2. Boxeadora -->
+        <article class="gallery-item reveal" data-service="Boxeadora" data-price="40">
+          <img src="boxeadora.jpeg" alt="Trança Boxeadora" loading="lazy" />
           <div class="gallery-overlay">
-            <span class="cat-badge">R$ 35</span>
-            <h3>Tiara Desenhada</h3>
-            <p>Divisões geométricas e acabamento com anéis</p>
+            <span class="cat-badge">R$ 40</span>
+            <h3>Boxeadora</h3>
+            <p>Tranças laterais alimentadas com caimento longo</p>
             <div class="gallery-btns">
               <button class="btn-zoom" title="Ampliar foto"><i class="fa-solid fa-magnifying-glass-plus"></i></button>
               <button class="btn-select-service">Escolher este</button>
@@ -1111,12 +1154,13 @@
           </div>
         </article>
 
-        <article class="gallery-item reveal" data-category="tiara" data-service="Tiara desenhada" data-price="35">
-          <img src="tiara.desenhada3.jpg" alt="Tiara desenhada lateral" loading="lazy" />
+        <!-- 3. Lateral -->
+        <article class="gallery-item reveal" data-service="Lateral" data-price="20">
+          <img src="lateral1.jpg" alt="Trança Lateral" loading="lazy" />
           <div class="gallery-overlay">
-            <span class="cat-badge">R$ 35</span>
-            <h3>Tiara Desenhada</h3>
-            <p>Curvas suaves com anéis dourados</p>
+            <span class="cat-badge">R$ 20</span>
+            <h3>Lateral</h3>
+            <p>Duas tranças laterais delicadas com anéis dourados</p>
             <div class="gallery-btns">
               <button class="btn-zoom" title="Ampliar foto"><i class="fa-solid fa-magnifying-glass-plus"></i></button>
               <button class="btn-select-service">Escolher este</button>
@@ -1124,35 +1168,9 @@
           </div>
         </article>
 
-        <article class="gallery-item reveal" data-category="tiara" data-service="Tiara desenhada" data-price="35">
-          <img src="tiara.deesenhada3.jpg" alt="Tiara desenhada baby hair" loading="lazy" />
-          <div class="gallery-overlay">
-            <span class="cat-badge">R$ 35</span>
-            <h3>Tiara Desenhada</h3>
-            <p>Acabamento com baby hair e pingente de fada</p>
-            <div class="gallery-btns">
-              <button class="btn-zoom" title="Ampliar foto"><i class="fa-solid fa-magnifying-glass-plus"></i></button>
-              <button class="btn-select-service">Escolher este</button>
-            </div>
-          </div>
-        </article>
-
-        <article class="gallery-item reveal" data-category="tiara" data-service="Tiara desenhada" data-price="35">
-          <img src="tiara.desenhada2.jpg" alt="Zoom nas divisões da tiara" loading="lazy" />
-          <div class="gallery-overlay">
-            <span class="cat-badge">R$ 35</span>
-            <h3>Tiara Desenhada</h3>
-            <p>Precisão nos gomos e brilho natural</p>
-            <div class="gallery-btns">
-              <button class="btn-zoom" title="Ampliar foto"><i class="fa-solid fa-magnifying-glass-plus"></i></button>
-              <button class="btn-select-service">Escolher este</button>
-            </div>
-          </div>
-        </article>
-
-        <!-- Nagô Topo -->
-        <article class="gallery-item reveal" data-category="nago" data-service="Nagô topo" data-price="30">
-          <img src="nago.topo1.jpg" alt="Nagô topo com trevo" loading="lazy" />
+        <!-- 4. Nagô Topo -->
+        <article class="gallery-item reveal" data-service="Nagô topo" data-price="30">
+          <img src="nago.topo1.jpg" alt="Nagô Topo" loading="lazy" />
           <div class="gallery-overlay">
             <span class="cat-badge">R$ 30</span>
             <h3>Nagô Topo</h3>
@@ -1164,80 +1182,13 @@
           </div>
         </article>
 
-        <article class="gallery-item reveal" data-category="nago" data-service="Nagô topo" data-price="30">
-          <img src="nago.topo.jpg" alt="Nagô topo com fitilho rosa" loading="lazy" />
+        <!-- 5. Tiara Desenhada -->
+        <article class="gallery-item reveal" data-service="Tiara desenhada" data-price="35">
+          <img src="tiara.desenhada.jpg" alt="Tiara Desenhada" loading="lazy" />
           <div class="gallery-overlay">
-            <span class="cat-badge">R$ 30</span>
-            <h3>Nagô Topo</h3>
-            <p>Estilizada com fitilho neon e anéis prateados</p>
-            <div class="gallery-btns">
-              <button class="btn-zoom" title="Ampliar foto"><i class="fa-solid fa-magnifying-glass-plus"></i></button>
-              <button class="btn-select-service">Escolher este</button>
-            </div>
-          </div>
-        </article>
-
-        <!-- Boxeadora -->
-        <article class="gallery-item reveal" data-category="boxeadora" data-service="Boxeadora" data-price="40">
-          <img src="boxeeadora1.jpeg" alt="Trança Boxeadora" loading="lazy" />
-          <div class="gallery-overlay">
-            <span class="cat-badge">R$ 40</span>
-            <h3>Boxeadora</h3>
-            <p>Duas tranças longas volumosas com mechas frontais</p>
-            <div class="gallery-btns">
-              <button class="btn-zoom" title="Ampliar foto"><i class="fa-solid fa-magnifying-glass-plus"></i></button>
-              <button class="btn-select-service">Escolher este</button>
-            </div>
-          </div>
-        </article>
-
-        <article class="gallery-item reveal" data-category="boxeadora" data-service="Boxeadora" data-price="40">
-          <img src="boxeadora.jpeg" alt="Tranças alimentadas estilo boxeadora" loading="lazy" />
-          <div class="gallery-overlay">
-            <span class="cat-badge">R$ 40</span>
-            <h3>Boxeadora Estilizada</h3>
-            <p>Tranças laterais alimentadas com caimento longo</p>
-            <div class="gallery-btns">
-              <button class="btn-zoom" title="Ampliar foto"><i class="fa-solid fa-magnifying-glass-plus"></i></button>
-              <button class="btn-select-service">Escolher este</button>
-            </div>
-          </div>
-        </article>
-
-        <!-- Lateral -->
-        <article class="gallery-item reveal" data-category="lateral" data-service="Lateral" data-price="20">
-          <img src="lateral1.jpg" alt="Trança Lateral com pingente" loading="lazy" />
-          <div class="gallery-overlay">
-            <span class="cat-badge">R$ 20</span>
-            <h3>Trança Lateral</h3>
-            <p>Duas tranças laterais delicadas com anéis dourados</p>
-            <div class="gallery-btns">
-              <button class="btn-zoom" title="Ampliar foto"><i class="fa-solid fa-magnifying-glass-plus"></i></button>
-              <button class="btn-select-service">Escolher este</button>
-            </div>
-          </div>
-        </article>
-
-        <article class="gallery-item reveal" data-category="lateral" data-service="Lateral" data-price="20">
-          <img src="lateral.jpg" alt="Detalhe trança lateral" loading="lazy" />
-          <div class="gallery-overlay">
-            <span class="cat-badge">R$ 20</span>
-            <h3>Trança Lateral</h3>
-            <p>Alinhamento perfeito com pingente de concha</p>
-            <div class="gallery-btns">
-              <button class="btn-zoom" title="Ampliar foto"><i class="fa-solid fa-magnifying-glass-plus"></i></button>
-              <button class="btn-select-service">Escolher este</button>
-            </div>
-          </div>
-        </article>
-
-        <!-- Cabeça Toda -->
-        <article class="gallery-item reveal" data-category="cabeca" data-service="Cabeça toda" data-price="60">
-          <img src="cabecatoda.jpg" alt="Trança cabeça toda desenhada" loading="lazy" />
-          <div class="gallery-overlay">
-            <span class="cat-badge">R$ 60</span>
-            <h3>Cabeça Toda</h3>
-            <p>Desenho completo cruzado no topo com pingentes</p>
+            <span class="cat-badge">R$ 35</span>
+            <h3>Tiara Desenhada</h3>
+            <p>Desenho frontal com argolas e pingente dourado</p>
             <div class="gallery-btns">
               <button class="btn-zoom" title="Ampliar foto"><i class="fa-solid fa-magnifying-glass-plus"></i></button>
               <button class="btn-select-service">Escolher este</button>
@@ -1461,8 +1412,7 @@
 
       // 1. Criar borboletas animadas no fundo
       const butterfliesBg = document.getElementById('butterfliesBg');
-      const butterflyCount = 12;
-      for (let i = 0; i < butterflyCount; i++) {
+      for (let i = 0; i < 12; i++) {
         const b = document.createElement('div');
         b.className = 'butterfly';
         b.innerHTML = '🦋';
@@ -1473,7 +1423,74 @@
         butterfliesBg.appendChild(b);
       }
 
-      // 2. Menu Mobile
+      // 2. Carrossel automático no Topo (Hero) com todas as fotos, nomes e preços
+      const heroSlides = [
+        { src: 'tiara.desenhada.jpg', label: 'Tiara Desenhada • R$ 35' },
+        { src: 'cabecatoda1.jpeg', label: 'Cabeça Toda • R$ 60' },
+        { src: 'boxeadora.jpeg', label: 'Boxeadora • R$ 40' },
+        { src: 'nago.topo1.jpg', label: 'Nagô Topo • R$ 30' },
+        { src: 'lateral1.jpg', label: 'Lateral • R$ 20' },
+        { src: 'tiara.desenha1.jpg', label: 'Tiara Desenhada • R$ 35' },
+        { src: 'boxeeadora1.jpeg', label: 'Boxeadora • R$ 40' },
+        { src: 'nago.topo.jpg', label: 'Nagô Topo • R$ 30' },
+        { src: 'cabecatoda.jpg', label: 'Cabeça Toda • R$ 60' },
+        { src: 'tiara.desenhada3.jpg', label: 'Tiara Desenhada • R$ 35' },
+        { src: 'lateral.jpg', label: 'Lateral • R$ 20' },
+        { src: 'tiara.deesenhada3.jpg', label: 'Tiara Desenhada • R$ 35' },
+        { src: 'tiara.desenhada2.jpg', label: 'Tiara Desenhada • R$ 35' }
+      ];
+
+      const heroImg = document.getElementById('heroCarouselImg');
+      const heroLabel = document.getElementById('heroCarouselLabel');
+      const heroDotsContainer = document.getElementById('heroCarouselDots');
+      let currentSlide = 0;
+      let slideInterval;
+
+      // Criar os pontos indicadores
+      heroSlides.forEach((_, idx) => {
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.className = idx === 0 ? 'carousel-dot active' : 'carousel-dot';
+        dot.setAttribute('aria-label', `Ver foto ${idx + 1}`);
+        dot.addEventListener('click', () => {
+          goToSlide(idx);
+          resetSlideTimer();
+        });
+        heroDotsContainer.appendChild(dot);
+      });
+
+      const dots = heroDotsContainer.querySelectorAll('.carousel-dot');
+
+      function goToSlide(index) {
+        currentSlide = (index + heroSlides.length) % heroSlides.length;
+        heroImg.classList.add('fading');
+
+        setTimeout(() => {
+          heroImg.src = heroSlides[currentSlide].src;
+          heroLabel.textContent = heroSlides[currentSlide].label;
+          dots.forEach((d, i) => d.classList.toggle('active', i === currentSlide));
+          heroImg.classList.remove('fading');
+        }, 200);
+      }
+
+      function resetSlideTimer() {
+        clearInterval(slideInterval);
+        slideInterval = setInterval(() => goToSlide(currentSlide + 1), 3200);
+      }
+
+      document.getElementById('heroPrevBtn').addEventListener('click', () => {
+        goToSlide(currentSlide - 1);
+        resetSlideTimer();
+      });
+
+      document.getElementById('heroNextBtn').addEventListener('click', () => {
+        goToSlide(currentSlide + 1);
+        resetSlideTimer();
+      });
+
+      resetSlideTimer();
+
+      // 3. Menu Mobile
       const menuToggle = document.getElementById('menuToggle');
       const navLinks = document.getElementById('navLinks');
       menuToggle.addEventListener('click', () => {
@@ -1484,7 +1501,7 @@
         link.addEventListener('click', () => navLinks.classList.remove('active'));
       });
 
-      // 3. Animação de entrada ao rolar a página (Scroll Reveal)
+      // 4. Animação de entrada ao rolar a página (Scroll Reveal)
       const revealElements = document.querySelectorAll('.reveal');
       const revealObserver = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
@@ -1497,26 +1514,6 @@
 
       revealElements.forEach(el => revealObserver.observe(el));
 
-      // 4. Filtro da Galeria
-      const filterButtons = document.querySelectorAll('.filter-btn');
-      const galleryItems = document.querySelectorAll('.gallery-item');
-
-      filterButtons.forEach(btn => {
-        btn.addEventListener('click', () => {
-          filterButtons.forEach(b => b.classList.remove('active'));
-          btn.classList.add('active');
-
-          const filter = btn.dataset.filter;
-          galleryItems.forEach(item => {
-            if (filter === 'todos' || item.dataset.category === filter) {
-              item.classList.remove('hide');
-            } else {
-              item.classList.add('hide');
-            }
-          });
-        });
-      });
-
       // 5. Lógica do Formulário de Agendamento & Cálculo Automático
       const braidStyleSelect = document.getElementById('braidStyle');
       const addPingenteCheckbox = document.getElementById('addPingente');
@@ -1527,7 +1524,6 @@
       const totalPriceDisplay = document.getElementById('totalPriceDisplay');
       const preferredDateInput = document.getElementById('preferredDate');
 
-      // Definir data mínima como hoje
       const today = new Date().toISOString().split('T')[0];
       preferredDateInput.min = today;
 
@@ -1564,7 +1560,6 @@
         updateTotal();
       });
 
-      // Função para selecionar serviço vindo da Galeria ou Tabela de Preços
       function selectServiceAndScroll(serviceName) {
         for (let i = 0; i < braidStyleSelect.options.length; i++) {
           if (braidStyleSelect.options[i].value.toLowerCase() === serviceName.toLowerCase()) {
@@ -1576,7 +1571,6 @@
         document.getElementById('agendar').scrollIntoView({ behavior: 'smooth' });
       }
 
-      // Botões "Escolher este" na galeria
       document.querySelectorAll('.btn-select-service').forEach(btn => {
         btn.addEventListener('click', (e) => {
           const card = e.target.closest('.gallery-item');
@@ -1584,7 +1578,6 @@
         });
       });
 
-      // Cliques na Tabela de Preços
       document.querySelectorAll('.price-list li[data-service]').forEach(li => {
         li.addEventListener('click', () => {
           selectServiceAndScroll(li.dataset.service);
