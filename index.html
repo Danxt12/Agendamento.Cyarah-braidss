@@ -417,8 +417,8 @@
 
     .section-header {
       text-align: center;
-      max-width: 640px;
-      margin: 0 auto 3rem;
+      max-width: 680px;
+      margin: 0 auto 2.5rem;
     }
 
     .section-tag {
@@ -438,6 +438,29 @@
 
     .section-header p {
       color: #edd0fc;
+    }
+
+    /* Aviso de Modelos Personalizáveis */
+    .custom-notice {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      max-width: 780px;
+      margin: 0 auto 2.5rem;
+      background: rgba(247, 148, 255, 0.14);
+      border: 1px solid rgba(247, 148, 255, 0.45);
+      border-radius: 16px;
+      padding: 0.95rem 1.4rem;
+      color: var(--pink-soft);
+      font-size: 0.95rem;
+      text-align: left;
+    }
+
+    .custom-notice i {
+      color: var(--pink-neon);
+      font-size: 1.25rem;
+      flex-shrink: 0;
     }
 
     /* Galeria Principais Modelos (1 de cada estilo) */
@@ -648,7 +671,7 @@
       font-size: 1.05rem;
     }
 
-    /* Formulário de Agendamento */
+    /* Formulário de Agendamento com Logo e Agradecimento */
     .booking-box {
       background: rgba(34, 0, 48, 0.85);
       border: 2px solid rgba(247, 148, 255, 0.35);
@@ -668,27 +691,42 @@
 
     .booking-info p {
       color: #edd0fc;
-      margin-bottom: 1.5rem;
+      margin-bottom: 1.6rem;
     }
 
-    .booking-highlights {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 0.85rem;
+    .brand-thanks-card {
+      background: #0a0a0a;
+      border: 2px solid var(--pink-neon);
+      border-radius: 24px;
+      padding: 1.4rem;
+      text-align: center;
+      box-shadow: var(--shadow-glow);
+      max-width: 310px;
     }
 
-    .booking-highlights li {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
+    .brand-thanks-card img {
+      width: 100%;
+      max-width: 210px;
+      height: auto;
+      display: block;
+      margin: 0 auto 0.8rem;
+      border-radius: 14px;
+    }
+
+    .brand-thanks-card p {
+      margin-bottom: 0;
       color: var(--pink-soft);
+      font-weight: 600;
       font-size: 0.96rem;
+      line-height: 1.4;
     }
 
-    .booking-highlights i {
-      color: var(--pink-neon);
-      font-size: 1.1rem;
+    .brand-thanks-card span {
+      display: block;
+      font-size: 0.82rem;
+      color: #d6a4eb;
+      font-weight: 400;
+      margin-top: 0.25rem;
     }
 
     .booking-form {
@@ -977,6 +1015,10 @@
       .booking-box {
         padding: 2rem 1.4rem;
       }
+
+      .brand-thanks-card {
+        margin: 0 auto;
+      }
     }
 
     @media (max-width: 720px) {
@@ -1116,6 +1158,14 @@
         <span class="section-tag">MODELOS PRINCIPAIS</span>
         <h2>Escolha sua Trança</h2>
         <p>Clique na foto para ampliar ou em <strong>"Escolher este"</strong> para ir direto ao agendamento.</p>
+      </div>
+
+      <!-- Aviso formalizado sobre as fotos serem ilustrativas e o modelo ser à escolha da cliente -->
+      <div class="custom-notice reveal">
+        <i class="fa-solid fa-circle-info"></i>
+        <span>
+          <strong>Observação:</strong> As imagens abaixo são apenas referências ilustrativas de cada estilo. O desenho, a espessura e os detalhes da trança são totalmente personalizados conforme a sua preferência.
+        </span>
       </div>
 
       <div class="gallery-grid" id="galleryGrid">
@@ -1283,7 +1333,7 @@
     </div>
   </section>
 
-  <!-- Seção de Agendamento Interativo -->
+  <!-- Seção de Agendamento Interativo com Logo + Muito Obrigada pela Visita -->
   <section class="section booking" id="agendar">
     <div class="container">
       <div class="booking-box reveal">
@@ -1294,11 +1344,13 @@
             Escolha o modelo de trança, informe se deseja adicionar pingentes e envie seu pedido pronto direto para o WhatsApp da <strong>Cyarah</strong>.
           </p>
 
-          <ul class="booking-highlights">
-            <li><i class="fa-solid fa-check-circle"></i> Cálculo automático do valor total</li>
-            <li><i class="fa-solid fa-check-circle"></i> Opção de personalizar com pingentes</li>
-            <li><i class="fa-solid fa-check-circle"></i> Mensagem enviada pronta no WhatsApp</li>
-          </ul>
+          <div class="brand-thanks-card">
+            <img src="logocyarah.jpg" alt="Logo Cyarah Cabelos Naturais - Cabelos Lindos" />
+            <p>
+              Muito obrigada pela visita! 🥰
+              <span>Será um prazer realçar a sua beleza.</span>
+            </p>
+          </div>
         </div>
 
         <form class="booking-form" id="bookingForm">
@@ -1350,8 +1402,8 @@
           </div>
 
           <div class="form-group">
-            <label for="notes">Observações (opcional)</label>
-            <textarea id="notes" rows="2" placeholder="Ex: Gostaria de pingente dourado, igual à foto da tiara..."></textarea>
+            <label for="notes">Observações / Detalhes do Modelo (opcional)</label>
+            <textarea id="notes" rows="2" placeholder="Ex: Quero o desenho lateral ondulado com pingente dourado..."></textarea>
           </div>
 
           <div class="total-summary">
