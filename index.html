@@ -1420,7 +1420,7 @@
             <div class="form-group">
               <label for="preferredDate">Data Desejada *</label>
               <input type="date" id="preferredDate" required />
-              <span class="date-hint" id="dateHintText">Agenda disponível a partir do dia 20 do próximo mês.</span>
+              <span class="date-hint" id="dateHintText">Agenda disponível a partir de 20/12/2026.</span>
             </div>
             <div class="form-group">
               <label for="preferredPeriod">Turno / Horário *</label>
@@ -1641,16 +1641,11 @@
       const totalPriceDisplay = document.getElementById('totalPriceDisplay');
       const preferredDateInput = document.getElementById('preferredDate');
 
-      // Bloquear datas anteriores ao dia 20 do próximo mês
-      const now = new Date();
-      const nextMonth20 = new Date(now.getFullYear(), now.getMonth() + 1, 20);
-      const yyyy = nextMonth20.getFullYear();
-      const mm = String(nextMonth20.getMonth() + 1).padStart(2, '0');
-      const dd = String(nextMonth20.getDate()).padStart(2, '0');
-      const minDateStr = `${yyyy}-${mm}-${dd}`;
+      // Bloquear datas anteriores ao dia 20 de dezembro de 2026
+      const minDateStr = '2026-12-20';
       preferredDateInput.min = minDateStr;
       preferredDateInput.value = minDateStr;
-      document.getElementById('dateHintText').textContent = `Agenda disponível a partir de ${dd}/${mm}/${yyyy}.`;
+      document.getElementById('dateHintText').textContent = 'Agenda disponível a partir de 20/12/2026.';
 
       let pingenteQty = 1;
 
