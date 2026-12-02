@@ -246,7 +246,14 @@
       cursor: pointer;
       border: none;
       font-size: 1rem;
+      font-family: inherit;
       transition: all 0.3s ease;
+    }
+
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+      transform: none !important;
     }
 
     .btn-primary {
@@ -484,7 +491,7 @@
       flex-shrink: 0;
     }
 
-    /* Galeria Principais Modelos (1 de cada estilo) */
+    /* Galeria Principais Modelos */
     .gallery-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
@@ -737,7 +744,7 @@
     .booking-form {
       display: flex;
       flex-direction: column;
-      gap: 1.2rem;
+      gap: 1.15rem;
     }
 
     .form-group {
@@ -771,6 +778,10 @@
       color: var(--white);
     }
 
+    .form-group select option:disabled {
+      color: #9e7aa8;
+    }
+
     .form-group input:focus,
     .form-group select:focus,
     .form-group textarea:focus {
@@ -787,6 +798,11 @@
     .date-hint {
       font-size: 0.78rem;
       color: #e6c6f7;
+    }
+
+    .date-hint.warning {
+      color: #ff85a1;
+      font-weight: 600;
     }
 
     .checkbox-card {
@@ -858,19 +874,148 @@
     }
 
     .btn-whatsapp-submit {
-      background: var(--whatsapp);
-      color: var(--white);
+      background: linear-gradient(135deg, var(--pink-neon), #ff6be4);
+      color: var(--purple-dark);
       font-size: 1.08rem;
       padding: 1.05rem;
-      box-shadow: 0 10px 25px rgba(37, 211, 102, 0.35);
+      box-shadow: 0 10px 25px rgba(247, 148, 255, 0.35);
     }
 
     .btn-whatsapp-submit:hover {
-      background: var(--whatsapp-dark);
       transform: translateY(-3px);
+      box-shadow: 0 14px 30px rgba(247, 148, 255, 0.55);
     }
 
-    /* Footer com Muito Obrigada pela Visita */
+    /* Janela de Confirmação (Modal) */
+    .confirm-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 250;
+      background: rgba(18, 0, 26, 0.9);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.2rem;
+    }
+
+    .confirm-modal.open {
+      display: flex;
+    }
+
+    .confirm-card {
+      width: 100%;
+      max-width: 470px;
+      background: var(--purple-dark);
+      border: 2px solid var(--pink-neon);
+      border-radius: 26px;
+      padding: 2rem 1.7rem;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65);
+      text-align: center;
+      animation: popIn 0.28s ease;
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.92); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .confirm-icon {
+      width: 62px;
+      height: 62px;
+      border-radius: 50%;
+      background: rgba(247, 148, 255, 0.16);
+      border: 2px solid var(--pink-neon);
+      color: var(--pink-neon);
+      font-size: 1.6rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1rem;
+    }
+
+    .confirm-icon.success {
+      background: rgba(37, 211, 102, 0.18);
+      border-color: var(--whatsapp);
+      color: var(--whatsapp);
+    }
+
+    .confirm-card h3 {
+      font-size: 1.55rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .confirm-card p {
+      color: #edd0fc;
+      font-size: 0.95rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .confirm-details {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(247, 148, 255, 0.3);
+      border-radius: 16px;
+      padding: 1rem 1.2rem;
+      text-align: left;
+      margin-bottom: 1.4rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      font-size: 0.94rem;
+    }
+
+    .confirm-details div {
+      display: flex;
+      justify-content: space-between;
+      gap: 0.8rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      padding-bottom: 0.35rem;
+    }
+
+    .confirm-details div:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .confirm-details span {
+      color: #d6b2e8;
+    }
+
+    .confirm-details strong {
+      color: var(--white);
+      text-align: right;
+    }
+
+    .confirm-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+    }
+
+    .btn-whatsapp-final {
+      background: var(--whatsapp);
+      color: var(--white);
+      width: 100%;
+      box-shadow: 0 10px 25px rgba(37, 211, 102, 0.35);
+    }
+
+    .btn-whatsapp-final:hover {
+      background: var(--whatsapp-dark);
+      transform: translateY(-2px);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      border: 1px solid rgba(247, 148, 255, 0.4);
+      color: var(--pink-soft);
+      width: 100%;
+    }
+
+    .btn-ghost:hover {
+      background: rgba(247, 148, 255, 0.12);
+    }
+
+    /* Footer */
     .footer {
       position: relative;
       z-index: 1;
@@ -1112,7 +1257,7 @@
     </div>
   </header>
 
-  <!-- Hero Section com Carrossel de Todas as Fotos, Nomes e Preços -->
+  <!-- Hero Section -->
   <section class="hero" id="inicio">
     <div class="container hero-grid">
       <div class="hero-text reveal">
@@ -1123,11 +1268,11 @@
         </h1>
         <p>
           Acabamento impecável, divisões limpas e personalização com pingentes exclusivos.
-          Escolha seu modelo favorito e agende seu horário direto pelo WhatsApp.
+          Escolha seu modelo favorito e agende seu horário direto pelo site.
         </p>
         <div class="hero-actions">
           <a href="#agendar" class="btn btn-primary">
-            <i class="fa-brands fa-whatsapp"></i> Agendar Agora
+            <i class="fa-solid fa-calendar-check"></i> Agendar Agora
           </a>
           <a href="#portfolio" class="btn btn-outline">
             Ver Modelos
@@ -1154,7 +1299,6 @@
         <div class="hero-card-stack">
           <img src="tiara.desenhada.jpg" alt="Modelo de Trança Cyarah Cabelos Naturais" class="main-hero-img" id="heroCarouselImg" />
 
-          <!-- Etiqueta Dinâmica com Nome e Preço -->
           <div class="floating-tag tag-top">
             <i class="fa-solid fa-sparkles"></i>
             <span id="heroCarouselLabel">Tiara Desenhada • R$ 35</span>
@@ -1164,7 +1308,6 @@
             <i class="fa-solid fa-gem"></i> Pingentes • +R$ 5
           </div>
 
-          <!-- Botões Anterior/Próximo -->
           <div class="carousel-controls">
             <button type="button" class="carousel-btn" id="heroPrevBtn" aria-label="Foto anterior">
               <i class="fa-solid fa-chevron-left"></i>
@@ -1174,14 +1317,13 @@
             </button>
           </div>
 
-          <!-- Indicadores (bolinhas) -->
           <div class="carousel-dots" id="heroCarouselDots"></div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Galeria / Portfólio: Ordem Crescente de Valores -->
+  <!-- Galeria / Portfólio -->
   <section class="section portfolio" id="portfolio">
     <div class="container">
       <div class="section-header reveal">
@@ -1190,7 +1332,6 @@
         <p>Clique na foto para ampliar ou em <strong>"Escolher este"</strong> para ir direto ao agendamento.</p>
       </div>
 
-      <!-- Aviso formalizado sobre as fotos serem ilustrativas e o modelo ser à escolha da cliente -->
       <div class="custom-notice reveal">
         <i class="fa-solid fa-circle-info"></i>
         <span>
@@ -1199,7 +1340,6 @@
       </div>
 
       <div class="gallery-grid" id="galleryGrid">
-        <!-- 1. Trança Normal -->
         <article class="gallery-item reveal" data-service="Trança normal" data-price="10">
           <img src="trancanormal.jpg" alt="Trança Normal" loading="lazy" />
           <div class="gallery-overlay">
@@ -1213,7 +1353,6 @@
           </div>
         </article>
 
-        <!-- 2. Lateral -->
         <article class="gallery-item reveal" data-service="Lateral" data-price="20">
           <img src="lateral1.jpg" alt="Trança Lateral" loading="lazy" />
           <div class="gallery-overlay">
@@ -1227,7 +1366,6 @@
           </div>
         </article>
 
-        <!-- 3. Nagô Topo -->
         <article class="gallery-item reveal" data-service="Nagô topo" data-price="30">
           <img src="nago.topo1.jpg" alt="Nagô Topo" loading="lazy" />
           <div class="gallery-overlay">
@@ -1241,7 +1379,6 @@
           </div>
         </article>
 
-        <!-- 4. Tiara Desenhada -->
         <article class="gallery-item reveal" data-service="Tiara desenhada" data-price="35">
           <img src="tiara.desenhada.jpg" alt="Tiara Desenhada" loading="lazy" />
           <div class="gallery-overlay">
@@ -1255,7 +1392,6 @@
           </div>
         </article>
 
-        <!-- 5. Boxeadora -->
         <article class="gallery-item reveal" data-service="Boxeadora" data-price="40">
           <img src="boxeadora.jpg" alt="Trança Boxeadora" loading="lazy" />
           <div class="gallery-overlay">
@@ -1269,7 +1405,6 @@
           </div>
         </article>
 
-        <!-- 6. Cabeça Toda -->
         <article class="gallery-item reveal" data-service="Cabeça toda" data-price="60">
           <img src="cabecatoda1.jpeg" alt="Cabeça Toda" loading="lazy" />
           <div class="gallery-overlay">
@@ -1363,7 +1498,7 @@
     </div>
   </section>
 
-  <!-- Seção de Agendamento Interativo com Apenas a Logo Transparente -->
+  <!-- Seção de Agendamento -->
   <section class="section booking" id="agendar">
     <div class="container">
       <div class="booking-box reveal">
@@ -1371,7 +1506,7 @@
           <span class="section-tag">AGENDAMENTO RÁPIDO</span>
           <h2>Monte seu atendimento</h2>
           <p>
-            Escolha o modelo de trança, informe se deseja adicionar pingentes e envie seu pedido pronto direto para o WhatsApp da <strong>Cyarah</strong>.
+            Escolha o modelo de trança, dia e horário disponíveis. Você receberá a confirmação no seu e-mail, um lembrete 30 minutos antes e poderá enviar o comprovante no WhatsApp da <strong>Cyarah</strong>.
           </p>
 
           <div class="booking-logo-only">
@@ -1384,9 +1519,15 @@
         </div>
 
         <form class="booking-form" id="bookingForm">
-          <div class="form-group">
-            <label for="clientName">Seu Nome *</label>
-            <input type="text" id="clientName" placeholder="Ex: Maria Clara" required />
+          <div class="form-row">
+            <div class="form-group">
+              <label for="clientName">Seu Nome *</label>
+              <input type="text" id="clientName" placeholder="Ex: Maria Clara" required />
+            </div>
+            <div class="form-group">
+              <label for="clientEmail">Seu E-mail (confirmação e lembrete) *</label>
+              <input type="email" id="clientEmail" placeholder="Ex: mariaclara@gmail.com" required />
+            </div>
           </div>
 
           <div class="form-group">
@@ -1423,12 +1564,15 @@
               <span class="date-hint" id="dateHintText">Agenda disponível a partir de 20/12/2026.</span>
             </div>
             <div class="form-group">
-              <label for="preferredPeriod">Turno / Horário *</label>
+              <label for="preferredPeriod">Horário Disponível *</label>
               <select id="preferredPeriod" required>
-                <option value="Manhã">Manhã</option>
-                <option value="Tarde">Tarde</option>
-                <option value="Noite">Noite</option>
+                <option value="08:00 às 09:15">08:00 às 09:15</option>
+                <option value="09:30 às 10:45">09:30 às 10:45</option>
+                <option value="13:00 às 14:15">13:00 às 14:15</option>
+                <option value="14:30 às 15:45">14:30 às 15:45</option>
+                <option value="16:00 às 17:15">16:00 às 17:15</option>
               </select>
+              <span class="date-hint" id="periodHintText">Verificando horários disponíveis...</span>
             </div>
           </div>
 
@@ -1442,15 +1586,15 @@
             <strong id="totalPriceDisplay">R$ 35,00</strong>
           </div>
 
-          <button type="submit" class="btn btn-whatsapp-submit">
-            <i class="fa-brands fa-whatsapp"></i> Confirmar e Enviar no WhatsApp
+          <button type="submit" class="btn btn-whatsapp-submit" id="openConfirmBtn">
+            <i class="fa-solid fa-calendar-check"></i> Revisar e Agendar Horário
           </button>
         </form>
       </div>
     </div>
   </section>
 
-  <!-- Footer com Muito Obrigada pela Visita -->
+  <!-- Footer -->
   <footer class="footer">
     <div class="container">
       <div class="footer-thanks-banner reveal">
@@ -1478,8 +1622,8 @@
     </div>
   </footer>
 
-  <!-- Botão Flutuante WhatsApp -->
-  <a href="#agendar" class="whatsapp-float" title="Agendar pelo WhatsApp">
+  <!-- Botão Flutuante -->
+  <a href="#agendar" class="whatsapp-float" title="Agendar Horário">
     <i class="fa-brands fa-whatsapp"></i>
     <span>Agendar</span>
   </a>
@@ -1497,9 +1641,61 @@
     </div>
   </div>
 
+  <!-- Modal de Confirmação do Agendamento (Etapa 2) -->
+  <div class="confirm-modal" id="confirmModal" aria-hidden="true">
+    <div class="confirm-card">
+      <!-- Tela 1: Perguntando se realmente deseja confirmar -->
+      <div id="confirmStepAsk">
+        <div class="confirm-icon">
+          <i class="fa-solid fa-calendar-check"></i>
+        </div>
+        <h3>Confirmar Agendamento?</h3>
+        <p>Confira os dados abaixo. Ao confirmar, este horário será reservado para você e enviado por e-mail para você e para a Cyarah.</p>
+
+        <div class="confirm-details" id="confirmSummaryBox"></div>
+
+        <div class="confirm-actions">
+          <button type="button" class="btn btn-primary" id="finalConfirmBtn">
+            <i class="fa-solid fa-check"></i> Sim, Confirmar Horário
+          </button>
+          <button type="button" class="btn btn-ghost" id="cancelConfirmBtn">
+            Voltar e Alterar
+          </button>
+        </div>
+      </div>
+
+      <!-- Tela 2: Confirmado com sucesso + Botão WhatsApp -->
+      <div id="confirmStepDone" style="display: none;">
+        <div class="confirm-icon success">
+          <i class="fa-solid fa-check"></i>
+        </div>
+        <h3>Horário Confirmado! 🥰</h3>
+        <p>
+          Sua vaga já está reservada na agenda e enviamos os detalhes para o seu e-mail (com lembrete 30 min antes).
+          Clique abaixo para enviar seu comprovante no WhatsApp da <strong>Cyarah</strong>:
+        </p>
+
+        <div class="confirm-actions">
+          <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp-final" id="finalWhatsappLink">
+            <i class="fa-brands fa-whatsapp"></i> Enviar Comprovante no WhatsApp
+          </a>
+          <button type="button" class="btn btn-ghost" id="closeSuccessBtn">
+            Fechar
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <script>
     document.addEventListener('DOMContentLoaded', () => {
-      // Bloqueio de botão direito, arrastar imagens, cópia e atalhos de salvamento/inspeção
+      // URL do App da Web (Google Apps Script)
+      const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwRa9DJwZ6pxk-ahobYEjucWWusyeIBKExGorR3hB_0-ADPRjKXnMTULZzidgca2R62/exec';
+
+      // Número do WhatsApp da Cyarah
+      const WHATSAPP_NUMBER = '5599985422708';
+
+      // Bloqueio de botão direito, arrastar imagens, cópia e atalhos de salvamento
       document.addEventListener('contextmenu', (e) => e.preventDefault());
       document.addEventListener('dragstart', (e) => e.preventDefault());
       document.addEventListener('copy', (e) => {
@@ -1521,13 +1717,9 @@
         }
       });
 
-      // Número do WhatsApp com DDI 55 + DDD 99 + 98542-2708
-      const WHATSAPP_NUMBER = '5599985422708';
-
-      // Ano atual no rodapé
       document.getElementById('currentYear').textContent = new Date().getFullYear();
 
-      // 1. Criar borboletas animadas no fundo
+      // 1. Borboletas animadas no fundo
       const butterfliesBg = document.getElementById('butterfliesBg');
       for (let i = 0; i < 12; i++) {
         const b = document.createElement('div');
@@ -1540,7 +1732,7 @@
         butterfliesBg.appendChild(b);
       }
 
-      // 2. Carrossel automático no Topo (Hero) com todas as fotos, nomes e preços
+      // 2. Carrossel automático no Topo (Hero)
       const heroSlides = [
         { src: 'tiara.desenhada.jpg', label: 'Tiara Desenhada • R$ 35' },
         { src: 'boxeadora.jpg', label: 'Boxeadora • R$ 40' },
@@ -1581,7 +1773,6 @@
       function goToSlide(index) {
         currentSlide = (index + heroSlides.length) % heroSlides.length;
         heroImg.classList.add('fading');
-
         setTimeout(() => {
           heroImg.src = heroSlides[currentSlide].src;
           heroLabel.textContent = heroSlides[currentSlide].label;
@@ -1613,12 +1804,11 @@
       menuToggle.addEventListener('click', () => {
         navLinks.classList.toggle('active');
       });
-
       navLinks.querySelectorAll('a').forEach(link => {
         link.addEventListener('click', () => navLinks.classList.remove('active'));
       });
 
-      // 4. Animação de entrada ao rolar a página (Scroll Reveal)
+      // 4. Animação Scroll Reveal
       const revealElements = document.querySelectorAll('.reveal');
       const revealObserver = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
@@ -1628,10 +1818,9 @@
           }
         });
       }, { threshold: 0.12 });
-
       revealElements.forEach(el => revealObserver.observe(el));
 
-      // 5. Lógica do Formulário de Agendamento & Cálculo Automático
+      // 5. Lógica do Formulário & Bloqueio Automático de Horários
       const braidStyleSelect = document.getElementById('braidStyle');
       const addPingenteCheckbox = document.getElementById('addPingente');
       const pingenteQtyWrapper = document.getElementById('pingenteQtyWrapper');
@@ -1640,12 +1829,86 @@
       const incQtyBtn = document.getElementById('incQty');
       const totalPriceDisplay = document.getElementById('totalPriceDisplay');
       const preferredDateInput = document.getElementById('preferredDate');
+      const preferredPeriodSelect = document.getElementById('preferredPeriod');
+      const periodHintText = document.getElementById('periodHintText');
+      const openConfirmBtn = document.getElementById('openConfirmBtn');
 
-      // Bloquear datas anteriores ao dia 20 de dezembro de 2026
+      // Data mínima: 20 de dezembro de 2026
       const minDateStr = '2026-12-20';
       preferredDateInput.min = minDateStr;
       preferredDateInput.value = minDateStr;
-      document.getElementById('dateHintText').textContent = 'Agenda disponível a partir de 20/12/2026.';
+
+      const gradeHorarios = [
+        '08:00 às 09:15',
+        '09:30 às 10:45',
+        '13:00 às 14:15',
+        '14:30 às 15:45',
+        '16:00 às 17:15'
+      ];
+
+      let horariosOcupados = [];
+
+      function atualizarHorariosDisponiveis() {
+        const dataSelecionada = preferredDateInput.value;
+        let disponiveisCount = 0;
+
+        Array.from(preferredPeriodSelect.options).forEach((opt, idx) => {
+          const horarioNome = gradeHorarios[idx];
+          opt.value = horarioNome;
+
+          const jaOcupado = horariosOcupados.some(
+            item => item.data === dataSelecionada && item.horario.toLowerCase() === horarioNome.toLowerCase()
+          );
+
+          if (jaOcupado) {
+            opt.disabled = true;
+            opt.textContent = `${horarioNome} — Indisponível ❌`;
+          } else {
+            opt.disabled = false;
+            opt.textContent = horarioNome;
+            disponiveisCount++;
+          }
+        });
+
+        // Se o horário selecionado ficou indisponível, muda automaticamente para o próximo livre
+        if (preferredPeriodSelect.selectedOptions[0] && preferredPeriodSelect.selectedOptions[0].disabled) {
+          const primeiroLivre = Array.from(preferredPeriodSelect.options).find(o => !o.disabled);
+          if (primeiroLivre) {
+            preferredPeriodSelect.value = primeiroLivre.value;
+          }
+        }
+
+        if (disponiveisCount === 0) {
+          periodHintText.textContent = 'Todos os horários deste dia estão ocupados. Escolha outra data.';
+          periodHintText.classList.add('warning');
+          openConfirmBtn.disabled = true;
+        } else {
+          periodHintText.textContent = `${disponiveisCount} horário(s) livre(s) nesta data.`;
+          periodHintText.classList.remove('warning');
+          openConfirmBtn.disabled = false;
+        }
+      }
+
+      async function carregarHorariosOcupados() {
+        if (!SCRIPT_URL || SCRIPT_URL.includes('COLE_AQUI')) {
+          periodHintText.textContent = '5 horários disponíveis nesta data.';
+          return;
+        }
+        try {
+          const res = await fetch(SCRIPT_URL);
+          const json = await res.json();
+          if (json && Array.isArray(json.ocupados)) {
+            horariosOcupados = json.ocupados;
+          }
+        } catch (err) {
+          console.warn('Não foi possível consultar a planilha no momento:', err);
+        } finally {
+          atualizarHorariosDisponiveis();
+        }
+      }
+
+      preferredDateInput.addEventListener('change', atualizarHorariosDisponiveis);
+      carregarHorariosOcupados();
 
       let pingenteQty = 1;
 
@@ -1711,7 +1974,7 @@
         document.getElementById('agendar').scrollIntoView({ behavior: 'smooth' });
       });
 
-      // 6. Lightbox (Ampliar fotos)
+      // 6. Lightbox
       const lightbox = document.getElementById('lightbox');
       const lightboxImg = document.getElementById('lightboxImg');
       const lightboxTitle = document.getElementById('lightboxTitle');
@@ -1744,35 +2007,121 @@
         selectServiceAndScroll(currentLightboxService);
       });
 
-      // 7. Envio para o WhatsApp
+      // 7. Janela de Confirmação e Envio para Planilha + E-mails + WhatsApp
+      const confirmModal = document.getElementById('confirmModal');
+      const confirmStepAsk = document.getElementById('confirmStepAsk');
+      const confirmStepDone = document.getElementById('confirmStepDone');
+      const confirmSummaryBox = document.getElementById('confirmSummaryBox');
+      const finalConfirmBtn = document.getElementById('finalConfirmBtn');
+      const cancelConfirmBtn = document.getElementById('cancelConfirmBtn');
+      const closeSuccessBtn = document.getElementById('closeSuccessBtn');
+      const finalWhatsappLink = document.getElementById('finalWhatsappLink');
+
+      let agendamentoPendente = null;
+
       document.getElementById('bookingForm').addEventListener('submit', (e) => {
         e.preventDefault();
 
-        const name = document.getElementById('clientName').value.trim();
-        const service = braidStyleSelect.value;
-        const rawDate = preferredDateInput.value;
-        const formattedDate = rawDate ? rawDate.split('-').reverse().join('/') : 'A combinar';
-        const period = document.getElementById('preferredPeriod').value;
-        const notes = document.getElementById('notes').value.trim();
-        const total = totalPriceDisplay.textContent;
-
-        const pingenteText = addPingenteCheckbox.checked
+        const nome = document.getElementById('clientName').value.trim();
+        const email = document.getElementById('clientEmail').value.trim();
+        const modelo = braidStyleSelect.value;
+        const data = preferredDateInput.value;
+        const dataBR = data ? data.split('-').reverse().join('/') : '';
+        const horario = preferredPeriodSelect.value;
+        const obs = document.getElementById('notes').value.trim();
+        const valor = totalPriceDisplay.textContent;
+        const pingentes = addPingenteCheckbox.checked
           ? `Sim (${pingenteQty}x - +R$ ${(pingenteQty * 5).toFixed(2).replace('.', ',')})`
           : 'Não';
 
-        let message = `Olá, Cyarah! 🥰 Gostaria de agendar um horário:\n\n`;
-        message += `👤 *Nome:* ${name}\n`;
-        message += `💇🏾‍♀️ *Modelo:* ${service}\n`;
-        message += `✨ *Pingente:* ${pingenteText}\n`;
-        message += `📅 *Data:* ${formattedDate} (${period})\n`;
-        message += `💰 *Valor estimado:* ${total}\n`;
+        agendamentoPendente = { nome, email, modelo, pingentes, data, dataBR, horario, valor, obs };
 
-        if (notes) {
-          message += `📝 *Obs:* ${notes}\n`;
+        confirmSummaryBox.innerHTML = `
+          <div><span>Nome:</span><strong>${nome}</strong></div>
+          <div><span>E-mail:</span><strong>${email}</strong></div>
+          <div><span>Modelo:</span><strong>${modelo}</strong></div>
+          <div><span>Pingentes:</span><strong>${pingentes}</strong></div>
+          <div><span>Data:</span><strong>${dataBR}</strong></div>
+          <div><span>Horário:</span><strong>${horario}</strong></div>
+          <div><span>Valor Estimado:</span><strong>${valor}</strong></div>
+          ${obs ? `<div><span>Obs:</span><strong>${obs}</strong></div>` : ''}
+        `;
+
+        confirmStepAsk.style.display = 'block';
+        confirmStepDone.style.display = 'none';
+        confirmModal.classList.add('open');
+      });
+
+      cancelConfirmBtn.addEventListener('click', () => {
+        confirmModal.classList.remove('open');
+      });
+
+      closeSuccessBtn.addEventListener('click', () => {
+        confirmModal.classList.remove('open');
+      });
+
+      finalConfirmBtn.addEventListener('click', async () => {
+        if (!agendamentoPendente) return;
+
+        finalConfirmBtn.disabled = true;
+        finalConfirmBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Confirmando...';
+
+        let bloqueadoComSucesso = true;
+
+        if (SCRIPT_URL && !SCRIPT_URL.includes('COLE_AQUI')) {
+          try {
+            const response = await fetch(SCRIPT_URL, {
+              method: 'POST',
+              body: JSON.stringify(agendamentoPendente)
+            });
+            const result = await response.json();
+
+            if (result.status === 'ocupado') {
+              alert(result.message || 'Este horário acabou de ser ocupado. Escolha outro horário.');
+              bloqueadoComSucesso = false;
+              confirmModal.classList.remove('open');
+              await carregarHorariosOcupados();
+            }
+          } catch (error) {
+            console.warn('Erro ao enviar para planilha:', error);
+          }
         }
 
-        const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
-        window.open(whatsappUrl, '_blank');
+        finalConfirmBtn.disabled = false;
+        finalConfirmBtn.innerHTML = '<i class="fa-solid fa-check"></i> Sim, Confirmar Horário';
+
+        if (!bloqueadoComSucesso) return;
+
+        // Bloqueia imediatamente na tela atual
+        horariosOcupados.push({
+          data: agendamentoPendente.data,
+          horario: agendamentoPendente.horario
+        });
+        atualizarHorariosDisponiveis();
+
+        // Monta link do WhatsApp
+        let message = `Olá, Cyarah! 🥰 Acabei de confirmar meu agendamento pelo site:\n\n`;
+        message += `👤 *Nome:* ${agendamentoPendente.nome}\n`;
+        message += `💇🏾‍♀️ *Modelo:* ${agendamentoPendente.modelo}\n`;
+        message += `✨ *Pingente:* ${agendamentoPendente.pingentes}\n`;
+        message += `📅 *Data:* ${agendamentoPendente.dataBR}\n`;
+        message += `⏰ *Horário:* ${agendamentoPendente.horario}\n`;
+        message += `💰 *Valor estimado:* ${agendamentoPendente.valor}\n`;
+        if (agendamentoPendente.obs) {
+          message += `📝 *Obs:* ${agendamentoPendente.obs}\n`;
+        }
+
+        finalWhatsappLink.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+
+        confirmStepAsk.style.display = 'none';
+        confirmStepDone.style.display = 'block';
+        document.getElementById('bookingForm').reset();
+        preferredDateInput.value = agendamentoPendente.data;
+        pingenteQty = 1;
+        pingenteQtySpan.textContent = '1';
+        pingenteQtyWrapper.style.display = 'none';
+        updateTotal();
+        atualizarHorariosDisponiveis();
       });
     });
   </script>
