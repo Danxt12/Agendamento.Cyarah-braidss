@@ -2,8 +2,19 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Cyarah Cabelos Naturais | Tranças &amp; Estilo</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Agenda Cyarah | Painel</title>
+
+  <!-- Configurações de Aplicativo (PWA Android & iPhone) -->
+  <link rel="manifest" href="manifest.json" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Agenda Cyarah" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#2c003e" />
+  <link rel="apple-touch-icon" href="logocyarah.jpg" />
+  <link rel="icon" type="image/jpeg" href="logocyarah.jpg" />
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Outfit:wght@300;400;600;700;800&display=swap" rel="stylesheet" />
@@ -12,2140 +23,968 @@
   <style>
     :root {
       --purple-dark: #2c003e;
+      --purple-card: #3b0552;
       --purple-main: #530075;
-      --purple-mid: #7300a3;
       --pink-neon: #f794ff;
       --pink-soft: #fbd2ff;
       --white: #ffffff;
-      --text-dark: #240830;
-      --whatsapp: #25d366;
-      --whatsapp-dark: #1ebe5d;
-      --radius-lg: 24px;
-      --radius-md: 16px;
-      --shadow-glow: 0 15px 40px rgba(247, 148, 255, 0.25);
+      --green: #25d366;
+      --red: #ff6b8b;
     }
 
     * {
       margin: 0;
       padding: 0;
       box-sizing: border-box;
-      -webkit-user-select: none;
-      -moz-user-select: none;
-      -ms-user-select: none;
-      user-select: none;
-      -webkit-touch-callout: none;
-    }
-
-    input,
-    textarea,
-    select {
-      -webkit-user-select: text;
-      -moz-user-select: text;
-      -ms-user-select: text;
-      user-select: text;
-    }
-
-    img {
-      -webkit-user-drag: none;
-      user-drag: none;
-      -webkit-touch-callout: none;
-      pointer-events: none;
-    }
-
-    html {
-      scroll-behavior: smooth;
+      -webkit-tap-highlight-color: transparent;
     }
 
     body {
       font-family: 'Outfit', sans-serif;
       background: var(--purple-dark);
       color: var(--white);
-      overflow-x: hidden;
-      line-height: 1.6;
+      min-height: 100vh;
+      padding-bottom: 2.5rem;
     }
 
-    .container {
-      width: min(1160px, 92%);
-      margin: 0 auto;
-    }
-
-    /* Borboletas flutuantes no fundo */
-    .butterflies-bg {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 0;
-      overflow: hidden;
-    }
-
-    .butterfly {
-      position: absolute;
-      color: rgba(247, 148, 255, 0.14);
-      font-size: 2rem;
-      animation: floatButterfly linear infinite;
-    }
-
-    @keyframes floatButterfly {
-      0% {
-        transform: translateY(105vh) rotate(0deg) scale(0.8);
-        opacity: 0;
-      }
-      15% {
-        opacity: 1;
-      }
-      85% {
-        opacity: 1;
-      }
-      100% {
-        transform: translateY(-15vh) rotate(25deg) scale(1.15);
-        opacity: 0;
-      }
-    }
-
-    /* Navbar */
-    .navbar {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background: rgba(44, 0, 62, 0.92);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid rgba(247, 148, 255, 0.2);
-      transition: 0.3s ease;
-    }
-
-    .nav-content {
+    /* Tela de Login / PIN */
+    .login-screen {
+      min-height: 100vh;
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      padding: 0.9rem 0;
+      justify-content: center;
+      padding: 1.5rem;
     }
 
-    .brand {
-      text-decoration: none;
-      display: flex;
-      flex-direction: column;
-      line-height: 1;
+    .login-card {
+      width: 100%;
+      max-width: 390px;
+      background: rgba(59, 5, 82, 0.85);
+      border: 2px solid rgba(247, 148, 255, 0.4);
+      border-radius: 28px;
+      padding: 2.2rem 1.8rem;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
     }
 
-    .brand-script {
-      font-family: 'Great Vibes', cursive;
-      font-size: 2.3rem;
+    .login-logo {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid var(--pink-neon);
+      margin-bottom: 1rem;
+      box-shadow: 0 8px 25px rgba(247, 148, 255, 0.35);
+    }
+
+    .login-card h1 {
+      font-size: 1.65rem;
+      font-weight: 800;
+      margin-bottom: 0.3rem;
+    }
+
+    .login-card p {
+      font-size: 0.92rem;
+      color: var(--pink-soft);
+      margin-bottom: 1.5rem;
+    }
+
+    .pin-input {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.08);
+      border: 2px solid rgba(247, 148, 255, 0.45);
+      border-radius: 16px;
+      padding: 0.95rem;
       color: var(--white);
-      text-shadow: 0 2px 12px rgba(247, 148, 255, 0.6);
-    }
-
-    .brand-sub {
-      font-size: 0.62rem;
-      letter-spacing: 2.5px;
-      color: var(--pink-neon);
-      font-weight: 700;
-      margin-top: -4px;
-    }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 1.8rem;
-    }
-
-    .nav-links a {
-      text-decoration: none;
-      color: var(--white);
-      font-weight: 500;
+      font-family: inherit;
+      font-size: 1.5rem;
+      font-weight: 800;
+      letter-spacing: 8px;
+      text-align: center;
+      outline: none;
+      margin-bottom: 1rem;
       transition: 0.25s;
     }
 
-    .nav-links a:hover {
-      color: var(--pink-neon);
+    .pin-input:focus {
+      border-color: var(--pink-neon);
+      background: rgba(255, 255, 255, 0.14);
     }
 
-    .btn-nav {
-      background: var(--pink-neon);
-      color: var(--purple-dark) !important;
-      padding: 0.55rem 1.25rem;
-      border-radius: 50px;
-      font-weight: 700 !important;
-      box-shadow: 0 4px 15px rgba(247, 148, 255, 0.4);
-    }
-
-    .btn-nav:hover {
-      transform: translateY(-2px);
-      background: var(--white);
-    }
-
-    .menu-toggle {
-      display: none;
-      background: none;
-      border: none;
-      color: var(--white);
-      font-size: 1.5rem;
+    .remember-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      font-size: 0.88rem;
+      color: #e6c6f7;
+      margin-bottom: 1.3rem;
       cursor: pointer;
     }
 
-    /* Hero */
-    .hero {
-      position: relative;
-      z-index: 1;
-      padding: 4.5rem 0 5rem;
+    .remember-row input {
+      width: 17px;
+      height: 17px;
+      accent-color: var(--pink-neon);
     }
 
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      align-items: center;
-      gap: 3rem;
-    }
-
-    .badge-pill {
-      display: inline-block;
-      background: rgba(247, 148, 255, 0.18);
-      border: 1px solid rgba(247, 148, 255, 0.45);
-      color: var(--pink-soft);
-      padding: 0.4rem 1rem;
-      border-radius: 50px;
+    .login-error {
+      color: var(--red);
       font-size: 0.88rem;
       font-weight: 600;
-      margin-bottom: 1.2rem;
-    }
-
-    .hero-text h1 {
-      font-size: clamp(2.2rem, 4.5vw, 3.6rem);
-      line-height: 1.12;
-      font-weight: 800;
-      margin-bottom: 1.2rem;
-    }
-
-    .hero-text .highlight {
-      color: var(--pink-neon);
-      text-shadow: 0 4px 20px rgba(247, 148, 255, 0.45);
-    }
-
-    .hero-text p {
-      font-size: 1.08rem;
-      color: #f3dcff;
-      max-width: 540px;
-      margin-bottom: 2rem;
-    }
-
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 1rem;
-      margin-bottom: 2.5rem;
+      margin-bottom: 1rem;
+      display: none;
     }
 
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 0.6rem;
-      padding: 0.9rem 1.8rem;
-      border-radius: 50px;
-      font-weight: 700;
-      text-decoration: none;
-      cursor: pointer;
+      gap: 0.55rem;
       border: none;
-      font-size: 1rem;
+      border-radius: 50px;
+      padding: 0.9rem 1.5rem;
       font-family: inherit;
-      transition: all 0.3s ease;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.25s;
     }
 
     .btn:disabled {
-      opacity: 0.55;
+      opacity: 0.6;
       cursor: not-allowed;
-      transform: none !important;
     }
 
     .btn-primary {
+      width: 100%;
       background: linear-gradient(135deg, var(--pink-neon), #ff6be4);
       color: var(--purple-dark);
-      box-shadow: 0 8px 25px rgba(247, 148, 255, 0.45);
+      box-shadow: 0 8px 25px rgba(247, 148, 255, 0.35);
     }
 
-    .btn-primary:hover {
-      transform: translateY(-3px) scale(1.02);
-      box-shadow: 0 12px 30px rgba(247, 148, 255, 0.65);
-    }
-
-    .btn-outline {
-      border: 2px solid var(--pink-neon);
-      color: var(--white);
-      background: transparent;
-    }
-
-    .btn-outline:hover {
-      background: rgba(247, 148, 255, 0.15);
-      transform: translateY(-3px);
-    }
-
-    .hero-stats {
-      display: flex;
-      align-items: center;
-      gap: 2rem;
-      padding-top: 1.5rem;
-      border-top: 1px solid rgba(255, 255, 255, 0.15);
-    }
-
-    .hero-stats strong {
-      display: block;
-      font-size: 1.5rem;
-      color: var(--pink-neon);
-    }
-
-    .hero-stats span {
-      font-size: 0.85rem;
-      color: #e6c6f7;
-    }
-
-    .insta-link {
-      color: var(--white);
-      text-decoration: none;
-      font-weight: 600;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-      background: rgba(255, 255, 255, 0.1);
-      padding: 0.5rem 1rem;
-      border-radius: 50px;
-      transition: 0.25s;
-    }
-
-    .insta-link:hover {
-      background: var(--pink-neon);
-      color: var(--purple-dark);
-    }
-
-    .hero-visual {
-      display: flex;
-      justify-content: center;
-    }
-
-    .hero-card-stack {
-      position: relative;
-      width: 100%;
-      max-width: 390px;
-      animation: gentleFloat 5s ease-in-out infinite;
-    }
-
-    .main-hero-img {
-      width: 100%;
-      aspect-ratio: 4/5;
-      object-fit: cover;
-      border-radius: 32px;
-      border: 4px solid var(--pink-neon);
-      box-shadow: var(--shadow-glow);
-      transition: opacity 0.4s ease, transform 0.4s ease;
-    }
-
-    .main-hero-img.fading {
-      opacity: 0.25;
-      transform: scale(0.98);
-    }
-
-    @keyframes gentleFloat {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-10px); }
-    }
-
-    .floating-tag {
-      position: absolute;
-      background: rgba(44, 0, 62, 0.92);
-      border: 1px solid var(--pink-neon);
-      color: var(--white);
-      padding: 0.6rem 1.1rem;
-      border-radius: 50px;
-      font-size: 0.88rem;
-      font-weight: 700;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
-      display: flex;
-      align-items: center;
-      gap: 0.45rem;
-      z-index: 2;
-      transition: transform 0.3s ease;
-    }
-
-    .floating-tag i {
-      color: var(--pink-neon);
-    }
-
-    .tag-top {
-      top: 20px;
-      left: -20px;
-    }
-
-    .tag-bottom {
-      bottom: 24px;
-      right: -15px;
-    }
-
-    /* Controles do Carrossel no Hero */
-    .carousel-controls {
-      position: absolute;
-      top: 50%;
-      left: 12px;
-      right: 12px;
-      transform: translateY(-50%);
-      display: flex;
-      justify-content: space-between;
-      pointer-events: none;
-      z-index: 3;
-    }
-
-    .carousel-btn {
-      pointer-events: auto;
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      border: 1px solid var(--pink-neon);
-      background: rgba(44, 0, 62, 0.85);
-      color: var(--white);
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: 0.25s;
-    }
-
-    .carousel-btn:hover {
-      background: var(--pink-neon);
-      color: var(--purple-dark);
-    }
-
-    .carousel-dots {
-      position: absolute;
-      bottom: 14px;
-      left: 20px;
-      display: flex;
-      gap: 5px;
-      z-index: 3;
-    }
-
-    .carousel-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.4);
-      border: none;
-      cursor: pointer;
-      transition: 0.3s;
-    }
-
-    .carousel-dot.active {
-      width: 18px;
-      border-radius: 10px;
-      background: var(--pink-neon);
-    }
-
-    /* Seções Gerais */
-    .section {
-      position: relative;
-      z-index: 1;
-      padding: 5rem 0;
-    }
-
-    .section-header {
-      text-align: center;
-      max-width: 680px;
-      margin: 0 auto 2.5rem;
-    }
-
-    .section-tag {
-      display: inline-block;
-      color: var(--pink-neon);
-      font-weight: 800;
-      letter-spacing: 2px;
-      font-size: 0.8rem;
-      margin-bottom: 0.4rem;
-    }
-
-    .section-header h2 {
-      font-size: clamp(2rem, 3.5vw, 2.8rem);
-      font-weight: 800;
-      margin-bottom: 0.6rem;
-    }
-
-    .section-header p {
-      color: #edd0fc;
-    }
-
-    /* Aviso de Modelos Personalizáveis */
-    .custom-notice {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.75rem;
-      max-width: 780px;
-      margin: 0 auto 2.5rem;
-      background: rgba(247, 148, 255, 0.14);
-      border: 1px solid rgba(247, 148, 255, 0.45);
-      border-radius: 16px;
-      padding: 0.95rem 1.4rem;
-      color: var(--pink-soft);
-      font-size: 0.95rem;
-      text-align: left;
-    }
-
-    .custom-notice i {
-      color: var(--pink-neon);
-      font-size: 1.25rem;
-      flex-shrink: 0;
-    }
-
-    /* Galeria Principais Modelos */
-    .gallery-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 1.5rem;
-    }
-
-    .gallery-item {
-      position: relative;
-      border-radius: var(--radius-lg);
-      overflow: hidden;
-      aspect-ratio: 4/5;
-      background: var(--purple-dark);
-      border: 2px solid rgba(247, 148, 255, 0.25);
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
-      transition: transform 0.35s ease, box-shadow 0.35s ease;
-    }
-
-    .gallery-item:hover {
-      transform: translateY(-6px);
-      box-shadow: var(--shadow-glow);
-      border-color: var(--pink-neon);
-    }
-
-    .gallery-item img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: transform 0.5s ease;
-    }
-
-    .gallery-item:hover img {
-      transform: scale(1.07);
-    }
-
-    .gallery-overlay {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(to top, rgba(36, 0, 52, 0.95) 12%, rgba(36, 0, 52, 0.2) 60%, transparent 100%);
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-end;
-      padding: 1.3rem;
-      transition: 0.3s ease;
-    }
-
-    .cat-badge {
-      position: absolute;
-      top: 14px;
-      right: 14px;
-      background: var(--pink-neon);
-      color: var(--purple-dark);
-      font-weight: 800;
-      padding: 0.3rem 0.85rem;
-      border-radius: 50px;
-      font-size: 0.85rem;
-    }
-
-    .gallery-overlay h3 {
-      font-size: 1.2rem;
-      margin-bottom: 0.25rem;
-    }
-
-    .gallery-overlay p {
-      font-size: 0.85rem;
-      color: #edd0fc;
-      margin-bottom: 1rem;
-    }
-
-    .gallery-btns {
-      display: flex;
-      gap: 0.6rem;
-    }
-
-    .btn-zoom {
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
-      border: 1px solid var(--pink-neon);
-      background: rgba(44, 0, 62, 0.8);
-      color: var(--white);
-      cursor: pointer;
-      transition: 0.25s;
-    }
-
-    .btn-zoom:hover {
-      background: var(--pink-neon);
-      color: var(--purple-dark);
-    }
-
-    .btn-select-service {
-      flex: 1;
-      border: none;
-      border-radius: 50px;
-      background: var(--white);
-      color: var(--purple-dark);
-      font-family: inherit;
-      font-weight: 700;
-      cursor: pointer;
-      transition: 0.25s;
-    }
-
-    .btn-select-service:hover {
-      background: var(--pink-neon);
-    }
-
-    /* Tabela de Preços Centralizada */
-    .pricing-wrapper {
-      max-width: 620px;
+    /* App Principal */
+    .app-shell {
+      display: none;
+      max-width: 640px;
       margin: 0 auto;
     }
 
-    .price-card-board {
-      position: relative;
-      background: var(--white);
-      color: var(--text-dark);
-      border-radius: 28px;
-      overflow: hidden;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
-      margin-top: 1rem;
-    }
-
-    .pin-icon {
-      position: absolute;
-      top: -8px;
-      left: 50%;
-      transform: translateX(-50%) rotate(20deg);
-      font-size: 2rem;
-      color: #ff7ae9;
-      z-index: 2;
-      filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.3));
-    }
-
-    .price-board-header {
-      background: var(--pink-neon);
-      padding: 2rem 1.5rem 1.4rem;
-      text-align: center;
-      border-bottom: 4px dashed var(--white);
-    }
-
-    .price-board-header h3 {
-      font-size: 1.7rem;
-      font-weight: 800;
-      color: var(--white);
-      text-shadow: 0 2px 0 var(--purple-main), -1px -1px 0 var(--purple-main), 1px -1px 0 var(--purple-main), -1px 1px 0 var(--purple-main), 1px 1px 0 var(--purple-main);
-      letter-spacing: 1px;
-    }
-
-    .price-board-header span {
-      font-size: 0.85rem;
-      font-weight: 700;
-      color: var(--purple-dark);
-    }
-
-    .price-list {
-      list-style: none;
-      padding: 1.4rem 1.8rem;
-    }
-
-    .price-list li {
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(44, 0, 62, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(247, 148, 255, 0.22);
+      padding: 0.9rem 1.1rem;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 0.85rem 1rem;
-      border-radius: 12px;
-      cursor: pointer;
-      transition: 0.2s ease;
-      border-bottom: 1px solid #f2e1f7;
     }
 
-    .price-list li:last-child {
-      border-bottom: none;
-    }
-
-    .price-list li:hover {
-      background: #fbe8ff;
-      transform: translateX(5px);
-    }
-
-    .service-info {
+    .header-brand {
       display: flex;
       align-items: center;
       gap: 0.75rem;
-      font-size: 1.1rem;
     }
 
-    .service-info .dot {
-      width: 9px;
-      height: 9px;
+    .header-brand img {
+      width: 42px;
+      height: 42px;
       border-radius: 50%;
-      background: var(--purple-main);
+      object-fit: cover;
+      border: 2px solid var(--pink-neon);
     }
 
-    .price-tag {
-      font-weight: 800;
-      font-size: 1.15rem;
-      color: var(--purple-main);
+    .header-brand strong {
+      display: block;
+      font-size: 1.05rem;
+      line-height: 1.1;
     }
 
-    .price-board-footer {
+    .header-brand span {
+      font-size: 0.72rem;
+      color: var(--pink-neon);
+      letter-spacing: 1px;
+      font-weight: 700;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 0.55rem;
+    }
+
+    .icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid rgba(247, 148, 255, 0.35);
+      background: rgba(255, 255, 255, 0.07);
+      color: var(--white);
+      font-size: 0.95rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .icon-btn:active {
       background: var(--pink-neon);
       color: var(--purple-dark);
-      text-align: center;
-      font-weight: 800;
-      padding: 1rem;
-      font-size: 1.05rem;
     }
 
-    /* Formulário de Agendamento com Apenas a Logo PNG Transparente */
-    .booking-box {
-      background: rgba(34, 0, 48, 0.85);
-      border: 2px solid rgba(247, 148, 255, 0.35);
-      border-radius: 32px;
-      padding: 3rem;
+    .app-body {
+      padding: 1.1rem;
+    }
+
+    /* Resumo rápido */
+    .stats-row {
       display: grid;
-      grid-template-columns: 0.85fr 1.15fr;
-      gap: 3rem;
-      align-items: center;
-      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.45);
+      grid-template-columns: 1fr 1fr;
+      gap: 0.8rem;
+      margin-bottom: 1.1rem;
     }
 
-    .booking-info h2 {
-      font-size: 2.3rem;
-      margin-bottom: 0.8rem;
+    .stat-box {
+      background: var(--purple-card);
+      border: 1px solid rgba(247, 148, 255, 0.28);
+      border-radius: 18px;
+      padding: 0.9rem 1rem;
     }
 
-    .booking-info p {
-      color: #edd0fc;
-      margin-bottom: 1.5rem;
-    }
-
-    .booking-logo-only {
-      background: transparent;
-      border: none;
-      padding: 0.5rem 0;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      max-width: 280px;
-    }
-
-    .booking-logo-only img {
-      width: 100%;
-      max-width: 240px;
-      height: auto;
+    .stat-box span {
       display: block;
-      background: transparent;
-      filter: drop-shadow(0 8px 20px rgba(247, 148, 255, 0.35));
-    }
-
-    .booking-form {
-      display: flex;
-      flex-direction: column;
-      gap: 1.15rem;
-    }
-
-    .form-group {
-      display: flex;
-      flex-direction: column;
-      gap: 0.45rem;
-    }
-
-    .form-group label {
-      font-weight: 600;
-      font-size: 0.95rem;
+      font-size: 0.78rem;
       color: var(--pink-soft);
     }
 
-    .form-group input,
-    .form-group select,
-    .form-group textarea {
+    .stat-box strong {
+      font-size: 1.35rem;
+      color: var(--pink-neon);
+    }
+
+    /* Busca e Filtros */
+    .search-box {
+      position: relative;
+      margin-bottom: 0.9rem;
+    }
+
+    .search-box i {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--pink-neon);
+    }
+
+    .search-box input {
+      width: 100%;
       background: rgba(255, 255, 255, 0.08);
-      border: 1.5px solid rgba(247, 148, 255, 0.35);
+      border: 1.5px solid rgba(247, 148, 255, 0.3);
       border-radius: 14px;
-      padding: 0.85rem 1rem;
+      padding: 0.78rem 1rem 0.78rem 2.5rem;
       color: var(--white);
       font-family: inherit;
-      font-size: 1rem;
+      font-size: 0.95rem;
       outline: none;
-      transition: 0.25s;
     }
 
-    .form-group select option {
-      background: var(--purple-dark);
-      color: var(--white);
-    }
-
-    .form-group select option:disabled {
-      color: #9e7aa8;
-    }
-
-    .form-group input:focus,
-    .form-group select:focus,
-    .form-group textarea:focus {
-      border-color: var(--pink-neon);
-      background: rgba(255, 255, 255, 0.13);
-    }
-
-    .form-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1rem;
-    }
-
-    .date-hint {
-      font-size: 0.78rem;
-      color: #e6c6f7;
-    }
-
-    .date-hint.warning {
-      color: #ff85a1;
-      font-weight: 600;
-    }
-
-    .checkbox-card {
+    .filter-tabs {
       display: flex;
-      align-items: center;
-      gap: 0.9rem;
-      background: rgba(247, 148, 255, 0.12);
-      border: 1.5px solid rgba(247, 148, 255, 0.4);
-      padding: 0.9rem 1.1rem;
-      border-radius: 16px;
-      cursor: pointer;
+      gap: 0.5rem;
+      overflow-x: auto;
+      padding-bottom: 0.4rem;
+      margin-bottom: 1rem;
+      scrollbar-width: none;
     }
 
-    .checkbox-card input[type="checkbox"] {
-      width: 20px;
-      height: 20px;
-      accent-color: var(--pink-neon);
-      cursor: pointer;
+    .filter-tabs::-webkit-scrollbar {
+      display: none;
     }
 
-    .checkbox-text {
-      flex: 1;
-    }
-
-    .checkbox-text strong {
-      display: block;
+    .tab-btn {
+      white-space: nowrap;
+      border: 1px solid rgba(247, 148, 255, 0.35);
+      background: rgba(255, 255, 255, 0.06);
       color: var(--white);
-    }
-
-    .checkbox-text span {
-      font-size: 0.82rem;
-      color: #e6c6f7;
-    }
-
-    .qty-control {
-      display: flex;
-      align-items: center;
-      gap: 0.6rem;
-      background: var(--purple-dark);
-      padding: 0.3rem 0.6rem;
+      padding: 0.5rem 1rem;
       border-radius: 50px;
-      border: 1px solid var(--pink-neon);
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
     }
 
-    .qty-control button {
+    .tab-btn.active {
       background: var(--pink-neon);
       color: var(--purple-dark);
-      border: none;
-      width: 24px;
-      height: 24px;
-      border-radius: 50%;
+      border-color: var(--pink-neon);
       font-weight: 800;
-      cursor: pointer;
     }
 
-    .total-summary {
+    /* Lista de Clientes (Cartões Compactos) */
+    .clients-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .client-card {
+      background: var(--purple-card);
+      border: 1.5px solid rgba(247, 148, 255, 0.28);
+      border-radius: 18px;
+      padding: 1rem 1.1rem;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      background: rgba(255, 255, 255, 0.08);
-      padding: 1rem 1.3rem;
-      border-radius: 16px;
-      border: 1px dashed var(--pink-neon);
+      gap: 0.8rem;
+      cursor: pointer;
+      transition: 0.2s;
     }
 
-    .total-summary strong {
-      font-size: 1.6rem;
+    .client-card:active {
+      transform: scale(0.985);
+      border-color: var(--pink-neon);
+    }
+
+    .client-main h3 {
+      font-size: 1.08rem;
+      font-weight: 700;
+      margin-bottom: 0.2rem;
+    }
+
+    .client-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.65rem;
+      font-size: 0.84rem;
+      color: #e6c6f7;
+    }
+
+    .client-meta i {
       color: var(--pink-neon);
     }
 
-    .btn-whatsapp-submit {
-      background: linear-gradient(135deg, var(--pink-neon), #ff6be4);
-      color: var(--purple-dark);
-      font-size: 1.08rem;
-      padding: 1.05rem;
-      box-shadow: 0 10px 25px rgba(247, 148, 255, 0.35);
+    .client-right {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      flex-shrink: 0;
     }
 
-    .btn-whatsapp-submit:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 14px 30px rgba(247, 148, 255, 0.55);
+    .status-pill {
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 0.28rem 0.65rem;
+      border-radius: 50px;
+      text-transform: uppercase;
     }
 
-    /* Janela de Confirmação (Modal) */
-    .confirm-modal {
+    .status-confirmado {
+      background: rgba(247, 148, 255, 0.18);
+      color: var(--pink-neon);
+      border: 1px solid rgba(247, 148, 255, 0.45);
+    }
+
+    .status-concluido {
+      background: rgba(37, 211, 102, 0.18);
+      color: var(--green);
+      border: 1px solid rgba(37, 211, 102, 0.45);
+    }
+
+    .status-cancelado {
+      background: rgba(255, 107, 139, 0.18);
+      color: var(--red);
+      border: 1px solid rgba(255, 107, 139, 0.45);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 3rem 1rem;
+      color: #d6b2e8;
+      font-size: 0.95rem;
+    }
+
+    /* Modal com os Detalhes da Cliente */
+    .detail-modal {
       position: fixed;
       inset: 0;
-      z-index: 250;
-      background: rgba(18, 0, 26, 0.9);
-      backdrop-filter: blur(8px);
+      z-index: 100;
+      background: rgba(15, 0, 22, 0.88);
+      backdrop-filter: blur(6px);
       display: none;
-      align-items: center;
+      align-items: flex-end;
       justify-content: center;
-      padding: 1.2rem;
     }
 
-    .confirm-modal.open {
+    .detail-modal.open {
       display: flex;
     }
 
-    .confirm-card {
+    .detail-sheet {
       width: 100%;
-      max-width: 470px;
+      max-width: 540px;
       background: var(--purple-dark);
-      border: 2px solid var(--pink-neon);
-      border-radius: 26px;
-      padding: 2rem 1.7rem;
-      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65);
-      text-align: center;
-      animation: popIn 0.28s ease;
+      border-top: 2px solid var(--pink-neon);
+      border-radius: 28px 28px 0 0;
+      padding: 1.5rem 1.4rem 2rem;
+      max-height: 90vh;
+      overflow-y: auto;
+      animation: slideUp 0.25s ease;
     }
 
-    @keyframes popIn {
-      from { opacity: 0; transform: scale(0.92); }
-      to { opacity: 1; transform: scale(1); }
+    @media (min-width: 600px) {
+      .detail-modal {
+        align-items: center;
+        padding: 1.2rem;
+      }
+      .detail-sheet {
+        border: 2px solid var(--pink-neon);
+        border-radius: 26px;
+      }
     }
 
-    .confirm-icon {
-      width: 62px;
-      height: 62px;
-      border-radius: 50%;
-      background: rgba(247, 148, 255, 0.16);
-      border: 2px solid var(--pink-neon);
-      color: var(--pink-neon);
-      font-size: 1.6rem;
+    @keyframes slideUp {
+      from { transform: translateY(40px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .sheet-header {
       display: flex;
-      align-items: center;
-      justify-content: center;
-      margin: 0 auto 1rem;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.1rem;
+      padding-bottom: 0.85rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
     }
 
-    .confirm-icon.success {
-      background: rgba(37, 211, 102, 0.18);
-      border-color: var(--whatsapp);
-      color: var(--whatsapp);
+    .sheet-header h2 {
+      font-size: 1.4rem;
+      line-height: 1.2;
     }
 
-    .confirm-card h3 {
-      font-size: 1.55rem;
-      margin-bottom: 0.4rem;
+    .close-sheet {
+      background: rgba(255, 255, 255, 0.1);
+      border: none;
+      color: var(--white);
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      font-size: 1.2rem;
+      cursor: pointer;
+      flex-shrink: 0;
     }
 
-    .confirm-card p {
-      color: #edd0fc;
-      font-size: 0.95rem;
-      margin-bottom: 1.2rem;
-    }
-
-    .confirm-details {
+    .info-grid {
       background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(247, 148, 255, 0.3);
-      border-radius: 16px;
-      padding: 1rem 1.2rem;
-      text-align: left;
-      margin-bottom: 1.4rem;
+      border: 1px solid rgba(247, 148, 255, 0.25);
+      border-radius: 18px;
+      padding: 1rem 1.1rem;
       display: flex;
       flex-direction: column;
-      gap: 0.45rem;
+      gap: 0.65rem;
+      margin-bottom: 1.25rem;
       font-size: 0.94rem;
     }
 
-    .confirm-details div {
+    .info-row {
       display: flex;
       justify-content: space-between;
-      gap: 0.8rem;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-      padding-bottom: 0.35rem;
+      gap: 1rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+      padding-bottom: 0.5rem;
     }
 
-    .confirm-details div:last-child {
+    .info-row:last-child {
       border-bottom: none;
       padding-bottom: 0;
     }
 
-    .confirm-details span {
+    .info-row span {
       color: #d6b2e8;
+      flex-shrink: 0;
     }
 
-    .confirm-details strong {
-      color: var(--white);
+    .info-row strong {
       text-align: right;
+      word-break: break-word;
     }
 
-    .confirm-actions {
+    .obs-box {
+      background: rgba(247, 148, 255, 0.1);
+      border-left: 3px solid var(--pink-neon);
+      padding: 0.7rem 0.9rem;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      color: var(--pink-soft);
+      margin-top: 0.2rem;
+    }
+
+    .action-buttons {
       display: flex;
       flex-direction: column;
-      gap: 0.7rem;
+      gap: 0.65rem;
     }
 
-    .btn-whatsapp-final {
-      background: var(--whatsapp);
-      color: var(--white);
-      width: 100%;
-      box-shadow: 0 10px 25px rgba(37, 211, 102, 0.35);
-    }
-
-    .btn-whatsapp-final:hover {
-      background: var(--whatsapp-dark);
-      transform: translateY(-2px);
-    }
-
-    .btn-ghost {
-      background: transparent;
-      border: 1px solid rgba(247, 148, 255, 0.4);
-      color: var(--pink-soft);
+    .btn-concluir {
+      background: var(--green);
+      color: #0b2915;
       width: 100%;
     }
 
-    .btn-ghost:hover {
-      background: rgba(247, 148, 255, 0.12);
+    .btn-cancelar {
+      background: rgba(255, 107, 139, 0.16);
+      border: 1.5px solid var(--red);
+      color: var(--red);
+      width: 100%;
     }
 
-    /* Footer */
-    .footer {
-      position: relative;
-      z-index: 1;
-      background: #1c0029;
-      border-top: 1px solid rgba(247, 148, 255, 0.2);
-      padding-top: 3rem;
-    }
-
-    .footer-thanks-banner {
-      text-align: center;
-      margin-bottom: 2.2rem;
-      padding: 1.4rem 1rem;
-      background: rgba(247, 148, 255, 0.08);
-      border: 1px solid rgba(247, 148, 255, 0.3);
-      border-radius: 20px;
-    }
-
-    .footer-thanks-banner h3 {
-      font-size: 1.45rem;
+    .btn-reabrir {
+      background: rgba(247, 148, 255, 0.16);
+      border: 1.5px solid var(--pink-neon);
       color: var(--pink-neon);
-      margin-bottom: 0.25rem;
+      width: 100%;
     }
 
-    .footer-thanks-banner p {
-      color: var(--pink-soft);
-      font-size: 0.98rem;
-    }
-
-    .footer-content {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 1.5rem;
-      padding-bottom: 2rem;
-    }
-
-    .footer-socials {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 1rem;
-    }
-
-    .footer-socials a {
+    .btn-email {
+      background: rgba(255, 255, 255, 0.1);
       color: var(--white);
       text-decoration: none;
-      background: rgba(255, 255, 255, 0.08);
-      padding: 0.6rem 1.2rem;
-      border-radius: 50px;
-      transition: 0.25s;
+      width: 100%;
     }
 
-    .footer-socials a:hover {
-      background: var(--pink-neon);
-      color: var(--purple-dark);
-    }
-
-    .footer-bottom {
-      text-align: center;
-      padding: 1.2rem;
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
-      font-size: 0.85rem;
-      color: #cfa9e3;
-    }
-
-    /* Botão Flutuante */
-    .whatsapp-float {
-      position: fixed;
-      bottom: 22px;
-      right: 22px;
-      z-index: 99;
-      background: var(--whatsapp);
-      color: var(--white);
-      text-decoration: none;
-      padding: 0.85rem 1.35rem;
-      border-radius: 50px;
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      box-shadow: 0 10px 25px rgba(37, 211, 102, 0.45);
-      animation: pulseBtn 2.5s infinite;
-    }
-
-    @keyframes pulseBtn {
-      0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.6); }
-      70% { box-shadow: 0 0 0 14px rgba(37, 211, 102, 0); }
-      100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
-    }
-
-    /* Lightbox */
-    .lightbox {
-      position: fixed;
-      inset: 0;
-      z-index: 200;
-      background: rgba(18, 0, 26, 0.92);
-      backdrop-filter: blur(8px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 1.5rem;
-    }
-
-    .lightbox.open {
-      display: flex;
-    }
-
-    .lightbox-close {
-      position: absolute;
-      top: 20px;
-      right: 28px;
+    .btn-delete-link {
       background: none;
       border: none;
-      color: var(--white);
-      font-size: 2.6rem;
+      color: #b88ec9;
+      font-family: inherit;
+      font-size: 0.84rem;
+      margin-top: 0.5rem;
       cursor: pointer;
-    }
-
-    .lightbox-content {
-      max-width: 460px;
-      width: 100%;
-      background: var(--purple-dark);
-      border: 2px solid var(--pink-neon);
-      border-radius: 24px;
-      overflow: hidden;
-      text-align: center;
-    }
-
-    .lightbox-content img {
-      width: 100%;
-      max-height: 60vh;
-      object-fit: cover;
-    }
-
-    .lightbox-caption {
-      padding: 1.4rem;
-    }
-
-    .lightbox-caption h3 {
-      margin-bottom: 0.3rem;
-    }
-
-    .lightbox-caption p {
-      color: #edd0fc;
-      font-size: 0.92rem;
-      margin-bottom: 1rem;
-    }
-
-    /* Animação Reveal ao Rolar */
-    .reveal {
-      opacity: 0;
-      transform: translateY(28px);
-      transition: all 0.7s ease;
-    }
-
-    .reveal.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    /* Responsividade */
-    @media (max-width: 920px) {
-      .hero-grid,
-      .booking-box {
-        grid-template-columns: 1fr;
-      }
-
-      .hero-visual {
-        order: -1;
-      }
-
-      .booking-box {
-        padding: 2rem 1.4rem;
-      }
-
-      .booking-logo-only {
-        margin: 0 auto;
-      }
-    }
-
-    @media (max-width: 720px) {
-      .menu-toggle {
-        display: block;
-      }
-
-      .nav-links {
-        position: absolute;
-        top: 100%;
-        left: 0;
-        right: 0;
-        background: var(--purple-dark);
-        flex-direction: column;
-        padding: 1.5rem;
-        gap: 1.2rem;
-        border-bottom: 1px solid rgba(247, 148, 255, 0.25);
-        display: none;
-      }
-
-      .nav-links.active {
-        display: flex;
-      }
-
-      .form-row {
-        grid-template-columns: 1fr;
-      }
-
-      .tag-top {
-        left: 10px;
-      }
-
-      .tag-bottom {
-        right: 10px;
-      }
+      text-decoration: underline;
     }
   </style>
 </head>
-<body oncontextmenu="return false;" ondragstart="return false;" onselectstart="return false;">
-  <!-- Partículas/Borboletas animadas no fundo -->
-  <div class="butterflies-bg" aria-hidden="true" id="butterfliesBg"></div>
+<body>
 
-  <!-- Navbar -->
-  <header class="navbar" id="navbar">
-    <div class="container nav-content">
-      <a href="#inicio" class="brand">
-        <span class="brand-script">Cyarah</span>
-        <span class="brand-sub">CABELOS NATURAIS</span>
-      </a>
+  <!-- TELA 1: ACESSO COM PIN -->
+  <div class="login-screen" id="loginScreen">
+    <form class="login-card" id="loginForm">
+      <img
+        src="logocyarah.jpg"
+        onerror="if(!this.dataset.tried){this.dataset.tried=1;this.src='logocyarah.png';}"
+        alt="Cyarah Cabelos Naturais"
+        class="login-logo"
+      />
+      <h1>Agenda Cyarah</h1>
+      <p>Digite o PIN de acesso para ver os horários marcados.</p>
 
-      <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu">
-        <i class="fa-solid fa-bars"></i>
+      <input
+        type="password"
+        inputmode="numeric"
+        pattern="[0-9]*"
+        maxlength="6"
+        id="pinInput"
+        class="pin-input"
+        placeholder="••••••"
+        required
+      />
+
+      <label class="remember-row" for="rememberPin">
+        <input type="checkbox" id="rememberPin" checked />
+        <span>Manter conectado neste celular</span>
+      </label>
+
+      <div class="login-error" id="loginError">PIN incorreto. Tente novamente.</div>
+
+      <button type="submit" class="btn btn-primary" id="loginBtn">
+        <i class="fa-solid fa-lock-open"></i> Entrar na Agenda
       </button>
-
-      <nav class="nav-links" id="navLinks">
-        <a href="#inicio">Início</a>
-        <a href="#portfolio">Trabalhos</a>
-        <a href="#precos">Tabela de Preços</a>
-        <a href="#agendar" class="btn-nav">Agendar Horário</a>
-      </nav>
-    </div>
-  </header>
-
-  <!-- Hero Section -->
-  <section class="hero" id="inicio">
-    <div class="container hero-grid">
-      <div class="hero-text reveal">
-        <span class="badge-pill">✨ Cabelos Lindos • @cyarah_braidsss</span>
-        <h1>
-          Realce sua beleza com
-          <span class="highlight">tranças perfeitas</span> e cheias de atitude.
-        </h1>
-        <p>
-          Acabamento impecável, divisões limpas e personalização com pingentes exclusivos.
-          Escolha seu modelo favorito e agende seu horário direto pelo site.
-        </p>
-        <div class="hero-actions">
-          <a href="#agendar" class="btn btn-primary">
-            <i class="fa-solid fa-calendar-check"></i> Agendar Agora
-          </a>
-          <a href="#portfolio" class="btn btn-outline">
-            Ver Modelos
-          </a>
-        </div>
-        <div class="hero-stats">
-          <div>
-            <strong>7+</strong>
-            <span>Estilos de Tranças</span>
-          </div>
-          <div>
-            <strong>100%</strong>
-            <span>Divisão Limpa</span>
-          </div>
-          <div>
-            <a href="https://instagram.com/cyarah_braidsss" target="_blank" rel="noopener noreferrer" class="insta-link">
-              <i class="fa-brands fa-instagram"></i> @cyarah_braidsss
-            </a>
-          </div>
-        </div>
-      </div>
-
-      <div class="hero-visual reveal">
-        <div class="hero-card-stack">
-          <img src="tiara.desenhada.jpg" alt="Modelo de Trança Cyarah Cabelos Naturais" class="main-hero-img" id="heroCarouselImg" />
-
-          <div class="floating-tag tag-top">
-            <i class="fa-solid fa-sparkles"></i>
-            <span id="heroCarouselLabel">Tiara Desenhada • R$ 35</span>
-          </div>
-
-          <div class="floating-tag tag-bottom">
-            <i class="fa-solid fa-gem"></i> Pingentes • +R$ 5
-          </div>
-
-          <div class="carousel-controls">
-            <button type="button" class="carousel-btn" id="heroPrevBtn" aria-label="Foto anterior">
-              <i class="fa-solid fa-chevron-left"></i>
-            </button>
-            <button type="button" class="carousel-btn" id="heroNextBtn" aria-label="Próxima foto">
-              <i class="fa-solid fa-chevron-right"></i>
-            </button>
-          </div>
-
-          <div class="carousel-dots" id="heroCarouselDots"></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Galeria / Portfólio -->
-  <section class="section portfolio" id="portfolio">
-    <div class="container">
-      <div class="section-header reveal">
-        <span class="section-tag">MODELOS PRINCIPAIS</span>
-        <h2>Escolha sua Trança</h2>
-        <p>Clique na foto para ampliar ou em <strong>"Escolher este"</strong> para ir direto ao agendamento.</p>
-      </div>
-
-      <div class="custom-notice reveal">
-        <i class="fa-solid fa-circle-info"></i>
-        <span>
-          <strong>Observação:</strong> As imagens abaixo são apenas referências ilustrativas de cada estilo. O desenho, a espessura e os detalhes da trança são totalmente personalizados conforme a sua preferência.
-        </span>
-      </div>
-
-      <div class="gallery-grid" id="galleryGrid">
-        <article class="gallery-item reveal" data-service="Trança normal" data-price="10">
-          <img src="trancanormal.jpg" alt="Trança Normal" loading="lazy" />
-          <div class="gallery-overlay">
-            <span class="cat-badge">R$ 10</span>
-            <h3>Trança Normal</h3>
-            <p>Tranças frontais delicadas com acabamento e anéis</p>
-            <div class="gallery-btns">
-              <button class="btn-zoom" title="Ampliar foto"><i class="fa-solid fa-magnifying-glass-plus"></i></button>
-              <button class="btn-select-service">Escolher este</button>
-            </div>
-          </div>
-        </article>
-
-        <article class="gallery-item reveal" data-service="Lateral" data-price="20">
-          <img src="lateral1.jpg" alt="Trança Lateral" loading="lazy" />
-          <div class="gallery-overlay">
-            <span class="cat-badge">R$ 20</span>
-            <h3>Lateral</h3>
-            <p>Duas tranças laterais delicadas com anéis dourados</p>
-            <div class="gallery-btns">
-              <button class="btn-zoom" title="Ampliar foto"><i class="fa-solid fa-magnifying-glass-plus"></i></button>
-              <button class="btn-select-service">Escolher este</button>
-            </div>
-          </div>
-        </article>
-
-        <article class="gallery-item reveal" data-service="Nagô topo" data-price="30">
-          <img src="nago.topo1.jpg" alt="Nagô Topo" loading="lazy" />
-          <div class="gallery-overlay">
-            <span class="cat-badge">R$ 30</span>
-            <h3>Nagô Topo</h3>
-            <p>Tranças no topo com cachos soltos e pingente trevo</p>
-            <div class="gallery-btns">
-              <button class="btn-zoom" title="Ampliar foto"><i class="fa-solid fa-magnifying-glass-plus"></i></button>
-              <button class="btn-select-service">Escolher este</button>
-            </div>
-          </div>
-        </article>
-
-        <article class="gallery-item reveal" data-service="Tiara desenhada" data-price="35">
-          <img src="tiara.desenhada.jpg" alt="Tiara Desenhada" loading="lazy" />
-          <div class="gallery-overlay">
-            <span class="cat-badge">R$ 35</span>
-            <h3>Tiara Desenhada</h3>
-            <p>Desenho frontal com argolas e pingente dourado</p>
-            <div class="gallery-btns">
-              <button class="btn-zoom" title="Ampliar foto"><i class="fa-solid fa-magnifying-glass-plus"></i></button>
-              <button class="btn-select-service">Escolher este</button>
-            </div>
-          </div>
-        </article>
-
-        <article class="gallery-item reveal" data-service="Boxeadora" data-price="40">
-          <img src="boxeadora.jpg" alt="Trança Boxeadora" loading="lazy" />
-          <div class="gallery-overlay">
-            <span class="cat-badge">R$ 40</span>
-            <h3>Boxeadora</h3>
-            <p>Duas tranças alimentadas com divisão central perfeita</p>
-            <div class="gallery-btns">
-              <button class="btn-zoom" title="Ampliar foto"><i class="fa-solid fa-magnifying-glass-plus"></i></button>
-              <button class="btn-select-service">Escolher este</button>
-            </div>
-          </div>
-        </article>
-
-        <article class="gallery-item reveal" data-service="Cabeça toda" data-price="60">
-          <img src="cabecatoda1.jpeg" alt="Cabeça Toda" loading="lazy" />
-          <div class="gallery-overlay">
-            <span class="cat-badge">R$ 60</span>
-            <h3>Cabeça Toda</h3>
-            <p>Tranças alimentadas completas com acabamento limpo</p>
-            <div class="gallery-btns">
-              <button class="btn-zoom" title="Ampliar foto"><i class="fa-solid fa-magnifying-glass-plus"></i></button>
-              <button class="btn-select-service">Escolher este</button>
-            </div>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- Tabela de Preços -->
-  <section class="section pricing" id="precos">
-    <div class="container">
-      <div class="section-header reveal">
-        <span class="section-tag">VALORES</span>
-        <h2>Tabela de Preços</h2>
-        <p>Clique em qualquer opção abaixo para adicionar direto ao seu agendamento.</p>
-      </div>
-
-      <div class="pricing-wrapper">
-        <div class="price-card-board reveal">
-          <div class="pin-icon" aria-hidden="true"><i class="fa-solid fa-thumbtack"></i></div>
-          <div class="price-board-header">
-            <h3>TABELA DE PREÇOS</h3>
-            <span>Cyarah Cabelos Naturais</span>
-          </div>
-
-          <ul class="price-list">
-            <li data-service="Trança normal" data-price="10">
-              <div class="service-info">
-                <span class="dot"></span>
-                <strong>Trança normal</strong>
-              </div>
-              <span class="price-tag">R$ 10</span>
-            </li>
-            <li data-service="Lateral" data-price="20">
-              <div class="service-info">
-                <span class="dot"></span>
-                <strong>Lateral</strong>
-              </div>
-              <span class="price-tag">R$ 20</span>
-            </li>
-            <li data-service="Nagô topo" data-price="30">
-              <div class="service-info">
-                <span class="dot"></span>
-                <strong>Nagô topo</strong>
-              </div>
-              <span class="price-tag">R$ 30</span>
-            </li>
-            <li data-service="Tiara desenhada" data-price="35">
-              <div class="service-info">
-                <span class="dot"></span>
-                <strong>Tiara desenhada</strong>
-              </div>
-              <span class="price-tag">R$ 35</span>
-            </li>
-            <li data-service="Boxeadora" data-price="40">
-              <div class="service-info">
-                <span class="dot"></span>
-                <strong>Boxeadora</strong>
-              </div>
-              <span class="price-tag">R$ 40</span>
-            </li>
-            <li data-service="Cabeça toda" data-price="60">
-              <div class="service-info">
-                <span class="dot"></span>
-                <strong>Cabeça toda</strong>
-              </div>
-              <span class="price-tag">R$ 60</span>
-            </li>
-            <li class="addon-item" id="togglePingentePrice">
-              <div class="service-info">
-                <span class="dot"></span>
-                <strong>Pingente (Adicional)</strong>
-              </div>
-              <span class="price-tag">+ R$ 5</span>
-            </li>
-          </ul>
-
-          <div class="price-board-footer">
-            AGENDE SEU HORÁRIO AMIGAS 🥰
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Seção de Agendamento -->
-  <section class="section booking" id="agendar">
-    <div class="container">
-      <div class="booking-box reveal">
-        <div class="booking-info">
-          <span class="section-tag">AGENDAMENTO RÁPIDO</span>
-          <h2>Monte seu atendimento</h2>
-          <p>
-            Escolha o modelo de trança, dia e horário disponíveis. Você receberá a confirmação no seu e-mail, um lembrete 30 minutos antes e poderá enviar o comprovante no WhatsApp da <strong>Cyarah</strong>.
-          </p>
-
-          <div class="booking-logo-only">
-            <img
-              src="logocyarah.png"
-              onerror="if(!this.dataset.tried){this.dataset.tried=1;this.src='logocyarah.PNG';}"
-              alt="Logo Cyarah Cabelos Naturais - Cabelos Lindos"
-            />
-          </div>
-        </div>
-
-        <form class="booking-form" id="bookingForm">
-          <div class="form-row">
-            <div class="form-group">
-              <label for="clientName">Seu Nome *</label>
-              <input type="text" id="clientName" placeholder="Ex: Maria Clara" required />
-            </div>
-            <div class="form-group">
-              <label for="clientEmail">Seu E-mail (confirmação e lembrete) *</label>
-              <input type="email" id="clientEmail" placeholder="Ex: mariaclara@gmail.com" required />
-            </div>
-          </div>
-
-          <div class="form-group">
-            <label for="braidStyle">Escolha o Modelo de Trança *</label>
-            <select id="braidStyle" required>
-              <option value="Trança normal" data-price="10">Trança normal — R$ 10,00</option>
-              <option value="Lateral" data-price="20">Lateral — R$ 20,00</option>
-              <option value="Nagô topo" data-price="30">Nagô topo — R$ 30,00</option>
-              <option value="Tiara desenhada" data-price="35" selected>Tiara desenhada — R$ 35,00</option>
-              <option value="Boxeadora" data-price="40">Boxeadora — R$ 40,00</option>
-              <option value="Cabeça toda" data-price="60">Cabeça toda — R$ 60,00</option>
-            </select>
-          </div>
-
-          <div class="form-group checkbox-group">
-            <label class="checkbox-card" for="addPingente">
-              <input type="checkbox" id="addPingente" />
-              <div class="checkbox-text">
-                <strong>Adicionar Pingentes</strong>
-                <span>Anéis ou pingentes decorativos (+ R$ 5,00 cada)</span>
-              </div>
-              <div class="qty-control" id="pingenteQtyWrapper" style="display: none;">
-                <button type="button" id="decQty">-</button>
-                <span id="pingenteQty">1</span>
-                <button type="button" id="incQty">+</button>
-              </div>
-            </label>
-          </div>
-
-          <div class="form-row">
-            <div class="form-group">
-              <label for="preferredDate">Data Desejada *</label>
-              <input type="date" id="preferredDate" min="2026-12-20" value="2026-12-20" required />
-              <span class="date-hint" id="dateHintText">Agenda disponível a partir de 20/12/2026.</span>
-            </div>
-            <div class="form-group">
-              <label for="preferredPeriod">Horário Disponível *</label>
-              <select id="preferredPeriod" required>
-                <option value="08:00 às 09:15">08:00 às 09:15</option>
-                <option value="09:30 às 10:45">09:30 às 10:45</option>
-                <option value="13:00 às 14:15">13:00 às 14:15</option>
-                <option value="14:30 às 15:45">14:30 às 15:45</option>
-                <option value="16:00 às 17:15">16:00 às 17:15</option>
-              </select>
-              <span class="date-hint" id="periodHintText">Verificando horários disponíveis...</span>
-            </div>
-          </div>
-
-          <div class="form-group">
-            <label for="notes">Observações / Detalhes do Modelo (opcional)</label>
-            <textarea id="notes" rows="2" placeholder="Ex: Quero o desenho lateral ondulado com pingente dourado..."></textarea>
-          </div>
-
-          <div class="total-summary">
-            <span>Valor Estimado:</span>
-            <strong id="totalPriceDisplay">R$ 35,00</strong>
-          </div>
-
-          <button type="submit" class="btn btn-whatsapp-submit" id="openConfirmBtn">
-            <i class="fa-solid fa-calendar-check"></i> Revisar e Agendar Horário
-          </button>
-        </form>
-      </div>
-    </div>
-  </section>
-
-  <!-- Footer -->
-  <footer class="footer">
-    <div class="container">
-      <div class="footer-thanks-banner reveal">
-        <h3>Muito obrigada pela visita! 🥰</h3>
-        <p>Será um prazer cuidar do seu cabelo e realçar ainda mais a sua beleza.</p>
-      </div>
-
-      <div class="footer-content">
-        <div>
-          <span class="brand-script">Cyarah</span>
-          <p>Cabelos Naturais • Beleza, autoestima e cuidado em cada trança.</p>
-        </div>
-        <div class="footer-socials">
-          <a href="https://instagram.com/cyarah_braidsss" target="_blank" rel="noopener noreferrer">
-            <i class="fa-brands fa-instagram"></i> @cyarah_braidsss
-          </a>
-          <a href="https://wa.me/5599985422708" target="_blank" rel="noopener noreferrer">
-            <i class="fa-brands fa-whatsapp"></i> (99) 98542-2708
-          </a>
-        </div>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      <p>&copy; <span id="currentYear"></span> Cyarah Cabelos Naturais. Todos os direitos reservados.</p>
-    </div>
-  </footer>
-
-  <!-- Botão Flutuante -->
-  <a href="#agendar" class="whatsapp-float" title="Agendar Horário">
-    <i class="fa-brands fa-whatsapp"></i>
-    <span>Agendar</span>
-  </a>
-
-  <!-- Lightbox Modal para Ampliar Fotos -->
-  <div class="lightbox" id="lightbox" aria-hidden="true">
-    <button class="lightbox-close" id="lightboxClose" aria-label="Fechar">&times;</button>
-    <div class="lightbox-content">
-      <img src="" alt="Visualização da trança" id="lightboxImg" />
-      <div class="lightbox-caption">
-        <h3 id="lightboxTitle"></h3>
-        <p id="lightboxDesc"></p>
-        <button class="btn btn-primary" id="lightboxBookBtn">Agendar este modelo</button>
-      </div>
-    </div>
+    </form>
   </div>
 
-  <!-- Modal de Confirmação do Agendamento (Etapa 2) -->
-  <div class="confirm-modal" id="confirmModal" aria-hidden="true">
-    <div class="confirm-card">
-      <!-- Tela 1: Perguntando se realmente deseja confirmar -->
-      <div id="confirmStepAsk">
-        <div class="confirm-icon">
-          <i class="fa-solid fa-calendar-check"></i>
+  <!-- TELA 2: PAINEL TIPO APLICATIVO -->
+  <div class="app-shell" id="appShell">
+    <header class="app-header">
+      <div class="header-brand">
+        <img
+          src="logocyarah.jpg"
+          onerror="if(!this.dataset.tried){this.dataset.tried=1;this.src='logocyarah.png';}"
+          alt="Logo Cyarah"
+        />
+        <div>
+          <strong>Agenda Cyarah</strong>
+          <span>CABELOS NATURAIS</span>
         </div>
-        <h3>Confirmar Agendamento?</h3>
-        <p>Confira os dados abaixo. Ao confirmar, este horário será reservado para você e enviado por e-mail para você e para a Cyarah.</p>
+      </div>
+      <div class="header-actions">
+        <button type="button" class="icon-btn" id="refreshBtn" title="Atualizar lista">
+          <i class="fa-solid fa-rotate-right"></i>
+        </button>
+        <button type="button" class="icon-btn" id="logoutBtn" title="Sair e bloquear">
+          <i class="fa-solid fa-right-from-bracket"></i>
+        </button>
+      </div>
+    </header>
 
-        <div class="confirm-details" id="confirmSummaryBox"></div>
-
-        <div class="confirm-actions">
-          <button type="button" class="btn btn-primary" id="finalConfirmBtn">
-            <i class="fa-solid fa-check"></i> Sim, Confirmar Horário
-          </button>
-          <button type="button" class="btn btn-ghost" id="cancelConfirmBtn">
-            Voltar e Alterar
-          </button>
+    <main class="app-body">
+      <div class="stats-row">
+        <div class="stat-box">
+          <span>Horários Marcados</span>
+          <strong id="statAtivos">0</strong>
+        </div>
+        <div class="stat-box">
+          <span>Previsão de Ganhos</span>
+          <strong id="statValor">R$ 0,00</strong>
         </div>
       </div>
 
-      <!-- Tela 2: Confirmado com sucesso + Botão WhatsApp -->
-      <div id="confirmStepDone" style="display: none;">
-        <div class="confirm-icon success">
-          <i class="fa-solid fa-check"></i>
-        </div>
-        <h3>Horário Confirmado! 🥰</h3>
-        <p>
-          Sua vaga já está reservada na agenda e enviamos os detalhes para o seu e-mail (caso não apareça na Caixa de Entrada, verifique a pasta de <strong>Spam</strong>).
-          Clique abaixo para enviar seu comprovante no WhatsApp da <strong>Cyarah</strong>:
-        </p>
-
-        <div class="confirm-actions">
-          <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp-final" id="finalWhatsappLink">
-            <i class="fa-brands fa-whatsapp"></i> Enviar Comprovante no WhatsApp
-          </a>
-          <button type="button" class="btn btn-ghost" id="closeSuccessBtn">
-            Fechar
-          </button>
-        </div>
+      <div class="search-box">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="text" id="searchInput" placeholder="Buscar por nome da cliente ou data..." />
       </div>
+
+      <div class="filter-tabs" id="filterTabs">
+        <button type="button" class="tab-btn active" data-filter="proximos">Próximos</button>
+        <button type="button" class="tab-btn" data-filter="todos">Todos</button>
+        <button type="button" class="tab-btn" data-filter="concluidos">Concluídos</button>
+        <button type="button" class="tab-btn" data-filter="cancelados">Cancelados</button>
+      </div>
+
+      <div class="clients-list" id="clientsList">
+        <div class="empty-state">Carregando agendamentos...</div>
+      </div>
+    </main>
+  </div>
+
+  <!-- JANELA DE DETALHES DA CLIENTE -->
+  <div class="detail-modal" id="detailModal">
+    <div class="detail-sheet">
+      <div class="sheet-header">
+        <div>
+          <span class="status-pill" id="modalStatusBadge">Confirmado</span>
+          <h2 id="modalNome" style="margin-top: 0.45rem;">Nome da Cliente</h2>
+        </div>
+        <button type="button" class="close-sheet" id="closeModalBtn">&times;</button>
+      </div>
+
+      <div class="info-grid" id="modalInfoGrid"></div>
+
+      <div class="action-buttons" id="modalActions"></div>
     </div>
   </div>
 
   <script>
-    document.addEventListener('DOMContentLoaded', () => {
-      // URL do App da Web (Google Apps Script)
-      const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwRa9DJwZ6pxk-ahobYEjucWWusyeIBKExGorR3hB_0-ADPRjKXnMTULZzidgca2R62/exec';
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('sw.js').catch(() => {});
+    }
 
-      // Número do WhatsApp da Cyarah
-      const WHATSAPP_NUMBER = '5599985422708';
+    const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwRa9DJwZ6pxk-ahobYEjucWWusyeIBKExGorR3hB_0-ADPRjKXnMTULZzidgca2R62/exec';
+    const STORAGE_KEY = 'cyarah_painel_pin';
 
-      // Bloqueio de botão direito, arrastar imagens, cópia e atalhos de salvamento
-      document.addEventListener('contextmenu', (e) => e.preventDefault());
-      document.addEventListener('dragstart', (e) => e.preventDefault());
-      document.addEventListener('copy', (e) => {
-        if (!['INPUT', 'TEXTAREA'].includes(e.target.tagName)) {
-          e.preventDefault();
-        }
-      });
-      document.addEventListener('keydown', (e) => {
-        const key = e.key.toLowerCase();
-        if (
-          e.key === 'F12' ||
-          (e.ctrlKey && ['s', 'u', 'p', 'c'].includes(key)) ||
-          (e.ctrlKey && e.shiftKey && ['i', 'j', 'c'].includes(key)) ||
-          (e.metaKey && ['s', 'u', 'p', 'c'].includes(key))
-        ) {
-          if (!['INPUT', 'TEXTAREA'].includes(e.target.tagName)) {
-            e.preventDefault();
-          }
-        }
-      });
+    const loginScreen = document.getElementById('loginScreen');
+    const appShell = document.getElementById('appShell');
+    const loginForm = document.getElementById('loginForm');
+    const pinInput = document.getElementById('pinInput');
+    const rememberPin = document.getElementById('rememberPin');
+    const loginError = document.getElementById('loginError');
+    const loginBtn = document.getElementById('loginBtn');
 
-      document.getElementById('currentYear').textContent = new Date().getFullYear();
+    const clientsList = document.getElementById('clientsList');
+    const searchInput = document.getElementById('searchInput');
+    const filterTabs = document.getElementById('filterTabs');
+    const detailModal = document.getElementById('detailModal');
 
-      // 1. Borboletas animadas no fundo
-      const butterfliesBg = document.getElementById('butterfliesBg');
-      for (let i = 0; i < 12; i++) {
-        const b = document.createElement('div');
-        b.className = 'butterfly';
-        b.innerHTML = '🦋';
-        b.style.left = `${Math.random() * 100}%`;
-        b.style.animationDuration = `${14 + Math.random() * 14}s`;
-        b.style.animationDelay = `${Math.random() * 10}s`;
-        b.style.fontSize = `${1.2 + Math.random() * 1.4}rem`;
-        butterfliesBg.appendChild(b);
+    let pinAtual = '';
+    let todosAgendamentos = [];
+    let filtroAtual = 'proximos';
+    let itemSelecionado = null;
+
+    function formatarDataBR(dataISO) {
+      if (!dataISO || !dataISO.includes('-')) return dataISO;
+      return dataISO.split('-').reverse().join('/');
+    }
+
+    function parseValor(valorStr) {
+      if (!valorStr) return 0;
+      const limpo = String(valorStr).replace('R$', '').replace(/\./g, '').replace(',', '.').trim();
+      const num = parseFloat(limpo);
+      return isNaN(num) ? 0 : num;
+    }
+
+    async function carregarAgenda(pin, silencioso = false) {
+      if (!silencioso) {
+        loginBtn.disabled = true;
+        loginBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Verificando...';
+        loginError.style.display = 'none';
       }
 
-      // 2. Carrossel automático no Topo (Hero)
-      const heroSlides = [
-        { src: 'tiara.desenhada.jpg', label: 'Tiara Desenhada • R$ 35' },
-        { src: 'boxeadora.jpg', label: 'Boxeadora • R$ 40' },
-        { src: 'cabecatoda1.jpeg', label: 'Cabeça Toda • R$ 60' },
-        { src: 'nago.topo1.jpg', label: 'Nagô Topo • R$ 30' },
-        { src: 'lateral1.jpg', label: 'Lateral • R$ 20' },
-        { src: 'trancanormal.jpg', label: 'Trança Normal • R$ 10' },
-        { src: 'tiara.desenha1.jpg', label: 'Tiara Desenhada • R$ 35' },
-        { src: 'boxeeadora1.jpeg', label: 'Boxeadora • R$ 40' },
-        { src: 'nago.topo.jpg', label: 'Nagô Topo • R$ 30' },
-        { src: 'cabecatoda.jpg', label: 'Cabeça Toda • R$ 60' },
-        { src: 'tiara.desenhada3.jpg', label: 'Tiara Desenhada • R$ 35' },
-        { src: 'lateral.jpg', label: 'Lateral • R$ 20' },
-        { src: 'tiara.deesenhada3.jpg', label: 'Tiara Desenhada • R$ 35' },
-        { src: 'tiara.desenhada2.jpg', label: 'Tiara Desenhada • R$ 35' }
-      ];
+      try {
+        const res = await fetch(`${SCRIPT_URL}?action=listar&pin=${encodeURIComponent(pin)}`);
+        const json = await res.json();
 
-      const heroImg = document.getElementById('heroCarouselImg');
-      const heroLabel = document.getElementById('heroCarouselLabel');
-      const heroDotsContainer = document.getElementById('heroCarouselDots');
-      let currentSlide = 0;
-      let slideInterval;
-
-      heroSlides.forEach((_, idx) => {
-        const dot = document.createElement('button');
-        dot.type = 'button';
-        dot.className = idx === 0 ? 'carousel-dot active' : 'carousel-dot';
-        dot.setAttribute('aria-label', `Ver foto ${idx + 1}`);
-        dot.addEventListener('click', () => {
-          goToSlide(idx);
-          resetSlideTimer();
-        });
-        heroDotsContainer.appendChild(dot);
-      });
-
-      const dots = heroDotsContainer.querySelectorAll('.carousel-dot');
-
-      function goToSlide(index) {
-        currentSlide = (index + heroSlides.length) % heroSlides.length;
-        heroImg.classList.add('fading');
-        setTimeout(() => {
-          heroImg.src = heroSlides[currentSlide].src;
-          heroLabel.textContent = heroSlides[currentSlide].label;
-          dots.forEach((d, i) => d.classList.toggle('active', i === currentSlide));
-          heroImg.classList.remove('fading');
-        }, 200);
-      }
-
-      function resetSlideTimer() {
-        clearInterval(slideInterval);
-        slideInterval = setInterval(() => goToSlide(currentSlide + 1), 3200);
-      }
-
-      document.getElementById('heroPrevBtn').addEventListener('click', () => {
-        goToSlide(currentSlide - 1);
-        resetSlideTimer();
-      });
-
-      document.getElementById('heroNextBtn').addEventListener('click', () => {
-        goToSlide(currentSlide + 1);
-        resetSlideTimer();
-      });
-
-      resetSlideTimer();
-
-      // 3. Menu Mobile
-      const menuToggle = document.getElementById('menuToggle');
-      const navLinks = document.getElementById('navLinks');
-      menuToggle.addEventListener('click', () => {
-        navLinks.classList.toggle('active');
-      });
-      navLinks.querySelectorAll('a').forEach(link => {
-        link.addEventListener('click', () => navLinks.classList.remove('active'));
-      });
-
-      // 4. Animação Scroll Reveal
-      const revealElements = document.querySelectorAll('.reveal');
-      const revealObserver = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('visible');
-            revealObserver.unobserve(entry.target);
-          }
-        });
-      }, { threshold: 0.12 });
-      revealElements.forEach(el => revealObserver.observe(el));
-
-      // 5. Lógica do Formulário & Bloqueio Automático de Datas e Horários (Android e iPhone)
-      const braidStyleSelect = document.getElementById('braidStyle');
-      const addPingenteCheckbox = document.getElementById('addPingente');
-      const pingenteQtyWrapper = document.getElementById('pingenteQtyWrapper');
-      const pingenteQtySpan = document.getElementById('pingenteQty');
-      const decQtyBtn = document.getElementById('decQty');
-      const incQtyBtn = document.getElementById('incQty');
-      const totalPriceDisplay = document.getElementById('totalPriceDisplay');
-      const preferredDateInput = document.getElementById('preferredDate');
-      const dateHintText = document.getElementById('dateHintText');
-      const preferredPeriodSelect = document.getElementById('preferredPeriod');
-      const periodHintText = document.getElementById('periodHintText');
-      const openConfirmBtn = document.getElementById('openConfirmBtn');
-
-      // Data mínima: 20 de dezembro de 2026
-      const minDateStr = '2026-12-20';
-      preferredDateInput.min = minDateStr;
-      preferredDateInput.value = minDateStr;
-
-      function validarDataMinima() {
-        const valor = preferredDateInput.value;
-        if (!valor || valor < minDateStr) {
-          preferredDateInput.value = minDateStr;
-          dateHintText.textContent = '⚠️ Data ajustada: agendamentos somente a partir de 20/12/2026.';
-          dateHintText.classList.add('warning');
+        if (json.status !== 'ok') {
+          localStorage.removeItem(STORAGE_KEY);
+          loginScreen.style.display = 'flex';
+          appShell.style.display = 'none';
+          loginError.textContent = json.message || 'PIN incorreto.';
+          loginError.style.display = 'block';
           return false;
         }
-        dateHintText.textContent = 'Agenda disponível a partir de 20/12/2026.';
-        dateHintText.classList.remove('warning');
+
+        pinAtual = pin;
+        if (rememberPin.checked) {
+          localStorage.setItem(STORAGE_KEY, pin);
+        }
+
+        todosAgendamentos = json.agendamentos || [];
+        todosAgendamentos.sort((a, b) => {
+          const chaveA = `${a.data} ${a.horario}`;
+          const chaveB = `${b.data} ${b.horario}`;
+          return chaveA.localeCompare(chaveB);
+        });
+
+        loginScreen.style.display = 'none';
+        appShell.style.display = 'block';
+        atualizarResumo();
+        renderizarLista();
         return true;
+      } catch (err) {
+        loginError.textContent = 'Erro de conexão. Verifique sua internet.';
+        loginError.style.display = 'block';
+        return false;
+      } finally {
+        loginBtn.disabled = false;
+        loginBtn.innerHTML = '<i class="fa-solid fa-lock-open"></i> Entrar na Agenda';
       }
+    }
 
-      const gradeHorarios = [
-        '08:00 às 09:15',
-        '09:30 às 10:45',
-        '13:00 às 14:15',
-        '14:30 às 15:45',
-        '16:00 às 17:15'
-      ];
+    function atualizarResumo() {
+      const ativos = todosAgendamentos.filter(a => a.status.toLowerCase() === 'confirmado');
+      const validosFaturamento = todosAgendamentos.filter(a => a.status.toLowerCase() !== 'cancelado');
+      const total = validosFaturamento.reduce((acc, item) => acc + parseValor(item.valor), 0);
 
-      let horariosOcupados = [];
+      document.getElementById('statAtivos').textContent = ativos.length;
+      document.getElementById('statValor').textContent = `R$ ${total.toFixed(2).replace('.', ',')}`;
+    }
 
-      function atualizarHorariosDisponiveis() {
-        validarDataMinima();
-        const dataSelecionada = preferredDateInput.value;
-        let disponiveisCount = 0;
+    function renderizarLista() {
+      const termo = searchInput.value.trim().toLowerCase();
 
-        Array.from(preferredPeriodSelect.options).forEach((opt, idx) => {
-          const horarioNome = gradeHorarios[idx];
-          opt.value = horarioNome;
+      const filtrados = todosAgendamentos.filter(item => {
+        const st = item.status.toLowerCase();
+        if (filtroAtual === 'proximos' && st !== 'confirmado') return false;
+        if (filtroAtual === 'concluidos' && st !== 'concluído') return false;
+        if (filtroAtual === 'cancelados' && st !== 'cancelado') return false;
 
-          const jaOcupado = horariosOcupados.some(
-            item => item.data === dataSelecionada && item.horario.toLowerCase() === horarioNome.toLowerCase()
+        if (termo) {
+          const dataBR = formatarDataBR(item.data);
+          return (
+            item.nome.toLowerCase().includes(termo) ||
+            dataBR.includes(termo) ||
+            item.modelo.toLowerCase().includes(termo)
           );
-
-          if (jaOcupado) {
-            opt.disabled = true;
-            opt.textContent = `${horarioNome} — Indisponível ❌`;
-          } else {
-            opt.disabled = false;
-            opt.textContent = horarioNome;
-            disponiveisCount++;
-          }
-        });
-
-        // Se o horário selecionado ficou indisponível, muda automaticamente para o próximo livre
-        if (preferredPeriodSelect.selectedOptions[0] && preferredPeriodSelect.selectedOptions[0].disabled) {
-          const primeiroLivre = Array.from(preferredPeriodSelect.options).find(o => !o.disabled);
-          if (primeiroLivre) {
-            preferredPeriodSelect.value = primeiroLivre.value;
-          }
         }
+        return true;
+      });
 
-        if (disponiveisCount === 0) {
-          periodHintText.textContent = 'Todos os horários deste dia estão ocupados. Escolha outra data.';
-          periodHintText.classList.add('warning');
-          openConfirmBtn.disabled = true;
-        } else {
-          periodHintText.textContent = `${disponiveisCount} horário(s) livre(s) nesta data.`;
-          periodHintText.classList.remove('warning');
-          openConfirmBtn.disabled = false;
-        }
+      if (filtrados.length === 0) {
+        clientsList.innerHTML = `<div class="empty-state">Nenhum agendamento encontrado nesta aba.</div>`;
+        return;
       }
 
-      async function carregarHorariosOcupados() {
-        if (!SCRIPT_URL || SCRIPT_URL.includes('COLE_AQUI')) {
-          periodHintText.textContent = '5 horários disponíveis nesta data.';
-          return;
-        }
-        try {
-          const res = await fetch(SCRIPT_URL);
-          const json = await res.json();
-          if (json && Array.isArray(json.ocupados)) {
-            horariosOcupados = json.ocupados;
-          }
-        } catch (err) {
-          console.warn('Não foi possível consultar a planilha no momento:', err);
-        } finally {
-          atualizarHorariosDisponiveis();
-        }
-      }
+      clientsList.innerHTML = '';
+      filtrados.forEach(item => {
+        const st = item.status.toLowerCase();
+        let badgeClass = 'status-confirmado';
+        if (st === 'concluído') badgeClass = 'status-concluido';
+        if (st === 'cancelado') badgeClass = 'status-cancelado';
 
-      preferredDateInput.addEventListener('change', atualizarHorariosDisponiveis);
-      preferredDateInput.addEventListener('blur', atualizarHorariosDisponiveis);
-      carregarHorariosOcupados();
-
-      let pingenteQty = 1;
-
-      function updateTotal() {
-        const selectedOption = braidStyleSelect.options[braidStyleSelect.selectedIndex];
-        const basePrice = Number(selectedOption.dataset.price || 0);
-        const addonPrice = addPingenteCheckbox.checked ? pingenteQty * 5 : 0;
-        const total = basePrice + addonPrice;
-        totalPriceDisplay.textContent = `R$ ${total.toFixed(2).replace('.', ',')}`;
-      }
-
-      braidStyleSelect.addEventListener('change', updateTotal);
-
-      addPingenteCheckbox.addEventListener('change', () => {
-        pingenteQtyWrapper.style.display = addPingenteCheckbox.checked ? 'flex' : 'none';
-        updateTotal();
-      });
-
-      decQtyBtn.addEventListener('click', (e) => {
-        e.preventDefault();
-        if (pingenteQty > 1) {
-          pingenteQty--;
-          pingenteQtySpan.textContent = pingenteQty;
-          updateTotal();
-        }
-      });
-
-      incQtyBtn.addEventListener('click', (e) => {
-        e.preventDefault();
-        pingenteQty++;
-        pingenteQtySpan.textContent = pingenteQty;
-        updateTotal();
-      });
-
-      function selectServiceAndScroll(serviceName) {
-        for (let i = 0; i < braidStyleSelect.options.length; i++) {
-          if (braidStyleSelect.options[i].value.toLowerCase() === serviceName.toLowerCase()) {
-            braidStyleSelect.selectedIndex = i;
-            break;
-          }
-        }
-        updateTotal();
-        document.getElementById('agendar').scrollIntoView({ behavior: 'smooth' });
-      }
-
-      document.querySelectorAll('.btn-select-service').forEach(btn => {
-        btn.addEventListener('click', (e) => {
-          const card = e.target.closest('.gallery-item');
-          selectServiceAndScroll(card.dataset.service);
-        });
-      });
-
-      document.querySelectorAll('.price-list li[data-service]').forEach(li => {
-        li.addEventListener('click', () => {
-          selectServiceAndScroll(li.dataset.service);
-        });
-      });
-
-      document.getElementById('togglePingentePrice').addEventListener('click', () => {
-        addPingenteCheckbox.checked = true;
-        pingenteQtyWrapper.style.display = 'flex';
-        updateTotal();
-        document.getElementById('agendar').scrollIntoView({ behavior: 'smooth' });
-      });
-
-      // 6. Lightbox
-      const lightbox = document.getElementById('lightbox');
-      const lightboxImg = document.getElementById('lightboxImg');
-      const lightboxTitle = document.getElementById('lightboxTitle');
-      const lightboxDesc = document.getElementById('lightboxDesc');
-      const lightboxBookBtn = document.getElementById('lightboxBookBtn');
-      let currentLightboxService = '';
-
-      document.querySelectorAll('.btn-zoom').forEach(btn => {
-        btn.addEventListener('click', (e) => {
-          const card = e.target.closest('.gallery-item');
-          const img = card.querySelector('img');
-          lightboxImg.src = img.src;
-          lightboxTitle.textContent = card.querySelector('h3').textContent;
-          lightboxDesc.textContent = card.querySelector('p').textContent;
-          currentLightboxService = card.dataset.service;
-          lightbox.classList.add('open');
-        });
-      });
-
-      document.getElementById('lightboxClose').addEventListener('click', () => {
-        lightbox.classList.remove('open');
-      });
-
-      lightbox.addEventListener('click', (e) => {
-        if (e.target === lightbox) lightbox.classList.remove('open');
-      });
-
-      lightboxBookBtn.addEventListener('click', () => {
-        lightbox.classList.remove('open');
-        selectServiceAndScroll(currentLightboxService);
-      });
-
-      // 7. Janela de Confirmação e Envio para Planilha + E-mails + WhatsApp
-      const confirmModal = document.getElementById('confirmModal');
-      const confirmStepAsk = document.getElementById('confirmStepAsk');
-      const confirmStepDone = document.getElementById('confirmStepDone');
-      const confirmSummaryBox = document.getElementById('confirmSummaryBox');
-      const finalConfirmBtn = document.getElementById('finalConfirmBtn');
-      const cancelConfirmBtn = document.getElementById('cancelConfirmBtn');
-      const closeSuccessBtn = document.getElementById('closeSuccessBtn');
-      const finalWhatsappLink = document.getElementById('finalWhatsappLink');
-
-      let agendamentoPendente = null;
-
-      document.getElementById('bookingForm').addEventListener('submit', (e) => {
-        e.preventDefault();
-
-        if (!preferredDateInput.value || preferredDateInput.value < minDateStr) {
-          atualizarHorariosDisponiveis();
-          alert('Os agendamentos estão disponíveis somente a partir de 20/12/2026.');
-          return;
-        }
-
-        const nome = document.getElementById('clientName').value.trim();
-        const email = document.getElementById('clientEmail').value.trim();
-        const modelo = braidStyleSelect.value;
-        const data = preferredDateInput.value;
-        const dataBR = data ? data.split('-').reverse().join('/') : '';
-        const horario = preferredPeriodSelect.value;
-        const obs = document.getElementById('notes').value.trim();
-        const valor = totalPriceDisplay.textContent;
-        const pingentes = addPingenteCheckbox.checked
-          ? `Sim (${pingenteQty}x - +R$ ${(pingenteQty * 5).toFixed(2).replace('.', ',')})`
-          : 'Não';
-
-        agendamentoPendente = { nome, email, modelo, pingentes, data, dataBR, horario, valor, obs };
-
-        confirmSummaryBox.innerHTML = `
-          <div><span>Nome:</span><strong>${nome}</strong></div>
-          <div><span>E-mail:</span><strong>${email}</strong></div>
-          <div><span>Modelo:</span><strong>${modelo}</strong></div>
-          <div><span>Pingentes:</span><strong>${pingentes}</strong></div>
-          <div><span>Data:</span><strong>${dataBR}</strong></div>
-          <div><span>Horário:</span><strong>${horario}</strong></div>
-          <div><span>Valor Estimado:</span><strong>${valor}</strong></div>
-          ${obs ? `<div><span>Obs:</span><strong>${obs}</strong></div>` : ''}
+        const card = document.createElement('div');
+        card.className = 'client-card';
+        card.innerHTML = `
+          <div class="client-main">
+            <h3>${item.nome}</h3>
+            <div class="client-meta">
+              <span><i class="fa-regular fa-calendar"></i> ${formatarDataBR(item.data)}</span>
+              <span><i class="fa-regular fa-clock"></i> ${item.horario}</span>
+            </div>
+          </div>
+          <div class="client-right">
+            <span class="status-pill ${badgeClass}">${item.status}</span>
+            <i class="fa-solid fa-chevron-right" style="color: #f794ff; font-size: 0.85rem;"></i>
+          </div>
         `;
-
-        confirmStepAsk.style.display = 'block';
-        confirmStepDone.style.display = 'none';
-        confirmModal.classList.add('open');
+        card.addEventListener('click', () => abrirDetalhes(item));
+        clientsList.appendChild(card);
       });
+    }
 
-      cancelConfirmBtn.addEventListener('click', () => {
-        confirmModal.classList.remove('open');
-      });
+    function abrirDetalhes(item) {
+      itemSelecionado = item;
+      const st = item.status.toLowerCase();
 
-      closeSuccessBtn.addEventListener('click', () => {
-        confirmModal.classList.remove('open');
-      });
+      const badge = document.getElementById('modalStatusBadge');
+      badge.textContent = item.status;
+      badge.className = 'status-pill ' + (
+        st === 'concluído' ? 'status-concluido' :
+        st === 'cancelado' ? 'status-cancelado' : 'status-confirmado'
+      );
 
-      finalConfirmBtn.addEventListener('click', async () => {
-        if (!agendamentoPendente) return;
+      document.getElementById('modalNome').textContent = item.nome;
 
-        finalConfirmBtn.disabled = true;
-        finalConfirmBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Confirmando...';
+      document.getElementById('modalInfoGrid').innerHTML = `
+        <div class="info-row"><span>Data:</span><strong>${formatarDataBR(item.data)}</strong></div>
+        <div class="info-row"><span>Horário:</span><strong>${item.horario}</strong></div>
+        <div class="info-row"><span>Modelo:</span><strong>${item.modelo}</strong></div>
+        <div class="info-row"><span>Pingentes:</span><strong>${item.pingentes || 'Não'}</strong></div>
+        <div class="info-row"><span>Valor Estimado:</span><strong style="color: #f794ff;">${item.valor}</strong></div>
+        <div class="info-row"><span>E-mail:</span><strong>${item.email || '-'}</strong></div>
+        <div class="info-row"><span>Lembrete 30 min:</span><strong>${item.lembrete}</strong></div>
+        <div class="info-row"><span>Agendado em:</span><strong>${item.criadoEm}</strong></div>
+        ${item.obs && item.obs !== '-' ? `<div class="obs-box"><strong>Observações:</strong><br/>${item.obs}</div>` : ''}
+      `;
 
-        let bloqueadoComSucesso = true;
+      const actionsDiv = document.getElementById('modalActions');
+      actionsDiv.innerHTML = '';
 
-        if (SCRIPT_URL && !SCRIPT_URL.includes('COLE_AQUI')) {
-          try {
-            const response = await fetch(SCRIPT_URL, {
-              method: 'POST',
-              body: JSON.stringify(agendamentoPendente)
-            });
-            const result = await response.json();
+      if (st !== 'concluído') {
+        const btnDone = document.createElement('button');
+        btnDone.className = 'btn btn-concluir';
+        btnDone.innerHTML = '<i class="fa-solid fa-check"></i> Marcar como Atendida (Concluído)';
+        btnDone.onclick = () => alterarStatus(item.row, 'Concluído', btnDone);
+        actionsDiv.appendChild(btnDone);
+      }
 
-            if (result.status === 'ocupado') {
-              alert(result.message || 'Este horário acabou de ser ocupado. Escolha outro horário.');
-              bloqueadoComSucesso = false;
-              confirmModal.classList.remove('open');
-              await carregarHorariosOcupados();
-            }
-          } catch (error) {
-            console.warn('Erro ao enviar para planilha:', error);
+      if (st !== 'cancelado') {
+        const btnCancel = document.createElement('button');
+        btnCancel.className = 'btn btn-cancelar';
+        btnCancel.innerHTML = '<i class="fa-solid fa-ban"></i> Cancelar e Liberar Horário no Site';
+        btnCancel.onclick = () => {
+          if (confirm(`Deseja cancelar o horário de ${item.nome} (${formatarDataBR(item.data)} às ${item.horario})? A vaga voltará a ficar livre no site.`)) {
+            alterarStatus(item.row, 'Cancelado', btnCancel);
           }
+        };
+        actionsDiv.appendChild(btnCancel);
+      } else {
+        const btnReopen = document.createElement('button');
+        btnReopen.className = 'btn btn-reabrir';
+        btnReopen.innerHTML = '<i class="fa-solid fa-rotate-left"></i> Reativar Agendamento';
+        btnReopen.onclick = () => alterarStatus(item.row, 'Confirmado', btnReopen);
+        actionsDiv.appendChild(btnReopen);
+      }
+
+      if (item.email) {
+        const mailLink = document.createElement('a');
+        mailLink.className = 'btn btn-email';
+        mailLink.href = `mailto:${item.email}?subject=${encodeURIComponent('Agendamento - Cyarah Cabelos Naturais')}`;
+        mailLink.innerHTML = '<i class="fa-regular fa-envelope"></i> Enviar E-mail para Cliente';
+        actionsDiv.appendChild(mailLink);
+      }
+
+      const btnDelete = document.createElement('button');
+      btnDelete.className = 'btn-delete-link';
+      btnDelete.textContent = 'Excluir registro permanentemente (apagar teste)';
+      btnDelete.onclick = () => {
+        if (confirm(`Apagar permanentemente o registro de ${item.nome} da planilha?`)) {
+          excluirRegistro(item.row, btnDelete);
         }
+      };
+      actionsDiv.appendChild(btnDelete);
 
-        finalConfirmBtn.disabled = false;
-        finalConfirmBtn.innerHTML = '<i class="fa-solid fa-check"></i> Sim, Confirmar Horário';
+      detailModal.classList.add('open');
+    }
 
-        if (!bloqueadoComSucesso) return;
+    async function alterarStatus(row, novoStatus, btnEl) {
+      btnEl.disabled = true;
+      btnEl.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Salvando...';
 
-        // Bloqueia imediatamente na tela atual
-        horariosOcupados.push({
-          data: agendamentoPendente.data,
-          horario: agendamentoPendente.horario
+      try {
+        await fetch(SCRIPT_URL, {
+          method: 'POST',
+          body: JSON.stringify({
+            action: 'atualizarStatus',
+            pin: pinAtual,
+            row: row,
+            novoStatus: novoStatus
+          })
         });
-        atualizarHorariosDisponiveis();
+        detailModal.classList.remove('open');
+        await carregarAgenda(pinAtual, true);
+      } catch (err) {
+        alert('Erro ao atualizar status. Tente novamente.');
+        btnEl.disabled = false;
+      }
+    }
 
-        // Monta link do WhatsApp
-        let message = `Olá, Cyarah! 🥰 Acabei de confirmar meu agendamento pelo site:\n\n`;
-        message += `👤 *Nome:* ${agendamentoPendente.nome}\n`;
-        message += `💇🏾‍♀️ *Modelo:* ${agendamentoPendente.modelo}\n`;
-        message += `✨ *Pingente:* ${agendamentoPendente.pingentes}\n`;
-        message += `📅 *Data:* ${agendamentoPendente.dataBR}\n`;
-        message += `⏰ *Horário:* ${agendamentoPendente.horario}\n`;
-        message += `💰 *Valor estimado:* ${agendamentoPendente.valor}\n`;
-        if (agendamentoPendente.obs) {
-          message += `📝 *Obs:* ${agendamentoPendente.obs}\n`;
-        }
+    async function excluirRegistro(row, btnEl) {
+      btnEl.disabled = true;
+      btnEl.textContent = 'Excluindo...';
 
-        finalWhatsappLink.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+      try {
+        await fetch(SCRIPT_URL, {
+          method: 'POST',
+          body: JSON.stringify({
+            action: 'excluir',
+            pin: pinAtual,
+            row: row
+          })
+        });
+        detailModal.classList.remove('open');
+        await carregarAgenda(pinAtual, true);
+      } catch (err) {
+        alert('Erro ao excluir. Tente novamente.');
+        btnEl.disabled = false;
+      }
+    }
 
-        confirmStepAsk.style.display = 'none';
-        confirmStepDone.style.display = 'block';
-        document.getElementById('bookingForm').reset();
-        preferredDateInput.value = agendamentoPendente.data;
-        pingenteQty = 1;
-        pingenteQtySpan.textContent = '1';
-        pingenteQtyWrapper.style.display = 'none';
-        updateTotal();
-        atualizarHorariosDisponiveis();
+    // Eventos
+    loginForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      carregarAgenda(pinInput.value.trim());
+    });
+
+    document.getElementById('refreshBtn').addEventListener('click', async () => {
+      const icon = document.querySelector('#refreshBtn i');
+      icon.classList.add('fa-spin');
+      await carregarAgenda(pinAtual, true);
+      icon.classList.remove('fa-spin');
+    });
+
+    document.getElementById('logoutBtn').addEventListener('click', () => {
+      localStorage.removeItem(STORAGE_KEY);
+      pinAtual = '';
+      pinInput.value = '';
+      appShell.style.display = 'none';
+      loginScreen.style.display = 'flex';
+    });
+
+    filterTabs.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterTabs.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        filtroAtual = btn.dataset.filter;
+        renderizarLista();
       });
     });
+
+    searchInput.addEventListener('input', renderizarLista);
+
+    document.getElementById('closeModalBtn').addEventListener('click', () => {
+      detailModal.classList.remove('open');
+    });
+
+    detailModal.addEventListener('click', (e) => {
+      if (e.target === detailModal) detailModal.classList.remove('open');
+    });
+
+    const pinSalvo = localStorage.getItem(STORAGE_KEY);
+    if (pinSalvo) {
+      carregarAgenda(pinSalvo, true);
+    }
   </script>
 </body>
 </html>
