@@ -15,7 +15,7 @@
   <link rel="apple-touch-icon" href="logocyarah.jpg" />
   <link rel="icon" type="image/jpeg" href="logocyarah.jpg" />
 
-  <!-- OneSignal Web Push (Notificações na barra do celular) -->
+  <!-- OneSignal Web Push -->
   <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
   <script>
     window.OneSignalDeferred = window.OneSignalDeferred || [];
@@ -64,7 +64,6 @@
       padding-bottom: 2.5rem;
     }
 
-    /* Tela de Login / PIN / Biometria */
     .login-screen {
       min-height: 100vh;
       display: flex;
@@ -206,7 +205,6 @@
       text-decoration: underline;
     }
 
-    /* App Principal */
     .app-shell {
       display: none;
       max-width: 640px;
@@ -281,7 +279,6 @@
       padding: 1.1rem;
     }
 
-    /* Resumo rápido */
     .stats-row {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -307,7 +304,6 @@
       color: var(--pink-neon);
     }
 
-    /* Busca e Filtros */
     .search-box {
       position: relative;
       margin-bottom: 0.9rem;
@@ -366,7 +362,6 @@
       font-weight: 800;
     }
 
-    /* Lista de Clientes */
     .clients-list {
       display: flex;
       flex-direction: column;
@@ -450,7 +445,6 @@
       font-size: 0.95rem;
     }
 
-    /* Modal com os Detalhes da Cliente */
     .detail-modal {
       position: fixed;
       inset: 0;
@@ -624,7 +618,6 @@
       />
       <h1>Agenda Cyarah</h1>
 
-      <!-- Modo A: Dispositivo já confiado (Desbloqueio por Face ID / Biometria) -->
       <div id="biometricBox" style="display: none;">
         <div class="trusted-badge">
           <i class="fa-solid fa-shield-check"></i> Dispositivo Confiável
@@ -642,7 +635,6 @@
         </button>
       </div>
 
-      <!-- Modo B: Primeiro acesso ou acesso manual via PIN -->
       <form id="loginForm">
         <p>Digite o PIN de acesso para ver os horários marcados.</p>
 
@@ -749,10 +741,6 @@
   </div>
 
   <script>
-    if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.register('sw.js').catch(() => {});
-    }
-
     const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwRa9DJwZ6pxk-ahobYEjucWWusyeIBKExGorR3hB_0-ADPRjKXnMTULZzidgca2R62/exec';
     const STORAGE_PIN_KEY = 'cyarah_painel_pin';
     const STORAGE_BIO_KEY = 'cyarah_painel_bio_id';
@@ -1121,12 +1109,22 @@
       }
     }
 
-    // Botão do sininho no topo para pedir permissão de notificação no celular
+    // Ativa e confirma o cadastro do aparelho no OneSignal
     document.getElementById('notifyBtn').addEventListener('click', () => {
       window.OneSignalDeferred = window.OneSignalDeferred || [];
       OneSignalDeferred.push(async function(OneSignal) {
-        await OneSignal.Notifications.requestPermission();
-        alert('Permissão de notificações solicitada! Se já estiver ativada, os avisos aparecerão na barra do seu celular.');
+        try {
+          await OneSignal.Notifications.requestPermission();
+          await OneSignal.User.PushSubscription.optIn();
+          const ativo = OneSignal.User.PushSubscription.optedIn;
+          if (ativo) {
+            alert('Notificações ativadas com sucesso neste aparelho!');
+          } else {
+            alert('Permissão ainda bloqueada. Verifique se o aplicativo foi aberto pelo ícone da Tela de Início e se as notificações estão permitidas nos Ajustes do celular.');
+          }
+        } catch (err) {
+          alert('Erro ao ativar notificações: ' + err.message);
+        }
       });
     });
 
