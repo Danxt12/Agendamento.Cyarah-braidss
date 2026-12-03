@@ -15,6 +15,23 @@
   <link rel="apple-touch-icon" href="logocyarah.jpg" />
   <link rel="icon" type="image/jpeg" href="logocyarah.jpg" />
 
+  <!-- OneSignal Web Push (Notificações na barra do celular) -->
+  <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
+  <script>
+    window.OneSignalDeferred = window.OneSignalDeferred || [];
+    OneSignalDeferred.push(async function(OneSignal) {
+      await OneSignal.init({
+        appId: "024ed0e5-c1f1-4cb2-8368-3b550f5bdde3",
+        safari_web_id: "web.onesignal.auto.32358c52-eb5f-4c9c-a5b8-d10e6e7ce454",
+        serviceWorkerParam: { scope: "/Agendamento.Cyarah-braidss/" },
+        serviceWorkerPath: "/Agendamento.Cyarah-braidss/OneSignalSDKWorker.js",
+        notifyButton: {
+          enable: true,
+        },
+      });
+    });
+  </script>
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Outfit:wght@300;400;600;700;800&display=swap" rel="stylesheet" />
@@ -669,6 +686,9 @@
         </div>
       </div>
       <div class="header-actions">
+        <button type="button" class="icon-btn" id="notifyBtn" title="Ativar notificações">
+          <i class="fa-solid fa-bell"></i>
+        </button>
         <button type="button" class="icon-btn" id="refreshBtn" title="Atualizar lista">
           <i class="fa-solid fa-rotate-right"></i>
         </button>
@@ -759,7 +779,6 @@
     let todosAgendamentos = [];
     let filtroAtual = 'proximos';
 
-    // Conversores auxiliares para WebAuthn (Face ID / Biometria)
     function bufferToBase64(buffer) {
       const bytes = new Uint8Array(buffer);
       let binary = '';
@@ -1102,7 +1121,15 @@
       }
     }
 
-    // Eventos
+    // Botão do sininho no topo para pedir permissão de notificação no celular
+    document.getElementById('notifyBtn').addEventListener('click', () => {
+      window.OneSignalDeferred = window.OneSignalDeferred || [];
+      OneSignalDeferred.push(async function(OneSignal) {
+        await OneSignal.Notifications.requestPermission();
+        alert('Permissão de notificações solicitada! Se já estiver ativada, os avisos aparecerão na barra do seu celular.');
+      });
+    });
+
     loginForm.addEventListener('submit', (e) => {
       e.preventDefault();
       carregarAgenda(pinInput.value.trim(), { silencioso: false, registrarBio: true });
@@ -1123,7 +1150,6 @@
       icon.classList.remove('fa-spin');
     });
 
-    // Bloqueia a tela mantendo o dispositivo confiável para o próximo Face ID
     document.getElementById('lockBtn').addEventListener('click', () => {
       pinAtual = '';
       appShell.style.display = 'none';
@@ -1134,7 +1160,6 @@
       }
     });
 
-    // Remove o aparelho da lista de confiáveis
     document.getElementById('logoutBtn').addEventListener('click', () => {
       if (confirm('Desconectar e remover o acesso rápido por Face ID / Biometria deste celular?')) {
         localStorage.removeItem(STORAGE_PIN_KEY);
@@ -1167,7 +1192,6 @@
       if (e.target === detailModal) detailModal.classList.remove('open');
     });
 
-    // Inicialização: verifica se o celular já é confiável
     (async () => {
       const pinSalvo = localStorage.getItem(STORAGE_PIN_KEY);
       const bioSalva = localStorage.getItem(STORAGE_BIO_KEY);
@@ -1177,7 +1201,6 @@
         loginForm.style.display = 'none';
         await desbloquearComBiometria();
       } else if (pinSalvo) {
-        // Fallback automático caso o aparelho não suporte biometria WebAuthn
         await carregarAgenda(pinSalvo, { silencioso: true });
       }
     })();
