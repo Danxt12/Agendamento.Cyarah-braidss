@@ -1,0 +1,17 @@
+{
+  "name": "Agenda Cyarah",
+  "short_name": "Agenda Cyarah",
+  "start_url": "/Agendamento.Cyarah-braidss/painel.html",
+  "scope": "/Agendamento.Cyarah-braidss/",
+  "display": "standalone",
+  "background_color": "#2c003e",
+  "theme_color": "#2c003e",
+  "icons": [
+    {
+      "src": "logocyarah.jpg",
+      "sizes": "192x192 512x512",
+      "type": "image/jpeg",
+      "purpose": "any"
+    }
+  ]
+}
