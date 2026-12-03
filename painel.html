@@ -1,0 +1,988 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Agenda Cyarah | Painel</title>
+
+  <!-- Configurações para abrir como Aplicativo na Tela Inicial (Android & iPhone) -->
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Agenda Cyarah" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#2c003e" />
+  <link rel="apple-touch-icon" href="logocyarah.png" />
+  <link rel="icon" href="logocyarah.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Outfit:wght@300;400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+
+  <style>
+    :root {
+      --purple-dark: #2c003e;
+      --purple-card: #3b0552;
+      --purple-main: #530075;
+      --pink-neon: #f794ff;
+      --pink-soft: #fbd2ff;
+      --white: #ffffff;
+      --green: #25d366;
+      --red: #ff6b8b;
+      --yellow: #ffd166;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Outfit', sans-serif;
+      background: var(--purple-dark);
+      color: var(--white);
+      min-height: 100vh;
+      padding-bottom: 2.5rem;
+    }
+
+    /* Tela de Login / PIN */
+    .login-screen {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+
+    .login-card {
+      width: 100%;
+      max-width: 390px;
+      background: rgba(59, 5, 82, 0.85);
+      border: 2px solid rgba(247, 148, 255, 0.4);
+      border-radius: 28px;
+      padding: 2.2rem 1.8rem;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    }
+
+    .login-logo {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid var(--pink-neon);
+      margin-bottom: 1rem;
+      box-shadow: 0 8px 25px rgba(247, 148, 255, 0.35);
+    }
+
+    .login-card h1 {
+      font-size: 1.65rem;
+      font-weight: 800;
+      margin-bottom: 0.3rem;
+    }
+
+    .login-card p {
+      font-size: 0.92rem;
+      color: var(--pink-soft);
+      margin-bottom: 1.5rem;
+    }
+
+    .pin-input {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.08);
+      border: 2px solid rgba(247, 148, 255, 0.45);
+      border-radius: 16px;
+      padding: 0.95rem;
+      color: var(--white);
+      font-family: inherit;
+      font-size: 1.5rem;
+      font-weight: 800;
+      letter-spacing: 8px;
+      text-align: center;
+      outline: none;
+      margin-bottom: 1rem;
+      transition: 0.25s;
+    }
+
+    .pin-input:focus {
+      border-color: var(--pink-neon);
+      background: rgba(255, 255, 255, 0.14);
+    }
+
+    .remember-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      font-size: 0.88rem;
+      color: #e6c6f7;
+      margin-bottom: 1.3rem;
+      cursor: pointer;
+    }
+
+    .remember-row input {
+      width: 17px;
+      height: 17px;
+      accent-color: var(--pink-neon);
+    }
+
+    .login-error {
+      color: var(--red);
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+      display: none;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      border: none;
+      border-radius: 50px;
+      padding: 0.9rem 1.5rem;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.25s;
+    }
+
+    .btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      width: 100%;
+      background: linear-gradient(135deg, var(--pink-neon), #ff6be4);
+      color: var(--purple-dark);
+      box-shadow: 0 8px 25px rgba(247, 148, 255, 0.35);
+    }
+
+    /* App Principal */
+    .app-shell {
+      display: none;
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(44, 0, 62, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(247, 148, 255, 0.22);
+      padding: 0.9rem 1.1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .header-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .header-brand img {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--pink-neon);
+    }
+
+    .header-brand strong {
+      display: block;
+      font-size: 1.05rem;
+      line-height: 1.1;
+    }
+
+    .header-brand span {
+      font-size: 0.72rem;
+      color: var(--pink-neon);
+      letter-spacing: 1px;
+      font-weight: 700;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 0.55rem;
+    }
+
+    .icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid rgba(247, 148, 255, 0.35);
+      background: rgba(255, 255, 255, 0.07);
+      color: var(--white);
+      font-size: 0.95rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .icon-btn:active {
+      background: var(--pink-neon);
+      color: var(--purple-dark);
+    }
+
+    .app-body {
+      padding: 1.1rem;
+    }
+
+    /* Resumo rápido */
+    .stats-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.8rem;
+      margin-bottom: 1.1rem;
+    }
+
+    .stat-box {
+      background: var(--purple-card);
+      border: 1px solid rgba(247, 148, 255, 0.28);
+      border-radius: 18px;
+      padding: 0.9rem 1rem;
+    }
+
+    .stat-box span {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--pink-soft);
+    }
+
+    .stat-box strong {
+      font-size: 1.35rem;
+      color: var(--pink-neon);
+    }
+
+    /* Busca e Filtros */
+    .search-box {
+      position: relative;
+      margin-bottom: 0.9rem;
+    }
+
+    .search-box i {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--pink-neon);
+    }
+
+    .search-box input {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1.5px solid rgba(247, 148, 255, 0.3);
+      border-radius: 14px;
+      padding: 0.78rem 1rem 0.78rem 2.5rem;
+      color: var(--white);
+      font-family: inherit;
+      font-size: 0.95rem;
+      outline: none;
+    }
+
+    .filter-tabs {
+      display: flex;
+      gap: 0.5rem;
+      overflow-x: auto;
+      padding-bottom: 0.4rem;
+      margin-bottom: 1rem;
+      scrollbar-width: none;
+    }
+
+    .filter-tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .tab-btn {
+      white-space: nowrap;
+      border: 1px solid rgba(247, 148, 255, 0.35);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--white);
+      padding: 0.5rem 1rem;
+      border-radius: 50px;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: var(--pink-neon);
+      color: var(--purple-dark);
+      border-color: var(--pink-neon);
+      font-weight: 800;
+    }
+
+    /* Lista de Clientes (Cartões Compactos) */
+    .clients-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .client-card {
+      background: var(--purple-card);
+      border: 1.5px solid rgba(247, 148, 255, 0.28);
+      border-radius: 18px;
+      padding: 1rem 1.1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.8rem;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .client-card:active {
+      transform: scale(0.985);
+      border-color: var(--pink-neon);
+    }
+
+    .client-main h3 {
+      font-size: 1.08rem;
+      font-weight: 700;
+      margin-bottom: 0.2rem;
+    }
+
+    .client-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.65rem;
+      font-size: 0.84rem;
+      color: #e6c6f7;
+    }
+
+    .client-meta i {
+      color: var(--pink-neon);
+    }
+
+    .client-right {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      flex-shrink: 0;
+    }
+
+    .status-pill {
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 0.28rem 0.65rem;
+      border-radius: 50px;
+      text-transform: uppercase;
+    }
+
+    .status-confirmado {
+      background: rgba(247, 148, 255, 0.18);
+      color: var(--pink-neon);
+      border: 1px solid rgba(247, 148, 255, 0.45);
+    }
+
+    .status-concluido {
+      background: rgba(37, 211, 102, 0.18);
+      color: var(--green);
+      border: 1px solid rgba(37, 211, 102, 0.45);
+    }
+
+    .status-cancelado {
+      background: rgba(255, 107, 139, 0.18);
+      color: var(--red);
+      border: 1px solid rgba(255, 107, 139, 0.45);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 3rem 1rem;
+      color: #d6b2e8;
+      font-size: 0.95rem;
+    }
+
+    /* Modal com os Detalhes da Cliente */
+    .detail-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(15, 0, 22, 0.88);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .detail-modal.open {
+      display: flex;
+    }
+
+    .detail-sheet {
+      width: 100%;
+      max-width: 540px;
+      background: var(--purple-dark);
+      border-top: 2px solid var(--pink-neon);
+      border-radius: 28px 28px 0 0;
+      padding: 1.5rem 1.4rem 2rem;
+      max-height: 90vh;
+      overflow-y: auto;
+      animation: slideUp 0.25s ease;
+    }
+
+    @media (min-width: 600px) {
+      .detail-modal {
+        align-items: center;
+        padding: 1.2rem;
+      }
+      .detail-sheet {
+        border: 2px solid var(--pink-neon);
+        border-radius: 26px;
+      }
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(40px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .sheet-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.1rem;
+      padding-bottom: 0.85rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .sheet-header h2 {
+      font-size: 1.4rem;
+      line-height: 1.2;
+    }
+
+    .close-sheet {
+      background: rgba(255, 255, 255, 0.1);
+      border: none;
+      color: var(--white);
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      font-size: 1.2rem;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .info-grid {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(247, 148, 255, 0.25);
+      border-radius: 18px;
+      padding: 1rem 1.1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      margin-bottom: 1.25rem;
+      font-size: 0.94rem;
+    }
+
+    .info-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+      padding-bottom: 0.5rem;
+    }
+
+    .info-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .info-row span {
+      color: #d6b2e8;
+      flex-shrink: 0;
+    }
+
+    .info-row strong {
+      text-align: right;
+      word-break: break-word;
+    }
+
+    .obs-box {
+      background: rgba(247, 148, 255, 0.1);
+      border-left: 3px solid var(--pink-neon);
+      padding: 0.7rem 0.9rem;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      color: var(--pink-soft);
+      margin-top: 0.2rem;
+    }
+
+    .action-buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .btn-concluir {
+      background: var(--green);
+      color: #0b2915;
+      width: 100%;
+    }
+
+    .btn-cancelar {
+      background: rgba(255, 107, 139, 0.16);
+      border: 1.5px solid var(--red);
+      color: var(--red);
+      width: 100%;
+    }
+
+    .btn-reabrir {
+      background: rgba(247, 148, 255, 0.16);
+      border: 1.5px solid var(--pink-neon);
+      color: var(--pink-neon);
+      width: 100%;
+    }
+
+    .btn-email {
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--white);
+      text-decoration: none;
+      width: 100%;
+    }
+
+    .btn-delete-link {
+      background: none;
+      border: none;
+      color: #b88ec9;
+      font-family: inherit;
+      font-size: 0.84rem;
+      margin-top: 0.5rem;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TELA 1: ACESSO COM PIN -->
+  <div class="login-screen" id="loginScreen">
+    <form class="login-card" id="loginForm">
+      <img
+        src="logocyarah.png"
+        onerror="if(!this.dataset.tried){this.dataset.tried=1;this.src='logocyarah.jpg';}"
+        alt="Cyarah Cabelos Naturais"
+        class="login-logo"
+      />
+      <h1>Agenda Cyarah</h1>
+      <p>Digite o PIN de acesso para ver os horários marcados.</p>
+
+      <input
+        type="password"
+        inputmode="numeric"
+        pattern="[0-9]*"
+        maxlength="6"
+        id="pinInput"
+        class="pin-input"
+        placeholder="••••••"
+        required
+      />
+
+      <label class="remember-row" for="rememberPin">
+        <input type="checkbox" id="rememberPin" checked />
+        <span>Manter conectado neste celular</span>
+      </label>
+
+      <div class="login-error" id="loginError">PIN incorreto. Tente novamente.</div>
+
+      <button type="submit" class="btn btn-primary" id="loginBtn">
+        <i class="fa-solid fa-lock-open"></i> Entrar na Agenda
+      </button>
+    </form>
+  </div>
+
+  <!-- TELA 2: PAINEL TIPO APLICATIVO -->
+  <div class="app-shell" id="appShell">
+    <header class="app-header">
+      <div class="header-brand">
+        <img
+          src="logocyarah.png"
+          onerror="if(!this.dataset.tried){this.dataset.tried=1;this.src='logocyarah.jpg';}"
+          alt="Logo Cyarah"
+        />
+        <div>
+          <strong>Agenda Cyarah</strong>
+          <span>CABELOS NATURAIS</span>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button type="button" class="icon-btn" id="refreshBtn" title="Atualizar lista">
+          <i class="fa-solid fa-rotate-right"></i>
+        </button>
+        <button type="button" class="icon-btn" id="logoutBtn" title="Sair e bloquear">
+          <i class="fa-solid fa-right-from-bracket"></i>
+        </button>
+      </div>
+    </header>
+
+    <main class="app-body">
+      <div class="stats-row">
+        <div class="stat-box">
+          <span>Horários Marcados</span>
+          <strong id="statAtivos">0</strong>
+        </div>
+        <div class="stat-box">
+          <span>Previsão de Ganhos</span>
+          <strong id="statValor">R$ 0,00</strong>
+        </div>
+      </div>
+
+      <div class="search-box">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="text" id="searchInput" placeholder="Buscar por nome da cliente ou data..." />
+      </div>
+
+      <div class="filter-tabs" id="filterTabs">
+        <button type="button" class="tab-btn active" data-filter="proximos">Próximos</button>
+        <button type="button" class="tab-btn" data-filter="todos">Todos</button>
+        <button type="button" class="tab-btn" data-filter="concluidos">Concluídos</button>
+        <button type="button" class="tab-btn" data-filter="cancelados">Cancelados</button>
+      </div>
+
+      <div class="clients-list" id="clientsList">
+        <div class="empty-state">Carregando agendamentos...</div>
+      </div>
+    </main>
+  </div>
+
+  <!-- JANELA DE DETALHES DA CLIENTE -->
+  <div class="detail-modal" id="detailModal">
+    <div class="detail-sheet">
+      <div class="sheet-header">
+        <div>
+          <span class="status-pill" id="modalStatusBadge">Confirmado</span>
+          <h2 id="modalNome" style="margin-top: 0.45rem;">Nome da Cliente</h2>
+        </div>
+        <button type="button" class="close-sheet" id="closeModalBtn">&times;</button>
+      </div>
+
+      <div class="info-grid" id="modalInfoGrid"></div>
+
+      <div class="action-buttons" id="modalActions"></div>
+    </div>
+  </div>
+
+  <script>
+    const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwRa9DJwZ6pxk-ahobYEjucWWusyeIBKExGorR3hB_0-ADPRjKXnMTULZzidgca2R62/exec';
+    const STORAGE_KEY = 'cyarah_painel_pin';
+
+    const loginScreen = document.getElementById('loginScreen');
+    const appShell = document.getElementById('appShell');
+    const loginForm = document.getElementById('loginForm');
+    const pinInput = document.getElementById('pinInput');
+    const rememberPin = document.getElementById('rememberPin');
+    const loginError = document.getElementById('loginError');
+    const loginBtn = document.getElementById('loginBtn');
+
+    const clientsList = document.getElementById('clientsList');
+    const searchInput = document.getElementById('searchInput');
+    const filterTabs = document.getElementById('filterTabs');
+    const detailModal = document.getElementById('detailModal');
+
+    let pinAtual = '';
+    let todosAgendamentos = [];
+    let filtroAtual = 'proximos';
+    let itemSelecionado = null;
+
+    function formatarDataBR(dataISO) {
+      if (!dataISO || !dataISO.includes('-')) return dataISO;
+      return dataISO.split('-').reverse().join('/');
+    }
+
+    function parseValor(valorStr) {
+      if (!valorStr) return 0;
+      const limpo = String(valorStr).replace('R$', '').replace(/\./g, '').replace(',', '.').trim();
+      const num = parseFloat(limpo);
+      return isNaN(num) ? 0 : num;
+    }
+
+    async function carregarAgenda(pin, silencioso = false) {
+      if (!silencioso) {
+        loginBtn.disabled = true;
+        loginBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Verificando...';
+        loginError.style.display = 'none';
+      }
+
+      try {
+        const res = await fetch(`${SCRIPT_URL}?action=listar&pin=${encodeURIComponent(pin)}`);
+        const json = await res.json();
+
+        if (json.status !== 'ok') {
+          localStorage.removeItem(STORAGE_KEY);
+          loginScreen.style.display = 'flex';
+          appShell.style.display = 'none';
+          loginError.textContent = json.message || 'PIN incorreto.';
+          loginError.style.display = 'block';
+          return false;
+        }
+
+        pinAtual = pin;
+        if (rememberPin.checked) {
+          localStorage.setItem(STORAGE_KEY, pin);
+        }
+
+        todosAgendamentos = json.agendamentos || [];
+        // Ordena por data e horário crescente
+        todosAgendamentos.sort((a, b) => {
+          const chaveA = `${a.data} ${a.horario}`;
+          const chaveB = `${b.data} ${b.horario}`;
+          return chaveA.localeCompare(chaveB);
+        });
+
+        loginScreen.style.display = 'none';
+        appShell.style.display = 'block';
+        atualizarResumo();
+        renderizarLista();
+        return true;
+      } catch (err) {
+        loginError.textContent = 'Erro de conexão. Verifique sua internet.';
+        loginError.style.display = 'block';
+        return false;
+      } finally {
+        loginBtn.disabled = false;
+        loginBtn.innerHTML = '<i class="fa-solid fa-lock-open"></i> Entrar na Agenda';
+      }
+    }
+
+    function atualizarResumo() {
+      const ativos = todosAgendamentos.filter(a => a.status.toLowerCase() === 'confirmado');
+      const validosFaturamento = todosAgendamentos.filter(a => a.status.toLowerCase() !== 'cancelado');
+      const total = validosFaturamento.reduce((acc, item) => acc + parseValor(item.valor), 0);
+
+      document.getElementById('statAtivos').textContent = ativos.length;
+      document.getElementById('statValor').textContent = `R$ ${total.toFixed(2).replace('.', ',')}`;
+    }
+
+    function renderizarLista() {
+      const termo = searchInput.value.trim().toLowerCase();
+
+      const filtrados = todosAgendamentos.filter(item => {
+        const st = item.status.toLowerCase();
+        if (filtroAtual === 'proximos' && st !== 'confirmado') return false;
+        if (filtroAtual === 'concluidos' && st !== 'concluído') return false;
+        if (filtroAtual === 'cancelados' && st !== 'cancelado') return false;
+
+        if (termo) {
+          const dataBR = formatarDataBR(item.data);
+          return (
+            item.nome.toLowerCase().includes(termo) ||
+            dataBR.includes(termo) ||
+            item.modelo.toLowerCase().includes(termo)
+          );
+        }
+        return true;
+      });
+
+      if (filtrados.length === 0) {
+        clientsList.innerHTML = `<div class="empty-state">Nenhum agendamento encontrado nesta aba.</div>`;
+        return;
+      }
+
+      clientsList.innerHTML = '';
+      filtrados.forEach(item => {
+        const st = item.status.toLowerCase();
+        let badgeClass = 'status-confirmado';
+        if (st === 'concluído') badgeClass = 'status-concluido';
+        if (st === 'cancelado') badgeClass = 'status-cancelado';
+
+        const card = document.createElement('div');
+        card.className = 'client-card';
+        card.innerHTML = `
+          <div class="client-main">
+            <h3>${item.nome}</h3>
+            <div class="client-meta">
+              <span><i class="fa-regular fa-calendar"></i> ${formatarDataBR(item.data)}</span>
+              <span><i class="fa-regular fa-clock"></i> ${item.horario}</span>
+            </div>
+          </div>
+          <div class="client-right">
+            <span class="status-pill ${badgeClass}">${item.status}</span>
+            <i class="fa-solid fa-chevron-right" style="color: #f794ff; font-size: 0.85rem;"></i>
+          </div>
+        `;
+        card.addEventListener('click', () => abrirDetalhes(item));
+        clientsList.appendChild(card);
+      });
+    }
+
+    function abrirDetalhes(item) {
+      itemSelecionado = item;
+      const st = item.status.toLowerCase();
+
+      const badge = document.getElementById('modalStatusBadge');
+      badge.textContent = item.status;
+      badge.className = 'status-pill ' + (
+        st === 'concluído' ? 'status-concluido' :
+        st === 'cancelado' ? 'status-cancelado' : 'status-confirmado'
+      );
+
+      document.getElementById('modalNome').textContent = item.nome;
+
+      document.getElementById('modalInfoGrid').innerHTML = `
+        <div class="info-row"><span>Data:</span><strong>${formatarDataBR(item.data)}</strong></div>
+        <div class="info-row"><span>Horário:</span><strong>${item.horario}</strong></div>
+        <div class="info-row"><span>Modelo:</span><strong>${item.modelo}</strong></div>
+        <div class="info-row"><span>Pingentes:</span><strong>${item.pingentes || 'Não'}</strong></div>
+        <div class="info-row"><span>Valor Estimado:</span><strong style="color: #f794ff;">${item.valor}</strong></div>
+        <div class="info-row"><span>E-mail:</span><strong>${item.email || '-'}</strong></div>
+        <div class="info-row"><span>Lembrete 30 min:</span><strong>${item.lembrete}</strong></div>
+        <div class="info-row"><span>Agendado em:</span><strong>${item.criadoEm}</strong></div>
+        ${item.obs && item.obs !== '-' ? `<div class="obs-box"><strong>Observações:</strong><br/>${item.obs}</div>` : ''}
+      `;
+
+      const actionsDiv = document.getElementById('modalActions');
+      actionsDiv.innerHTML = '';
+
+      if (st !== 'concluído') {
+        const btnDone = document.createElement('button');
+        btnDone.className = 'btn btn-concluir';
+        btnDone.innerHTML = '<i class="fa-solid fa-check"></i> Marcar como Atendida (Concluído)';
+        btnDone.onclick = () => alterarStatus(item.row, 'Concluído', btnDone);
+        actionsDiv.appendChild(btnDone);
+      }
+
+      if (st !== 'cancelado') {
+        const btnCancel = document.createElement('button');
+        btnCancel.className = 'btn btn-cancelar';
+        btnCancel.innerHTML = '<i class="fa-solid fa-ban"></i> Cancelar e Liberar Horário no Site';
+        btnCancel.onclick = () => {
+          if (confirm(`Deseja cancelar o horário de ${item.nome} (${formatarDataBR(item.data)} às ${item.horario})? A vaga voltará a ficar livre no site.`)) {
+            alterarStatus(item.row, 'Cancelado', btnCancel);
+          }
+        };
+        actionsDiv.appendChild(btnCancel);
+      } else {
+        const btnReopen = document.createElement('button');
+        btnReopen.className = 'btn btn-reabrir';
+        btnReopen.innerHTML = '<i class="fa-solid fa-rotate-left"></i> Reativar Agendamento';
+        btnReopen.onclick = () => alterarStatus(item.row, 'Confirmado', btnReopen);
+        actionsDiv.appendChild(btnReopen);
+      }
+
+      if (item.email) {
+        const mailLink = document.createElement('a');
+        mailLink.className = 'btn btn-email';
+        mailLink.href = `mailto:${item.email}?subject=${encodeURIComponent('Agendamento - Cyarah Cabelos Naturais')}`;
+        mailLink.innerHTML = '<i class="fa-regular fa-envelope"></i> Enviar E-mail para Cliente';
+        actionsDiv.appendChild(mailLink);
+      }
+
+      const btnDelete = document.createElement('button');
+      btnDelete.className = 'btn-delete-link';
+      btnDelete.textContent = 'Excluir registro permanentemente (apagar teste)';
+      btnDelete.onclick = () => {
+        if (confirm(`Apagar permanentemente o registro de ${item.nome} da planilha?`)) {
+          excluirRegistro(item.row, btnDelete);
+        }
+      };
+      actionsDiv.appendChild(btnDelete);
+
+      detailModal.classList.add('open');
+    }
+
+    async function alterarStatus(row, novoStatus, btnEl) {
+      btnEl.disabled = true;
+      btnEl.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Salvando...';
+
+      try {
+        await fetch(SCRIPT_URL, {
+          method: 'POST',
+          body: JSON.stringify({
+            action: 'atualizarStatus',
+            pin: pinAtual,
+            row: row,
+            novoStatus: novoStatus
+          })
+        });
+        detailModal.classList.remove('open');
+        await carregarAgenda(pinAtual, true);
+      } catch (err) {
+        alert('Erro ao atualizar status. Tente novamente.');
+        btnEl.disabled = false;
+      }
+    }
+
+    async function excluirRegistro(row, btnEl) {
+      btnEl.disabled = true;
+      btnEl.textContent = 'Excluindo...';
+
+      try {
+        await fetch(SCRIPT_URL, {
+          method: 'POST',
+          body: JSON.stringify({
+            action: 'excluir',
+            pin: pinAtual,
+            row: row
+          })
+        });
+        detailModal.classList.remove('open');
+        await carregarAgenda(pinAtual, true);
+      } catch (err) {
+        alert('Erro ao excluir. Tente novamente.');
+        btnEl.disabled = false;
+      }
+    }
+
+    // Eventos
+    loginForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      carregarAgenda(pinInput.value.trim());
+    });
+
+    document.getElementById('refreshBtn').addEventListener('click', async () => {
+      const icon = document.querySelector('#refreshBtn i');
+      icon.classList.add('fa-spin');
+      await carregarAgenda(pinAtual, true);
+      icon.classList.remove('fa-spin');
+    });
+
+    document.getElementById('logoutBtn').addEventListener('click', () => {
+      localStorage.removeItem(STORAGE_KEY);
+      pinAtual = '';
+      pinInput.value = '';
+      appShell.style.display = 'none';
+      loginScreen.style.display = 'flex';
+    });
+
+    filterTabs.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterTabs.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        filtroAtual = btn.dataset.filter;
+        renderizarLista();
+      });
+    });
+
+    searchInput.addEventListener('input', renderizarLista);
+
+    document.getElementById('closeModalBtn').addEventListener('click', () => {
+      detailModal.classList.remove('open');
+    });
+
+    detailModal.addEventListener('click', (e) => {
+      if (e.target === detailModal) detailModal.classList.remove('open');
+    });
+
+    // Login automático se já salvou o PIN no celular
+    const pinSalvo = localStorage.getItem(STORAGE_KEY);
+    if (pinSalvo) {
+      carregarAgenda(pinSalvo, true);
+    }
+  </script>
+</body>
+</html>
