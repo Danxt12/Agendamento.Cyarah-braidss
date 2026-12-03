@@ -47,7 +47,7 @@
       padding-bottom: 2.5rem;
     }
 
-    /* Tela de Login / PIN */
+    /* Tela de Login / PIN / Biometria */
     .login-screen {
       min-height: 100vh;
       display: flex;
@@ -86,7 +86,21 @@
     .login-card p {
       font-size: 0.92rem;
       color: var(--pink-soft);
-      margin-bottom: 1.5rem;
+      margin-bottom: 1.4rem;
+    }
+
+    .trusted-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: rgba(37, 211, 102, 0.16);
+      border: 1px solid rgba(37, 211, 102, 0.45);
+      color: var(--green);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.32rem 0.85rem;
+      border-radius: 50px;
+      margin-bottom: 1rem;
     }
 
     .pin-input {
@@ -116,7 +130,7 @@
       align-items: center;
       justify-content: center;
       gap: 0.55rem;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       color: #e6c6f7;
       margin-bottom: 1.3rem;
       cursor: pointer;
@@ -126,6 +140,7 @@
       width: 17px;
       height: 17px;
       accent-color: var(--pink-neon);
+      flex-shrink: 0;
     }
 
     .login-error {
@@ -143,7 +158,7 @@
       gap: 0.55rem;
       border: none;
       border-radius: 50px;
-      padding: 0.9rem 1.5rem;
+      padding: 0.92rem 1.5rem;
       font-family: inherit;
       font-size: 1rem;
       font-weight: 700;
@@ -161,6 +176,17 @@
       background: linear-gradient(135deg, var(--pink-neon), #ff6be4);
       color: var(--purple-dark);
       box-shadow: 0 8px 25px rgba(247, 148, 255, 0.35);
+    }
+
+    .btn-link {
+      background: none;
+      border: none;
+      color: #d6b2e8;
+      font-family: inherit;
+      font-size: 0.86rem;
+      margin-top: 1rem;
+      cursor: pointer;
+      text-decoration: underline;
     }
 
     /* App Principal */
@@ -323,7 +349,7 @@
       font-weight: 800;
     }
 
-    /* Lista de Clientes (Cartões Compactos) */
+    /* Lista de Clientes */
     .clients-list {
       display: flex;
       flex-direction: column;
@@ -570,9 +596,9 @@
 </head>
 <body>
 
-  <!-- TELA 1: ACESSO COM PIN -->
+  <!-- TELA 1: ACESSO COM PIN OU FACE ID / BIOMETRIA -->
   <div class="login-screen" id="loginScreen">
-    <form class="login-card" id="loginForm">
+    <div class="login-card">
       <img
         src="logocyarah.jpg"
         onerror="if(!this.dataset.tried){this.dataset.tried=1;this.src='logocyarah.png';}"
@@ -580,30 +606,52 @@
         class="login-logo"
       />
       <h1>Agenda Cyarah</h1>
-      <p>Digite o PIN de acesso para ver os horários marcados.</p>
 
-      <input
-        type="password"
-        inputmode="numeric"
-        pattern="[0-9]*"
-        maxlength="6"
-        id="pinInput"
-        class="pin-input"
-        placeholder="••••••"
-        required
-      />
+      <!-- Modo A: Dispositivo já confiado (Desbloqueio por Face ID / Biometria) -->
+      <div id="biometricBox" style="display: none;">
+        <div class="trusted-badge">
+          <i class="fa-solid fa-shield-check"></i> Dispositivo Confiável
+        </div>
+        <p>Use seu Face ID ou Biometria para desbloquear os agendamentos.</p>
 
-      <label class="remember-row" for="rememberPin">
-        <input type="checkbox" id="rememberPin" checked />
-        <span>Manter conectado neste celular</span>
-      </label>
+        <div class="login-error" id="bioError"></div>
 
-      <div class="login-error" id="loginError">PIN incorreto. Tente novamente.</div>
+        <button type="button" class="btn btn-primary" id="bioLoginBtn">
+          <i class="fa-solid fa-face-smile"></i> Entrar com Face ID / Biometria
+        </button>
 
-      <button type="submit" class="btn btn-primary" id="loginBtn">
-        <i class="fa-solid fa-lock-open"></i> Entrar na Agenda
-      </button>
-    </form>
+        <button type="button" class="btn-link" id="switchToPinBtn">
+          Digitar PIN manualmente
+        </button>
+      </div>
+
+      <!-- Modo B: Primeiro acesso ou acesso manual via PIN -->
+      <form id="loginForm">
+        <p>Digite o PIN de acesso para ver os horários marcados.</p>
+
+        <input
+          type="password"
+          inputmode="numeric"
+          pattern="[0-9]*"
+          maxlength="6"
+          id="pinInput"
+          class="pin-input"
+          placeholder="••••••"
+          required
+        />
+
+        <label class="remember-row" for="rememberPin">
+          <input type="checkbox" id="rememberPin" checked />
+          <span>Confiar neste dispositivo (ativar Face ID / Biometria)</span>
+        </label>
+
+        <div class="login-error" id="loginError">PIN incorreto. Tente novamente.</div>
+
+        <button type="submit" class="btn btn-primary" id="loginBtn">
+          <i class="fa-solid fa-lock-open"></i> Entrar na Agenda
+        </button>
+      </form>
+    </div>
   </div>
 
   <!-- TELA 2: PAINEL TIPO APLICATIVO -->
@@ -624,7 +672,10 @@
         <button type="button" class="icon-btn" id="refreshBtn" title="Atualizar lista">
           <i class="fa-solid fa-rotate-right"></i>
         </button>
-        <button type="button" class="icon-btn" id="logoutBtn" title="Sair e bloquear">
+        <button type="button" class="icon-btn" id="lockBtn" title="Bloquear tela">
+          <i class="fa-solid fa-lock"></i>
+        </button>
+        <button type="button" class="icon-btn" id="logoutBtn" title="Remover confiança deste celular">
           <i class="fa-solid fa-right-from-bracket"></i>
         </button>
       </div>
@@ -683,10 +734,16 @@
     }
 
     const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwRa9DJwZ6pxk-ahobYEjucWWusyeIBKExGorR3hB_0-ADPRjKXnMTULZzidgca2R62/exec';
-    const STORAGE_KEY = 'cyarah_painel_pin';
+    const STORAGE_PIN_KEY = 'cyarah_painel_pin';
+    const STORAGE_BIO_KEY = 'cyarah_painel_bio_id';
 
     const loginScreen = document.getElementById('loginScreen');
     const appShell = document.getElementById('appShell');
+    const biometricBox = document.getElementById('biometricBox');
+    const bioLoginBtn = document.getElementById('bioLoginBtn');
+    const bioError = document.getElementById('bioError');
+    const switchToPinBtn = document.getElementById('switchToPinBtn');
+
     const loginForm = document.getElementById('loginForm');
     const pinInput = document.getElementById('pinInput');
     const rememberPin = document.getElementById('rememberPin');
@@ -701,7 +758,100 @@
     let pinAtual = '';
     let todosAgendamentos = [];
     let filtroAtual = 'proximos';
-    let itemSelecionado = null;
+
+    // Conversores auxiliares para WebAuthn (Face ID / Biometria)
+    function bufferToBase64(buffer) {
+      const bytes = new Uint8Array(buffer);
+      let binary = '';
+      for (let i = 0; i < bytes.byteLength; i++) {
+        binary += String.fromCharCode(bytes[i]);
+      }
+      return btoa(binary);
+    }
+
+    function base64ToBuffer(base64) {
+      const binary = atob(base64);
+      const bytes = new Uint8Array(binary.length);
+      for (let i = 0; i < binary.length; i++) {
+        bytes[i] = binary.charCodeAt(i);
+      }
+      return bytes.buffer;
+    }
+
+    async function registrarBiometriaNoAparelho() {
+      if (!window.PublicKeyCredential) return false;
+      try {
+        const disponivel = await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable();
+        if (!disponivel) return false;
+
+        const credential = await navigator.credentials.create({
+          publicKey: {
+            challenge: crypto.getRandomValues(new Uint8Array(32)),
+            rp: { name: 'Agenda Cyarah' },
+            user: {
+              id: crypto.getRandomValues(new Uint8Array(16)),
+              name: 'cyarah@agenda',
+              displayName: 'Cyarah Cabelos Naturais'
+            },
+            pubKeyCredParams: [
+              { type: 'public-key', alg: -7 },
+              { type: 'public-key', alg: -257 }
+            ],
+            authenticatorSelection: {
+              authenticatorAttachment: 'platform',
+              userVerification: 'required'
+            },
+            timeout: 60000
+          }
+        });
+
+        if (credential && credential.rawId) {
+          localStorage.setItem(STORAGE_BIO_KEY, bufferToBase64(credential.rawId));
+          return true;
+        }
+      } catch (err) {
+        console.warn('Cadastro biométrico ignorado ou cancelado:', err);
+      }
+      return false;
+    }
+
+    async function desbloquearComBiometria() {
+      const bioId = localStorage.getItem(STORAGE_BIO_KEY);
+      const pinSalvo = localStorage.getItem(STORAGE_PIN_KEY);
+      if (!bioId || !pinSalvo || !window.PublicKeyCredential) return false;
+
+      bioLoginBtn.disabled = true;
+      bioLoginBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Verificando identidade...';
+      bioError.style.display = 'none';
+
+      try {
+        const assertion = await navigator.credentials.get({
+          publicKey: {
+            challenge: crypto.getRandomValues(new Uint8Array(32)),
+            allowCredentials: [{
+              id: base64ToBuffer(bioId),
+              type: 'public-key',
+              transports: ['internal']
+            }],
+            userVerification: 'required',
+            timeout: 60000
+          }
+        });
+
+        if (assertion) {
+          bioLoginBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Abrindo agenda...';
+          await carregarAgenda(pinSalvo, { silencioso: true, registrarBio: false });
+          return true;
+        }
+      } catch (err) {
+        bioError.textContent = 'Toque no botão acima para validar seu Face ID / Biometria.';
+        bioError.style.display = 'block';
+      } finally {
+        bioLoginBtn.disabled = false;
+        bioLoginBtn.innerHTML = '<i class="fa-solid fa-face-smile"></i> Entrar com Face ID / Biometria';
+      }
+      return false;
+    }
 
     function formatarDataBR(dataISO) {
       if (!dataISO || !dataISO.includes('-')) return dataISO;
@@ -715,7 +865,9 @@
       return isNaN(num) ? 0 : num;
     }
 
-    async function carregarAgenda(pin, silencioso = false) {
+    async function carregarAgenda(pin, opcoes = {}) {
+      const { silencioso = false, registrarBio = false } = opcoes;
+
       if (!silencioso) {
         loginBtn.disabled = true;
         loginBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Verificando...';
@@ -727,7 +879,10 @@
         const json = await res.json();
 
         if (json.status !== 'ok') {
-          localStorage.removeItem(STORAGE_KEY);
+          localStorage.removeItem(STORAGE_PIN_KEY);
+          localStorage.removeItem(STORAGE_BIO_KEY);
+          biometricBox.style.display = 'none';
+          loginForm.style.display = 'block';
           loginScreen.style.display = 'flex';
           appShell.style.display = 'none';
           loginError.textContent = json.message || 'PIN incorreto.';
@@ -736,8 +891,15 @@
         }
 
         pinAtual = pin;
-        if (rememberPin.checked) {
-          localStorage.setItem(STORAGE_KEY, pin);
+
+        if (registrarBio) {
+          if (rememberPin.checked) {
+            localStorage.setItem(STORAGE_PIN_KEY, pin);
+            await registrarBiometriaNoAparelho();
+          } else {
+            localStorage.removeItem(STORAGE_PIN_KEY);
+            localStorage.removeItem(STORAGE_BIO_KEY);
+          }
         }
 
         todosAgendamentos = json.agendamentos || [];
@@ -824,7 +986,6 @@
     }
 
     function abrirDetalhes(item) {
-      itemSelecionado = item;
       const st = item.status.toLowerCase();
 
       const badge = document.getElementById('modalStatusBadge');
@@ -913,7 +1074,7 @@
           })
         });
         detailModal.classList.remove('open');
-        await carregarAgenda(pinAtual, true);
+        await carregarAgenda(pinAtual, { silencioso: true });
       } catch (err) {
         alert('Erro ao atualizar status. Tente novamente.');
         btnEl.disabled = false;
@@ -934,7 +1095,7 @@
           })
         });
         detailModal.classList.remove('open');
-        await carregarAgenda(pinAtual, true);
+        await carregarAgenda(pinAtual, { silencioso: true });
       } catch (err) {
         alert('Erro ao excluir. Tente novamente.');
         btnEl.disabled = false;
@@ -944,22 +1105,47 @@
     // Eventos
     loginForm.addEventListener('submit', (e) => {
       e.preventDefault();
-      carregarAgenda(pinInput.value.trim());
+      carregarAgenda(pinInput.value.trim(), { silencioso: false, registrarBio: true });
+    });
+
+    bioLoginBtn.addEventListener('click', desbloquearComBiometria);
+
+    switchToPinBtn.addEventListener('click', () => {
+      biometricBox.style.display = 'none';
+      loginForm.style.display = 'block';
+      pinInput.focus();
     });
 
     document.getElementById('refreshBtn').addEventListener('click', async () => {
       const icon = document.querySelector('#refreshBtn i');
       icon.classList.add('fa-spin');
-      await carregarAgenda(pinAtual, true);
+      await carregarAgenda(pinAtual, { silencioso: true });
       icon.classList.remove('fa-spin');
     });
 
-    document.getElementById('logoutBtn').addEventListener('click', () => {
-      localStorage.removeItem(STORAGE_KEY);
+    // Bloqueia a tela mantendo o dispositivo confiável para o próximo Face ID
+    document.getElementById('lockBtn').addEventListener('click', () => {
       pinAtual = '';
-      pinInput.value = '';
       appShell.style.display = 'none';
       loginScreen.style.display = 'flex';
+      if (localStorage.getItem(STORAGE_BIO_KEY)) {
+        biometricBox.style.display = 'block';
+        loginForm.style.display = 'none';
+      }
+    });
+
+    // Remove o aparelho da lista de confiáveis
+    document.getElementById('logoutBtn').addEventListener('click', () => {
+      if (confirm('Desconectar e remover o acesso rápido por Face ID / Biometria deste celular?')) {
+        localStorage.removeItem(STORAGE_PIN_KEY);
+        localStorage.removeItem(STORAGE_BIO_KEY);
+        pinAtual = '';
+        pinInput.value = '';
+        appShell.style.display = 'none';
+        biometricBox.style.display = 'none';
+        loginForm.style.display = 'block';
+        loginScreen.style.display = 'flex';
+      }
     });
 
     filterTabs.querySelectorAll('.tab-btn').forEach(btn => {
@@ -981,10 +1167,20 @@
       if (e.target === detailModal) detailModal.classList.remove('open');
     });
 
-    const pinSalvo = localStorage.getItem(STORAGE_KEY);
-    if (pinSalvo) {
-      carregarAgenda(pinSalvo, true);
-    }
+    // Inicialização: verifica se o celular já é confiável
+    (async () => {
+      const pinSalvo = localStorage.getItem(STORAGE_PIN_KEY);
+      const bioSalva = localStorage.getItem(STORAGE_BIO_KEY);
+
+      if (pinSalvo && bioSalva) {
+        biometricBox.style.display = 'block';
+        loginForm.style.display = 'none';
+        await desbloquearComBiometria();
+      } else if (pinSalvo) {
+        // Fallback automático caso o aparelho não suporte biometria WebAuthn
+        await carregarAgenda(pinSalvo, { silencioso: true });
+      }
+    })();
   </script>
 </body>
 </html>
