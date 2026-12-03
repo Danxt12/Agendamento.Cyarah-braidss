@@ -1560,7 +1560,7 @@
           <div class="form-row">
             <div class="form-group">
               <label for="preferredDate">Data Desejada *</label>
-              <input type="date" id="preferredDate" required />
+              <input type="date" id="preferredDate" min="2026-12-20" value="2026-12-20" required />
               <span class="date-hint" id="dateHintText">Agenda disponível a partir de 20/12/2026.</span>
             </div>
             <div class="form-group">
@@ -1820,7 +1820,7 @@
       }, { threshold: 0.12 });
       revealElements.forEach(el => revealObserver.observe(el));
 
-      // 5. Lógica do Formulário & Bloqueio Automático de Horários
+      // 5. Lógica do Formulário & Bloqueio Automático de Datas e Horários (Android e iPhone)
       const braidStyleSelect = document.getElementById('braidStyle');
       const addPingenteCheckbox = document.getElementById('addPingente');
       const pingenteQtyWrapper = document.getElementById('pingenteQtyWrapper');
@@ -1829,6 +1829,7 @@
       const incQtyBtn = document.getElementById('incQty');
       const totalPriceDisplay = document.getElementById('totalPriceDisplay');
       const preferredDateInput = document.getElementById('preferredDate');
+      const dateHintText = document.getElementById('dateHintText');
       const preferredPeriodSelect = document.getElementById('preferredPeriod');
       const periodHintText = document.getElementById('periodHintText');
       const openConfirmBtn = document.getElementById('openConfirmBtn');
@@ -1837,6 +1838,19 @@
       const minDateStr = '2026-12-20';
       preferredDateInput.min = minDateStr;
       preferredDateInput.value = minDateStr;
+
+      function validarDataMinima() {
+        const valor = preferredDateInput.value;
+        if (!valor || valor < minDateStr) {
+          preferredDateInput.value = minDateStr;
+          dateHintText.textContent = '⚠️ Data ajustada: agendamentos somente a partir de 20/12/2026.';
+          dateHintText.classList.add('warning');
+          return false;
+        }
+        dateHintText.textContent = 'Agenda disponível a partir de 20/12/2026.';
+        dateHintText.classList.remove('warning');
+        return true;
+      }
 
       const gradeHorarios = [
         '08:00 às 09:15',
@@ -1849,6 +1863,7 @@
       let horariosOcupados = [];
 
       function atualizarHorariosDisponiveis() {
+        validarDataMinima();
         const dataSelecionada = preferredDateInput.value;
         let disponiveisCount = 0;
 
@@ -1908,6 +1923,7 @@
       }
 
       preferredDateInput.addEventListener('change', atualizarHorariosDisponiveis);
+      preferredDateInput.addEventListener('blur', atualizarHorariosDisponiveis);
       carregarHorariosOcupados();
 
       let pingenteQty = 1;
@@ -2021,6 +2037,12 @@
 
       document.getElementById('bookingForm').addEventListener('submit', (e) => {
         e.preventDefault();
+
+        if (!preferredDateInput.value || preferredDateInput.value < minDateStr) {
+          atualizarHorariosDisponiveis();
+          alert('Os agendamentos estão disponíveis somente a partir de 20/12/2026.');
+          return;
+        }
 
         const nome = document.getElementById('clientName').value.trim();
         const email = document.getElementById('clientEmail').value.trim();
