@@ -1834,8 +1834,20 @@
       const periodHintText = document.getElementById('periodHintText');
       const openConfirmBtn = document.getElementById('openConfirmBtn');
 
-      // Data mínima: 11 de dezembro de 2026
-      const minDateStr = '2026-12-11';
+      // Data mínima automática (abre em 11/12/2026 e depois avança sozinha dia após dia)
+      function obterDataHojeLocal() {
+        const agora = new Date();
+        const ano = agora.getFullYear();
+        const mes = String(agora.getMonth() + 1).padStart(2, '0');
+        const dia = String(agora.getDate()).padStart(2, '0');
+        return `${ano}-${mes}-${dia}`;
+      }
+
+      const dataAbertura = '2026-12-11';
+      const dataHoje = obterDataHojeLocal();
+      const agendaJaAbriu = dataHoje >= dataAbertura;
+      const minDateStr = agendaJaAbriu ? dataHoje : dataAbertura;
+
       preferredDateInput.min = minDateStr;
       preferredDateInput.value = minDateStr;
 
@@ -1843,14 +1855,26 @@
         const valor = preferredDateInput.value;
         if (!valor || valor < minDateStr) {
           preferredDateInput.value = minDateStr;
-          dateHintText.textContent = '⚠️ Data ajustada: agendamentos somente a partir de 11/12/2026.';
+          dateHintText.style.display = 'block';
+          dateHintText.textContent = agendaJaAbriu
+            ? '⚠️ Data ajustada: escolha a data de hoje ou um dia futuro.'
+            : '⚠️ Data ajustada: agendamentos somente a partir de 11/12/2026.';
           dateHintText.classList.add('warning');
           return false;
         }
-        dateHintText.textContent = 'Agenda disponível a partir de 11/12/2026.';
+
+        if (agendaJaAbriu) {
+          dateHintText.textContent = '';
+          dateHintText.style.display = 'none';
+        } else {
+          dateHintText.style.display = 'block';
+          dateHintText.textContent = 'Agenda disponível a partir de 11/12/2026.';
+        }
         dateHintText.classList.remove('warning');
         return true;
       }
+
+      validarDataMinima();
 
       const gradeHorarios = [
         '08:00 às 09:15',
@@ -2040,7 +2064,9 @@
 
         if (!preferredDateInput.value || preferredDateInput.value < minDateStr) {
           atualizarHorariosDisponiveis();
-          alert('Os agendamentos estão disponíveis somente a partir de 11/12/2026.');
+          alert(agendaJaAbriu
+            ? 'Por favor, escolha a data de hoje ou um dia futuro.'
+            : 'Os agendamentos estão disponíveis somente a partir de 11/12/2026.');
           return;
         }
 
