@@ -1560,8 +1560,8 @@
           <div class="form-row">
             <div class="form-group">
               <label for="preferredDate">Data Desejada *</label>
-              <input type="date" id="preferredDate" min="2026-12-20" value="2026-12-20" required />
-              <span class="date-hint" id="dateHintText">Agenda disponível a partir de 20/12/2026.</span>
+              <input type="date" id="preferredDate" min="2026-12-11" value="2026-12-11" required />
+              <span class="date-hint" id="dateHintText">Agenda disponível a partir de 11/12/2026.</span>
             </div>
             <div class="form-group">
               <label for="preferredPeriod">Horário Disponível *</label>
@@ -1834,8 +1834,8 @@
       const periodHintText = document.getElementById('periodHintText');
       const openConfirmBtn = document.getElementById('openConfirmBtn');
 
-      // Data mínima: 20 de dezembro de 2026
-      const minDateStr = '2026-12-20';
+      // Data mínima: 11 de dezembro de 2026
+      const minDateStr = '2026-12-11';
       preferredDateInput.min = minDateStr;
       preferredDateInput.value = minDateStr;
 
@@ -1843,11 +1843,11 @@
         const valor = preferredDateInput.value;
         if (!valor || valor < minDateStr) {
           preferredDateInput.value = minDateStr;
-          dateHintText.textContent = '⚠️ Data ajustada: agendamentos somente a partir de 20/12/2026.';
+          dateHintText.textContent = '⚠️ Data ajustada: agendamentos somente a partir de 11/12/2026.';
           dateHintText.classList.add('warning');
           return false;
         }
-        dateHintText.textContent = 'Agenda disponível a partir de 20/12/2026.';
+        dateHintText.textContent = 'Agenda disponível a partir de 11/12/2026.';
         dateHintText.classList.remove('warning');
         return true;
       }
@@ -2040,7 +2040,7 @@
 
         if (!preferredDateInput.value || preferredDateInput.value < minDateStr) {
           atualizarHorariosDisponiveis();
-          alert('Os agendamentos estão disponíveis somente a partir de 20/12/2026.');
+          alert('Os agendamentos estão disponíveis somente a partir de 11/12/2026.');
           return;
         }
 
