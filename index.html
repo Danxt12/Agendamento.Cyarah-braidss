@@ -1509,6 +1509,13 @@
               </div>
               <span class="price-tag">+ R$ 5</span>
             </li>
+            <li class="addon-item" id="toggleLinhaCetimPrice">
+              <div class="service-info">
+                <span class="dot"></span>
+                <strong>Linha de cetim (Adicional)</strong>
+              </div>
+              <span class="price-tag">+ R$ 5</span>
+            </li>
           </ul>
 
           <div class="price-board-footer">
@@ -1574,6 +1581,16 @@
                 <button type="button" id="decQty">-</button>
                 <span id="pingenteQty">1</span>
                 <button type="button" id="incQty">+</button>
+              </div>
+            </label>
+          </div>
+
+          <div class="form-group checkbox-group">
+            <label class="checkbox-card" for="addLinhaCetim">
+              <input type="checkbox" id="addLinhaCetim" />
+              <div class="checkbox-text">
+                <strong>Adicionar Linha de Cetim</strong>
+                <span>Acabamento com linha de cetim (+ R$ 5,00)</span>
               </div>
             </label>
           </div>
@@ -1848,6 +1865,7 @@
       const pingenteQtySpan = document.getElementById('pingenteQty');
       const decQtyBtn = document.getElementById('decQty');
       const incQtyBtn = document.getElementById('incQty');
+      const addLinhaCetimCheckbox = document.getElementById('addLinhaCetim');
       const totalPriceDisplay = document.getElementById('totalPriceDisplay');
       const preferredDateInput = document.getElementById('preferredDate');
       const dateHintText = document.getElementById('dateHintText');
@@ -1976,8 +1994,9 @@
       function updateTotal() {
         const selectedOption = braidStyleSelect.options[braidStyleSelect.selectedIndex];
         const basePrice = Number(selectedOption.dataset.price || 0);
-        const addonPrice = addPingenteCheckbox.checked ? pingenteQty * 5 : 0;
-        const total = basePrice + addonPrice;
+        const pingentePrice = addPingenteCheckbox.checked ? pingenteQty * 5 : 0;
+        const linhaCetimPrice = addLinhaCetimCheckbox.checked ? 5 : 0;
+        const total = basePrice + pingentePrice + linhaCetimPrice;
         totalPriceDisplay.textContent = `R$ ${total.toFixed(2).replace('.', ',')}`;
       }
 
@@ -1987,6 +2006,8 @@
         pingenteQtyWrapper.style.display = addPingenteCheckbox.checked ? 'flex' : 'none';
         updateTotal();
       });
+
+      addLinhaCetimCheckbox.addEventListener('change', updateTotal);
 
       decQtyBtn.addEventListener('click', (e) => {
         e.preventDefault();
@@ -2031,6 +2052,12 @@
       document.getElementById('togglePingentePrice').addEventListener('click', () => {
         addPingenteCheckbox.checked = true;
         pingenteQtyWrapper.style.display = 'flex';
+        updateTotal();
+        document.getElementById('agendar').scrollIntoView({ behavior: 'smooth' });
+      });
+
+      document.getElementById('toggleLinhaCetimPrice').addEventListener('click', () => {
+        addLinhaCetimCheckbox.checked = true;
         updateTotal();
         document.getElementById('agendar').scrollIntoView({ behavior: 'smooth' });
       });
@@ -2102,14 +2129,29 @@
         const pingentes = addPingenteCheckbox.checked
           ? `Sim (${pingenteQty}x - +R$ ${(pingenteQty * 5).toFixed(2).replace('.', ',')})`
           : 'Não';
+        const linhaCetimMarcada = addLinhaCetimCheckbox.checked;
+        const linhaCetim = linhaCetimMarcada ? 'Sim (+R$ 5,00)' : 'Não';
 
-        agendamentoPendente = { nome, email, modelo, pingentes, data, dataBR, horario, valor, obs };
+        agendamentoPendente = {
+          nome,
+          email,
+          modelo,
+          pingentes,
+          linhaCetim,
+          linhaCetimMarcada,
+          data,
+          dataBR,
+          horario,
+          valor,
+          obs
+        };
 
         confirmSummaryBox.innerHTML = `
           <div><span>Nome:</span><strong>${nome}</strong></div>
           <div><span>E-mail:</span><strong>${email}</strong></div>
           <div><span>Modelo:</span><strong>${modelo}</strong></div>
           <div><span>Pingentes:</span><strong>${pingentes}</strong></div>
+          <div><span>Linha de cetim:</span><strong>${linhaCetim}</strong></div>
           <div><span>Data:</span><strong>${dataBR}</strong></div>
           <div><span>Horário:</span><strong>${horario}</strong></div>
           <div><span>Valor Estimado:</span><strong>${valor}</strong></div>
@@ -2137,11 +2179,21 @@
 
         let bloqueadoComSucesso = true;
 
+        // Inclui Linha de cetim também nas observações para aparecer na planilha e nos e-mails sem mexer no Código.gs
+        const payload = {
+          ...agendamentoPendente,
+          obs: agendamentoPendente.linhaCetimMarcada
+            ? (agendamentoPendente.obs
+                ? `${agendamentoPendente.obs} | Linha de cetim (+R$ 5,00)`
+                : 'Linha de cetim (+R$ 5,00)')
+            : agendamentoPendente.obs
+        };
+
         if (SCRIPT_URL && !SCRIPT_URL.includes('COLE_AQUI')) {
           try {
             const response = await fetch(SCRIPT_URL, {
               method: 'POST',
-              body: JSON.stringify(agendamentoPendente)
+              body: JSON.stringify(payload)
             });
             const result = await response.json();
 
@@ -2173,6 +2225,7 @@
         message += `👤 *Nome:* ${agendamentoPendente.nome}\n`;
         message += `💇🏾‍♀️ *Modelo:* ${agendamentoPendente.modelo}\n`;
         message += `✨ *Pingente:* ${agendamentoPendente.pingentes}\n`;
+        message += `🎀 *Linha de cetim:* ${agendamentoPendente.linhaCetim}\n`;
         message += `📅 *Data:* ${agendamentoPendente.dataBR}\n`;
         message += `⏰ *Horário:* ${agendamentoPendente.horario}\n`;
         message += `💰 *Valor estimado:* ${agendamentoPendente.valor}\n`;
