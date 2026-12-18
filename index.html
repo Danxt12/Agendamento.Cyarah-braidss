@@ -1873,24 +1873,71 @@
       const periodHintText = document.getElementById('periodHintText');
       const openConfirmBtn = document.getElementById('openConfirmBtn');
 
-      // Data mínima automática (abre em 11/12/2026 e depois avança sozinha dia após dia)
-      function obterDataHojeLocal() {
-        const agora = new Date();
-        const ano = agora.getFullYear();
-        const mes = String(agora.getMonth() + 1).padStart(2, '0');
-        const dia = String(agora.getDate()).padStart(2, '0');
-        return `${ano}-${mes}-${dia}`;
+      // Bloqueia o horário 15 minutos antes do início do atendimento
+      const ANTECEDENCIA_MINUTOS = 15;
+      const dataAbertura = '2026-12-11';
+
+      // Data e hora atual no fuso de Brasília / Maranhão (America/Sao_Paulo, UTC-3)
+      function obterAgoraBrasil() {
+        try {
+          const partes = new Intl.DateTimeFormat('pt-BR', {
+            timeZone: 'America/Sao_Paulo',
+            year: 'numeric',
+            month: '2-digit',
+            day: '2-digit',
+            hour: '2-digit',
+            minute: '2-digit',
+            hour12: false
+          }).formatToParts(new Date());
+
+          const mapa = {};
+          partes.forEach(p => { mapa[p.type] = p.value; });
+          let hora = Number(mapa.hour);
+          if (hora === 24) hora = 0;
+          const minuto = Number(mapa.minute);
+
+          return {
+            dataISO: `${mapa.year}-${mapa.month}-${mapa.day}`,
+            minutosAgora: hora * 60 + minuto
+          };
+        } catch (err) {
+          const agora = new Date();
+          return {
+            dataISO: `${agora.getFullYear()}-${String(agora.getMonth() + 1).padStart(2, '0')}-${String(agora.getDate()).padStart(2, '0')}`,
+            minutosAgora: agora.getHours() * 60 + agora.getMinutes()
+          };
+        }
       }
 
-      const dataAbertura = '2026-12-11';
-      const dataHoje = obterDataHojeLocal();
-      const agendaJaAbriu = dataHoje >= dataAbertura;
-      const minDateStr = agendaJaAbriu ? dataHoje : dataAbertura;
+      function obterMinutosInicioHorario(horarioStr) {
+        const match = String(horarioStr || '').match(/(\d{1,2}):(\d{2})/);
+        if (!match) return null;
+        return Number(match[1]) * 60 + Number(match[2]);
+      }
+
+      function horarioJaPassou(dataISO, horarioStr) {
+        const agora = obterAgoraBrasil();
+        if (!dataISO) return false;
+        if (dataISO < agora.dataISO) return true;
+        if (dataISO > agora.dataISO) return false;
+        const minutosInicio = obterMinutosInicioHorario(horarioStr);
+        if (minutosInicio === null) return false;
+        return agora.minutosAgora + ANTECEDENCIA_MINUTOS >= minutosInicio;
+      }
+
+      const agoraInicial = obterAgoraBrasil();
+      let agendaJaAbriu = agoraInicial.dataISO >= dataAbertura;
+      let minDateStr = agendaJaAbriu ? agoraInicial.dataISO : dataAbertura;
 
       preferredDateInput.min = minDateStr;
       preferredDateInput.value = minDateStr;
 
       function validarDataMinima() {
+        const agora = obterAgoraBrasil();
+        agendaJaAbriu = agora.dataISO >= dataAbertura;
+        minDateStr = agendaJaAbriu ? agora.dataISO : dataAbertura;
+        preferredDateInput.min = minDateStr;
+
         const valor = preferredDateInput.value;
         if (!valor || valor < minDateStr) {
           preferredDateInput.value = minDateStr;
@@ -1924,21 +1971,28 @@
       ];
 
       let horariosOcupados = [];
+      let carregandoPlanilha = true;
 
       function atualizarHorariosDisponiveis() {
         validarDataMinima();
         const dataSelecionada = preferredDateInput.value;
         let disponiveisCount = 0;
+        let passadosCount = 0;
 
         Array.from(preferredPeriodSelect.options).forEach((opt, idx) => {
           const horarioNome = gradeHorarios[idx];
           opt.value = horarioNome;
 
+          const jaPassou = horarioJaPassou(dataSelecionada, horarioNome);
           const jaOcupado = horariosOcupados.some(
             item => item.data === dataSelecionada && item.horario.toLowerCase() === horarioNome.toLowerCase()
           );
 
-          if (jaOcupado) {
+          if (jaPassou) {
+            opt.disabled = true;
+            opt.textContent = `${horarioNome} — Encerrado ⏰`;
+            passadosCount++;
+          } else if (jaOcupado) {
             opt.disabled = true;
             opt.textContent = `${horarioNome} — Indisponível ❌`;
           } else {
@@ -1948,7 +2002,7 @@
           }
         });
 
-        // Se o horário selecionado ficou indisponível, muda automaticamente para o próximo livre
+        // Se o horário selecionado ficou indisponível ou encerrou, muda automaticamente para o próximo livre
         if (preferredPeriodSelect.selectedOptions[0] && preferredPeriodSelect.selectedOptions[0].disabled) {
           const primeiroLivre = Array.from(preferredPeriodSelect.options).find(o => !o.disabled);
           if (primeiroLivre) {
@@ -1956,8 +2010,24 @@
           }
         }
 
-        if (disponiveisCount === 0) {
-          periodHintText.textContent = 'Todos os horários deste dia estão ocupados. Escolha outra data.';
+        if (carregandoPlanilha) {
+          if (disponiveisCount === 0) {
+            periodHintText.textContent = 'Os horários de hoje já encerraram. Escolha outra data.';
+            periodHintText.classList.add('warning');
+            openConfirmBtn.disabled = true;
+          } else {
+            periodHintText.textContent = 'Verificando horários disponíveis...';
+            periodHintText.classList.remove('warning');
+            openConfirmBtn.disabled = false;
+          }
+        } else if (disponiveisCount === 0) {
+          if (passadosCount === gradeHorarios.length) {
+            periodHintText.textContent = 'Os horários de hoje já encerraram. Escolha outra data.';
+          } else if (passadosCount > 0) {
+            periodHintText.textContent = 'Todos os horários restantes de hoje estão indisponíveis. Escolha outra data.';
+          } else {
+            periodHintText.textContent = 'Todos os horários deste dia estão ocupados. Escolha outra data.';
+          }
           periodHintText.classList.add('warning');
           openConfirmBtn.disabled = true;
         } else {
@@ -1969,7 +2039,8 @@
 
       async function carregarHorariosOcupados() {
         if (!SCRIPT_URL || SCRIPT_URL.includes('COLE_AQUI')) {
-          periodHintText.textContent = '5 horários disponíveis nesta data.';
+          carregandoPlanilha = false;
+          atualizarHorariosDisponiveis();
           return;
         }
         try {
@@ -1981,12 +2052,20 @@
         } catch (err) {
           console.warn('Não foi possível consultar a planilha no momento:', err);
         } finally {
+          carregandoPlanilha = false;
           atualizarHorariosDisponiveis();
         }
       }
 
+      // Trava horários encerrados imediatamente ao abrir a página
+      atualizarHorariosDisponiveis();
+
       preferredDateInput.addEventListener('change', atualizarHorariosDisponiveis);
       preferredDateInput.addEventListener('blur', atualizarHorariosDisponiveis);
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden) atualizarHorariosDisponiveis();
+      });
+      setInterval(atualizarHorariosDisponiveis, 60000);
       carregarHorariosOcupados();
 
       let pingenteQty = 1;
@@ -2110,7 +2189,8 @@
       document.getElementById('bookingForm').addEventListener('submit', (e) => {
         e.preventDefault();
 
-        if (!preferredDateInput.value || preferredDateInput.value < minDateStr) {
+        const data = preferredDateInput.value;
+        if (!data || data < minDateStr) {
           atualizarHorariosDisponiveis();
           alert(agendaJaAbriu
             ? 'Por favor, escolha a data de hoje ou um dia futuro.'
@@ -2118,12 +2198,22 @@
           return;
         }
 
+        const horario = preferredPeriodSelect.value;
+        const opcaoSelecionada = preferredPeriodSelect.selectedOptions[0];
+        const jaOcupadoAgora = horariosOcupados.some(
+          item => item.data === data && item.horario.toLowerCase() === horario.toLowerCase()
+        );
+
+        if (!opcaoSelecionada || opcaoSelecionada.disabled || horarioJaPassou(data, horario) || jaOcupadoAgora) {
+          atualizarHorariosDisponiveis();
+          alert(`Este horário já encerrou (antecedência mínima de ${ANTECEDENCIA_MINUTOS} min) ou não está mais disponível. Selecione outro horário.`);
+          return;
+        }
+
         const nome = document.getElementById('clientName').value.trim();
         const email = document.getElementById('clientEmail').value.trim();
         const modelo = braidStyleSelect.value;
-        const data = preferredDateInput.value;
         const dataBR = data ? data.split('-').reverse().join('/') : '';
-        const horario = preferredPeriodSelect.value;
         const obs = document.getElementById('notes').value.trim();
         const valor = totalPriceDisplay.textContent;
         const pingentes = addPingenteCheckbox.checked
@@ -2173,6 +2263,13 @@
 
       finalConfirmBtn.addEventListener('click', async () => {
         if (!agendamentoPendente) return;
+
+        if (horarioJaPassou(agendamentoPendente.data, agendamentoPendente.horario)) {
+          alert(`O prazo para agendar este horário encerrou (antecedência mínima de ${ANTECEDENCIA_MINUTOS} min). Escolha outro horário.`);
+          confirmModal.classList.remove('open');
+          atualizarHorariosDisponiveis();
+          return;
+        }
 
         finalConfirmBtn.disabled = true;
         finalConfirmBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Confirmando...';
