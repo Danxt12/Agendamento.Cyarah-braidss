@@ -300,8 +300,43 @@
     }
 
     .stat-box strong {
-      font-size: 1.35rem;
+      display: block;
+      font-size: 1.25rem;
       color: var(--pink-neon);
+      margin-top: 0.15rem;
+    }
+
+    .stat-box.stat-box-total {
+      grid-column: 1 / -1;
+      background: rgba(37, 211, 102, 0.12);
+      border-color: rgba(37, 211, 102, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.8rem;
+    }
+
+    .stat-box.stat-box-total .stat-label {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #c8f7d9;
+    }
+
+    .stat-box.stat-box-total .stat-sub {
+      font-size: 0.74rem;
+      color: rgba(200, 247, 217, 0.8);
+      margin-top: 0.15rem;
+    }
+
+    .stat-box.stat-box-total strong {
+      font-size: 1.45rem;
+      color: var(--green);
+      margin-top: 0;
+      text-align: right;
+      white-space: nowrap;
     }
 
     .search-box {
@@ -703,6 +738,13 @@
           <span>Previsão de Ganhos</span>
           <strong id="statValor">R$ 0,00</strong>
         </div>
+        <div class="stat-box stat-box-total">
+          <div>
+            <span class="stat-label"><i class="fa-solid fa-circle-check"></i> Ganhos Total</span>
+            <span class="stat-sub" id="statConcluidosQtd">0 concluídos</span>
+          </div>
+          <strong id="statGanhosTotal">R$ 0,00</strong>
+        </div>
       </div>
 
       <div class="search-box">
@@ -866,10 +908,18 @@
     }
 
     function parseValor(valorStr) {
-      if (!valorStr) return 0;
-      const limpo = String(valorStr).replace('R$', '').replace(/\./g, '').replace(',', '.').trim();
+      if (valorStr === null || valorStr === undefined || valorStr === '') return 0;
+      if (typeof valorStr === 'number') return isNaN(valorStr) ? 0 : valorStr;
+      let limpo = String(valorStr).replace(/R\$/gi, '').trim();
+      if (limpo.includes(',')) {
+        limpo = limpo.replace(/\./g, '').replace(',', '.');
+      }
       const num = parseFloat(limpo);
       return isNaN(num) ? 0 : num;
+    }
+
+    function formatarMoeda(valor) {
+      return valor.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
     }
 
     async function carregarAgenda(pin, opcoes = {}) {
@@ -932,12 +982,26 @@
     }
 
     function atualizarResumo() {
-      const ativos = todosAgendamentos.filter(a => a.status.toLowerCase() === 'confirmado');
-      const validosFaturamento = todosAgendamentos.filter(a => a.status.toLowerCase() !== 'cancelado');
-      const total = validosFaturamento.reduce((acc, item) => acc + parseValor(item.valor), 0);
+      const ativos = todosAgendamentos.filter(a => String(a.status || '').trim().toLowerCase() === 'confirmado');
+
+      const concluidos = todosAgendamentos.filter(a => {
+        const st = String(a.status || '').trim().toLowerCase();
+        return st === 'concluído' || st === 'concluido';
+      });
+
+      const pendentes = todosAgendamentos.filter(a => {
+        const st = String(a.status || '').trim().toLowerCase();
+        return st !== 'concluído' && st !== 'concluido' && st !== 'cancelado';
+      });
+
+      const totalGanhos = concluidos.reduce((acc, item) => acc + parseValor(item.valor), 0);
+      const totalPrevisao = pendentes.reduce((acc, item) => acc + parseValor(item.valor), 0);
 
       document.getElementById('statAtivos').textContent = ativos.length;
-      document.getElementById('statValor').textContent = `R$ ${total.toFixed(2).replace('.', ',')}`;
+      document.getElementById('statValor').textContent = formatarMoeda(totalPrevisao);
+      document.getElementById('statGanhosTotal').textContent = formatarMoeda(totalGanhos);
+      document.getElementById('statConcluidosQtd').textContent =
+        concluidos.length === 1 ? '1 concluído' : `${concluidos.length} concluídos`;
     }
 
     function renderizarLista() {
